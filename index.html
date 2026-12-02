@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0071CE">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CEDIS WALMART HUAMANTLA - Access</title>
@@ -275,6 +277,12 @@ function editGeneric(i){let r=genericData[currentGeneric][i];document.getElement
 function delGeneric(i){if(confirm('¿Eliminar?')){genericData[currentGeneric].splice(i,1);save();renderGeneric();}}
 function exportar(){let csv='Fecha,Evento,TipoAcceso,Codigo,Persona,Empresa,Placas,Punto,Guardia,UsuarioTel,Detalle\n'+registros.map(r=>`"${r.fecha}","${r.evento}","${r.tipoAcceso}","${r.codigo}","${r.nombre}","${r.empresa}","${r.placas}","${r.nave}","${r.guardia}","${r.usuarioTel||''}","${r.detalle}"`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='bitacora-cedis-walmart-huamantla.csv';a.click();}
 render();
+</script>
+<script>if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js');
+  });
+}
 </script>
 </body>
 </html>
