@@ -200,6 +200,8 @@ function renderUsuarios(){let q=(document.getElementById('searchUsuarios')?.valu
 function toggleUsuario(i){usuarios[i].estado=usuarios[i].estado==='Activo'?'Inactivo':'Activo';localStorage.setItem('walmart_huamantla_usuarios',JSON.stringify(usuarios));renderUsuarios();}
 function eliminarUsuario(i){if(confirm('¿Eliminar a '+usuarios[i].nombre+'?')){usuarios.splice(i,1);localStorage.setItem('walmart_huamantla_usuarios',JSON.stringify(usuarios));renderUsuarios();renderListaUsuarios();}}
 checkSesion();
+setTimeout(checkSesion, 500);
+window.addEventListener('load', checkSesion);
 let registros = JSON.parse(localStorage.getItem('walmart_huamantla_bitacora')||'[]');
 let huespedes = JSON.parse(localStorage.getItem('walmart_huamantla_huespedes')||'[]');
 let incidencias = JSON.parse(localStorage.getItem('walmart_huamantla_incidencias')||'[]');
