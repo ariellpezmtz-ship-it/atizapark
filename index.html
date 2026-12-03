@@ -351,5 +351,45 @@ return;
 }
 alert('Ese QR es VIEJO. Borralo y genera uno NUEVO con este archivo.');
 };
+</script><script>
+// CAMBIO 3 - CONFIRMACION EN CELULAR
+function mostrarConfirmacionAcceso(d){
+let viejo = document.getElementById('confirmAccesoDiv');
+if(viejo) viejo.remove();
+let div = document.createElement('div');
+div.id = 'confirmAccesoDiv';
+div.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px;';
+div.innerHTML = '<div style="background:#fff;border-radius:16px;padding:22px;width:100%;max-width:380px;text-align:center;">'
++'<div style="font-size:48px;">✅</div>'
++'<h2 style="color:#15803d;margin:8px 0;">SÍ TIENE ACCESO</h2>'
++'<p style="font-size:18px;font-weight:bold;margin:4px 0;">'+(d.nombre||'')+'</p>'
++'<p style="margin:4px 0;">Código: <b>'+(d.codigo||'')+'</b></p>'
++'<p style="margin:4px 0;">Empresa: '+(d.empresa||'-')+'</p>'
++'<p style="margin:4px 0;">Placas: '+(d.placas||'-')+'</p>'
++'<p style="margin:4px 0;">Motivo: '+(d.motivo||'Acceso con QR')+'</p>'
++'<button id="btnConfirmarAcceso" style="width:100%;padding:14px;margin-top:14px;background:#1e40af;color:#fff;border:0;border-radius:10px;font-size:18px;font-weight:bold;">CONFIRMAR ACCESO</button>'
++'<button id="btnNegarAcceso" style="width:100%;padding:12px;margin-top:8px;background:#e5e7eb;border:0;border-radius:10px;font-size:16px;">DENEGAR / CANCELAR</button>'
++'</div>';
+document.body.appendChild(div);
+document.getElementById('btnNegarAcceso').onclick = function(){ div.remove(); };
+document.getElementById('btnConfirmarAcceso').onclick = function(){
+div.remove();
+let s = null; try{ s = getSesion(); }catch(e){}
+let entrada = {codigo:d.codigo,nombre:d.nombre,empresa:d.empresa||'',placas:d.placas||'',tipoAcceso:d.tipoAcceso||'general',nave:d.nave||'Caseta Principal',anden:d.anden||'Caseta Principal',motivo:d.motivo||'Acceso con QR',guardia:s?s.nombre:(d.guardia||'Caseta'),telefono:d.telefono||'',fechaISO:new Date().toISOString(),fecha:new Date().toLocaleString('es-MX'),evento:'Entrada con QR',tipo:'entrada',resultado:'ok',detalle:'ESCANEO QR CONFIRMADO EN CELULAR - '+(d.empresa||'')+' - Placa '+(d.placas||'-')};
+try{ registros.unshift(entrada); save(); render(); }catch(e){}
+alert('ACCESO CONFIRMADO: '+d.nombre);
+try{ mostrarPaseConDatos(d); }catch(e){}
+};
+}
+let buscarOriginal3 = window.buscarPorCodigo;
+window.buscarPorCodigo = function(textoRaw){
+let datos = null;
+try{ datos = decodificarQR(textoRaw); }catch(e){}
+if(datos && datos.nombre){ mostrarConfirmacionAcceso(datos); return; }
+if(buscarOriginal3) return buscarOriginal3(textoRaw);
+alert('Ese QR es VIEJO. Genera uno NUEVO.');
+};
+// Si el escáner usa otra función, también la atrapamos
+window.onScanQR = function(textoRaw){ return window.buscarPorCodigo(textoRaw); };
 </script></body>
 </html>
