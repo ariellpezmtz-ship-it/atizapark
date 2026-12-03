@@ -1,395 +1,1481 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0071CE">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CEDIS WALMART HUAMANTLA - Access</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-<style>
-*{box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
-body{margin:0;background:#EEF0F7;color:#1A1B2E;display:flex;min-height:100vh}
-#login{position:fixed;inset:0;background:#0B3D91;z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
-#login.hide{display:none}
-.login-box{background:#fff;width:100%;max-width:460px;border-radius:20px;padding:26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);margin:20px 0}
-.login-box h1{font-size:24px;letter-spacing:1px;margin:6px 0 0;line-height:1.2}.login-box p{color:#888;font-size:13px;margin:6px 0 18px}
-.login-box label{font-size:12px;color:#666;display:block;text-align:left;margin:12px 0 6px}.login-box input,.login-box select{width:100%;padding:13px;border:1px solid #E5E5E5;border-radius:10px;font-size:15px;outline:none}
-.code-box{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr 1fr;gap:8px;margin-top:6px}.code-box input{text-align:center;font-size:20px;font-weight:800;padding:12px 0}
-.btn-login{background:#0B3D91;color:#fff;border:0;width:100%;padding:14px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:14px}.btn-ws2{background:#25D366;color:#fff;border:0;width:100%;padding:14px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:10px;font-size:15px}
-.tabs{display:flex;background:#f0f0f0;border-radius:10px;padding:4px;margin-bottom:10px}.tabs button{flex:1;border:0;padding:10px;border-radius:8px;cursor:pointer;font-weight:600;background:transparent}.tabs button.active{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.1)}
-.user-chip{display:flex;align-items:center;gap:10px;background:#E8F0FF;border:1px solid #C9D9FF;border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;text-align:left;width:100%}.user-chip:hover{background:#D9E4FF}.user-chip b{font-size:14px}.user-chip small{color:#888;display:block}
-aside{width:255px;background:#F7F7FB;border-right:1px solid #E6E8F0;padding:18px 14px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow:auto}
-.logo{display:flex;align-items:center;gap:10px;padding:0 8px 18px}.logo b{font-size:15px;letter-spacing:1px;line-height:1.1}.logo span{font-size:9px;letter-spacing:2px;color:#0B3D91;display:block}.logo .icon{width:42px;height:42px;background:#0B3D91;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:18px;flex-shrink:0}
-.lbl{font-size:10px;letter-spacing:1px;color:#9A9BB0;padding:14px 8px 8px;font-weight:700}
-.menu button{width:100%;display:flex;gap:10px;align-items:center;padding:10px 12px;border:0;background:transparent;border-radius:10px;font-size:13.5px;cursor:pointer;color:#4A4B5E;text-align:left}
-.menu button.active{background:#D9E4FF;font-weight:600}.menu button:hover{background:#EFEFF5}
-main{flex:1;padding:16px 20px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.top h4{margin:0}.top small{color:#888}
-.pill{border:1px solid #ddd;background:#fff;padding:6px 10px;border-radius:20px;font-size:12px;cursor:pointer}
-.card{background:#fff;border:1px solid #E6E8F0;border-radius:14px;padding:18px;margin-top:14px}.card h1{margin:4px 0;font-size:24px}.card p{margin:0;color:#888;font-size:13px}
-.card-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.btn-exp{border:1px solid #ddd;background:#fff;padding:8px 12px;border-radius:8px;cursor:pointer}.btn-new{background:#0B3D91;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:600;cursor:pointer}
-.btn-small{border:1px solid #ddd;background:#fff;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px}
-.search-row{display:flex;gap:10px;margin-top:16px}.search-row input{flex:1;padding:11px;border:1px solid #E6E8F0;border-radius:10px;outline:none}.search-row select{padding:11px;border:1px solid #E6E8F0;border-radius:10px}
-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}th{text-align:left;font-size:11px;color:#9A9BB0;padding:10px 8px;border-bottom:1px solid #eee}td{padding:12px 8px;border-bottom:1px solid #F0F0F0;vertical-align:top}td small{color:#888;display:block}
-.status{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}.ok{background:#E6F7ED;color:#1A7A3A}.warn{background:#FFF3D6;color:#8A6A00}.bad{background:#FFE6E6;color:#B42318}.gray{background:#D9E4FF;color:#0B3D91}
-.tag-veh{background:#E0F2FF;color:#0B5FA5;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.tag-pea{background:#E6F7ED;color:#1A7A3A;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.tag-prov{background:#FFF3D6;color:#8A6A00;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.tag-hue{background:#D9E4FF;color:#0B3D91;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.tag-inc{background:#FFE6E6;color:#B42318;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.kpi{background:#fff;border:1px solid #E6E8F0;border-radius:12px;padding:14px}.kpi b{font-size:22px}.kpi span{font-size:11px;color:#888;display:block}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;overflow-y:auto;padding:16px;z-index:60}.modal.open{display:block}.modal-box{background:#fff;width:100%;max-width:600px;border-radius:16px;padding:20px;margin:20px auto}
-.modal-box label{font-size:12px;color:#666;display:block;margin:12px 0 6px}.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:12px;border:1px solid #E5E5E5;border-radius:10px;font-size:14px;outline:none}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#qrBox{text-align:center;display:none;margin-top:14px;border-top:1px dashed #ddd;padding-top:14px}
-#qrcode{display:flex;justify-content:center;margin:10px 0}#qrcode img,#qrcode canvas{width:220px!important;height:220px!important;border:1px solid #eee;border-radius:12px}
-.codigo{font-size:28px;letter-spacing:3px;font-weight:800}
-.btn-ws{background:#25D366;color:#fff;display:block;text-align:center;padding:14px;border-radius:10px;font-weight:700;margin-top:10px;border:0;width:100%;cursor:pointer;font-size:15px}
-.btn-dark{background:#0B3D91;color:#fff;display:block;text-align:center;padding:12px;border-radius:10px;font-weight:600;margin-top:10px;border:0;width:100%;cursor:pointer}
-.btn-light{background:#fff;color:#111;display:block;text-align:center;padding:12px;border-radius:10px;margin-top:10px;border:1px solid #ddd;width:100%;cursor:pointer}
-.btn-scan{background:#111;color:#fff;border:0;width:100%;padding:12px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:10px}
-#scanBox{display:none;margin-top:12px;border:1px dashed #0B3D91;border-radius:12px;padding:10px;background:#F7F9FF}
-#reader{width:100%;min-height:220px}
-#reporteInc{position:fixed;inset:0;background:#fff;z-index:120;display:none;overflow-y:auto;padding:24px}#reporteInc.open{display:block}.reporte{max-width:760px;margin:0 auto;font-size:14px;line-height:1.6;color:#111}.reporte h1{font-size:26px;margin:0}.reporte h2{font-size:16px;border-bottom:2px solid #0B3D91;padding-bottom:6px;margin-top:22px}.reporte table{width:100%;border-collapse:collapse;margin-top:10px}.reporte td,.reporte th{border:1px solid #ddd;padding:9px 10px;text-align:left;font-size:13px}.reporte th{background:#f5f5f5}.firma{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px;text-align:center}.firma div{border-top:1px solid #111;padding-top:8px}
-#pase{position:fixed;inset:0;background:#fff;z-index:200;display:none;flex-direction:column;align-items:center;padding:20px;text-align:center;overflow-y:auto}
-#pase.open{display:flex}
-#paseQR img,#paseQR canvas{width:260px!important;height:260px!important}
-.pase-datos{width:100%;max-width:440px;background:#E8F0FF;border:1px solid #C9D9FF;border-radius:14px;padding:14px;text-align:left;margin:12px 0}
-.pase-datos div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eee;font-size:14px}.pase-datos div:last-child{border:0}.pase-datos b{color:#111}.pase-datos span{color:#555;text-align:right}
-.btn-pase{background:#0B3D91;color:#fff;border:0;padding:14px 18px;border-radius:12px;font-weight:700;cursor:pointer;width:100%;max-width:440px;margin-top:8px}
-@media print{body *{visibility:hidden}#reporteInc, #reporteInc *{visibility:visible}#reporteInc{position:absolute;left:0;top:0;width:100%;padding:0;display:block!important}.no-print{display:none!important}}
-@media(max-width:800px){aside{display:none}.kpis{grid-template-columns:1fr 1fr}table{display:block;overflow:auto}}
-</style>
-</head>
-<body>
+%PDF-1.4
+%Óëéá
+1 0 obj
+<</Title (ATIZAPARK - Access)
+/Creator (Mozilla/5.0 \(Windows NT 10.0; Win64; x64\) AppleWebKit/537.36 \(KHTML, like Gecko\) Chrome/158.0.0.0 Safari/537.36)
+/Producer (Skia/PDF m158)
+/CreationDate (D:20261202000343+00'00')
+/ModDate (D:20261202000343+00'00')>>
+endobj
+3 0 obj
+<</ca 1
+/BM /Normal>>
+endobj
+5 0 obj
+<</CA 1
+/ca 1
+/LC 0
+/LJ 0
+/LW 1
+/ML 4
+/SA true
+/BM /Normal>>
+endobj
+9 0 obj
+<</Filter /FlateDecode
+/Length 4534>> stream
+xœí\[Gn~?¿¢l‰U$«Š€a@š‘ì<l°»gGk+d;«hòïÖ•İ}zæL<»Y ãËLvİH~$¿ªî9>¢Ô8p¿óæc–è>ü|ùË%bbŸ"»ŠÏìú§|d÷ù‡Ë¿ş“ûåò—
+ú¹Ó®zëşëÃÏ/¥Dgşéw~şxyõ
+ºÿuÉA×ƒ‹Içùñâ™88ûSG8?¼¼yyõ\@÷şÇKhÊ—#ºP<»÷?_¾Œ÷_»÷ÿqyûşòÇË­¢ ş¾j
+Ós+*™–¦oO4KÑ( s=cR5%–¦çXM.uLup‚¶ ŒO¶ıÍvkRCQöì~®×%yvŸ.9F¯a@*€ŒA’ÚÔN®°O$¹ÊB¤U1Hîƒä#®/¤¶D¨"‚TÚx$”DE"sïš¸@t}
+%RmW¸Ä*Š„‰£Ë‘<#¹})%—T;“GŒ”TÊˆÒ&‚*ŠÀ\M^ sÅ¶ êBµ3×Y¥	" ;•1b©2ÄÈ\ªLgD•0ÕŞ©­ÍĞÕbÔ¹SUU¦JU#æªkP	åÜzçn”j%õ‘ÊJÀ(*‹P£Ë±T+×Õî‚µwQ´1BB5šT¿W ~Ğ…Õ¶â%&u¸Œà‘„ÄvDğ9ÈÛ)0øPRSo,ƒgA(vÑ¼”Œy«F%´ŞÃ}æÔŒ3†èC·¦Eô”’u¢ÏB¸q*"R­S‘<JEâr?’O)S4(AEñNÈ>PĞ©ğ=R(ÉàÙ«õqƒcdŸRQ(N¼#û,Aa·¢Ù—Ì¶ñƒì…
+i*ÛG$¦°Ú%õ8ştYMU"1å6yR¨T§£™\e9e¡>y[¦¨Ó«Á‡6*S§G£¶ÊšÓ[ïfaèNv¬¢æónp*N8tŸ7o5Ï¨T}¾ü§õy0õ
+;J&TŠ’…İ@JRR-„©¬­ á³­Ku©LnaVeH!“A·Êr *mfZñ¢²fÎY*+¹i<"PeÍA+Dµ(¶ØÕ«¼-¨Ûö£o6	¢Ï©§—–JújJK/
+—}Õ5«äÔõk–iÌXb¦;c±eØ¶¯y¤ĞîŠn¥Zã«™”7^éÛøfù‰’Y
+:š ôRÒê†Áİ,/³m€<ê•Aü,k&2fl14jÉ(•&ÚfI5Q9«ï‡Ë¿O:°­ê1RªhAHÑßÀ~—NÿıÓ7®]¬ªÿê_~ıå»/Ÿÿúá‹ûê«W¿¿ûç{ îë¯ßÜß]t8%*:ƒ”²³?•S„Ÿ?^Şş^û
+Õ°õ~õmœs„9Gà6K´4¨¯Ÿº¾SñÌ7ğ²´Öå½zÿí\NìË	Ns|(à†Êû–8[Fx¸%­–ÔZ¢\oÉ«eá ÇL³%Æ‡[æÕ2m[úR=e~ªÂéD
+Œà(´Şıs©öT½mRo&vg£á0Nµß\•~>Œ»m¢7µÑnÜÃ8´ÿ|—ãÒqÜı8eÿù8n9Œ[ãîÆÁ¨Ÿ 6 {v3î¶‰ŞÔF»qã4{¯yÆİ4©ã&:Œ»‡`7N¨"Óë™s×íYgä4“hÊL4ÄbM
+ÓPfCVöº“Híú‡•ËFÂôì”7ëŞËqVşå©!dÇº…Üö]0e®2’‹ó‰(Àè8£gLZµ|&‹T!0fÍIkçè¹P..xÈ €Xe!J‰îÃE·‹‚\(8ÎÁ§L%»àIù0®ÂH1iÿœPrN3ø‚Ä}¸D¯8ÇP¥1 =R¡,XeÊ˜’‹>IJ¢‹LR¯•fhÍ#	…«T{±Ã:ŠÒn•f*u¾£öÖš‰Eëµ•%¬R]²#Õ@ ©Š"ë¶™«²Ê"T¹–zV«İ€pÊj-—Ôx%æRejÕìRµrŒXej~-Öê’Taõ“ËÕmS“¹Ò¸äúõ'½ö$‘°Kô³’ÕdG
+ÑSR"a§Ñ
+% ³¶ĞS )F ••l5Í<F6&QYæhY. ö!¥nÌab•rNUƒá•	3Dã´’GĞ™u¯J ²@P™¤¨~™€É!ûˆ,d©A(ª,P1`U™Ä"iƒëŠA‰ÙŠ •Å
+¬'*Bæ‚6 THÄ^U*¶4×s1n¬¼^kTº¬¶	©{{©¢æğ>uÎ.!w‡·"K¢*RÓ/]&OƒQZE%CcíÓ<	³Ç¨»eF•i¨¦eï„EŞUQ©:=»å@•5§/W'”zU:PÚ}•jq
+<*“¤;ß‰²DĞÖĞÚĞ¨BÑÅD­Ê2AĞÖÏš—G$RŸë¬#RT¦şÎ#¤ WYsx
+Ìê‹*¬ŞYáYEÕ‰¾úImTúÕ§Ë
+wÓ²§ZöôÊfâ‘hĞ,±'$JF•¹°l”î9.Ê2MÏ„\ŒWÎ4¦^Éuºdåàå¹•­­W^_hXù¡fU
+‹/STMùY]•Ê‚{–´«ğ­XYÒFÕª¥+şVÍ]aÚc¸m­¼ ¢³?ëií^Xù+Ÿx©ë/uı¥®¿Ôõ—ºşR×_êú?h]ÿîéçû#€°N%“CŸ„8[æšÒ;-8²\§E:»(vQôÄyÇ.T¶g…Ê‘]¨pÇ.Š0ïØ…Ê®°‹B©&lK.TIk-ÈâZpC.TJúhİ
+•íÉE!ºB.Tº'*ÓÑÉJ!¬ëˆr¡Ò¹P‘VÒhÈ…Êä¢P<
+•©Qƒ!*;
+îÉE•¹Ò7rÑ®-¹h’E.ÌH“\Ø)gÊ\k[©uéĞ3°Ñt¥ée’•Î§åVÚ·&^õa9cÕ‘å´Uq¬{WmZ@X5lf;‹¬UWõìXÕ§Q³ÎvXç´!# â"#L‚!=Ú#ëAVà-Æ°´1
 
-<div id="login">
-<div class="login-box">
-<div style="font-size:42px">ğŸ¬</div>
-<h1>CEDIS WALMART<br>HUAMANTLA</h1>
-<div style="font-size:10px;letter-spacing:3px;color:#0B3D91;font-weight:700">ACCESS â€¢ CENTRO DE DISTRIBUCIÃ“N</div>
-<p id="loginSub">Cada usuario debe registrarse para usar la plataforma.</p>
-<div class="tabs"><button id="tabLogin" class="active" onclick="cambiarTab('login')">ğŸ”‘ Iniciar sesiÃ³n</button><button id="tabReg" onclick="cambiarTab('registro')">ğŸ“ Registrarme</button></div>
-<div id="panelLogin">
-<div id="listaUsuarios" style="text-align:left"></div>
-<label>Tu WhatsApp â€” 10 dÃ­gitos</label><input id="loginTel" placeholder="Ej. 5512345678" type="tel" maxlength="10" inputmode="numeric">
-<label>Tu PIN de 4 dÃ­gitos</label><input id="loginPin" placeholder="â€¢â€¢â€¢â€¢" type="password" maxlength="4" inputmode="numeric">
-<button class="btn-login" onclick="loginConPin()">ğŸ”‘ Entrar con PIN</button>
-<button class="btn-ws2" onclick="loginConCodigo()">ğŸ“² O entrar con cÃ³digo por WhatsApp</button>
-<p id="loginError" style="color:#B42318;font-size:13px;display:none"></p>
-</div>
-<div id="panelRegistro" style="display:none">
-<label>Nombre completo *</label><input id="regNombre" placeholder="Ej. JosÃ© RamÃ­rez">
-<label>WhatsApp â€” 10 dÃ­gitos *</label><input id="regTel" placeholder="Ej. 5512345678" type="tel" maxlength="10" inputmode="numeric">
-<label>Rol *</label><select id="regRol"><option>Guardia / Caseta</option><option>AdministraciÃ³n</option><option>Supervisor</option><option>Operaciones</option></select>
-<label>Turno</label><select id="regTurno"><option>Matutino 06:00 - 14:00</option><option>Vespertino 14:00 - 22:00</option><option>Nocturno 22:00 - 06:00</option><option>Administrativo 09:00 - 18:00</option><option>24 hrs / Rotativo</option></select>
-<label>Crea tu PIN de 4 dÃ­gitos *</label><input id="regPin" placeholder="Ej. 1234" type="password" maxlength="4" inputmode="numeric">
-<label>Confirma tu PIN *</label><input id="regPin2" placeholder="Repite tu PIN" type="password" maxlength="4" inputmode="numeric">
-<button class="btn-ws2" onclick="registrarUsuario()">ğŸ“² Registrarme y enviar cÃ³digo por WhatsApp</button>
-</div>
-<div id="paso2" style="display:none">
-<p style="text-align:left;font-size:13px">Te enviamos un cÃ³digo de 6 dÃ­gitos por WhatsApp a<br><b id="loginTelShow"></b>. EscrÃ­belo aquÃ­:</p>
-<div class="code-box"><input id="c1" maxlength="1" inputmode="numeric" oninput="saltar(this,'c2')"><input id="c2" maxlength="1" inputmode="numeric" oninput="saltar(this,'c3')"><input id="c3" maxlength="1" inputmode="numeric" oninput="saltar(this,'c4')"><input id="c4" maxlength="1" inputmode="numeric" oninput="saltar(this,'c5')"><input id="c5" maxlength="1" inputmode="numeric" oninput="saltar(this,'c6')"><input id="c6" maxlength="1" inputmode="numeric"></div>
-<div id="timerCodigo" style="font-size:12px;color:#B42318;margin-top:10px"></div>
-<button class="btn-login" onclick="verificarCodigo()">âœ… Verificar y entrar</button>
-<button style="background:transparent;border:0;color:#0B3D91;font-weight:600;cursor:pointer;margin-top:12px;font-size:13px" onclick="reenviarCodigo()">â†» No me llegÃ³, reenviar cÃ³digo</button><br>
-<button style="background:transparent;border:0;color:#888;cursor:pointer;margin-top:8px;font-size:12px" onclick="volverPaso1()">â† Volver</button>
-<p id="loginError2" style="color:#B42318;font-size:13px;display:none;margin-top:10px"></p>
-</div>
-<div style="margin-top:18px;font-size:11px;color:#aaa">ğŸ”’ Solo usuarios registrados de CEDIS WALMART HUAMANTLA.<br>El cÃ³digo vence en 5 minutos. Sin API oficial.</div>
-</div>
-</div>
+àÁ.4ª-»(r`*Ú³‹"×Ø…J÷ì¢HM¬°Q[4o¸E‘Ü}n¬(¹û|™[J÷¹å*m>7ş“#·(r[¨tÏ-T¶ãW¸…
+÷ÜBe–[èç#·8r
+•í¹…ÊÜB…ê›lÈ…Êjxö+%íÊ‹Şj’Š5ÒbvÊÅ*Öâ«XJ,VaÕ]¬be±Še»•,‘MV•«X>3iZ®±Š…“øåÈ*²dË*:£%
+«¬‹V’+¤¢cß’Š"¦0Ê5R±ÂÎ”Z1¤¢È8,ÎKÀìôYqiuİ
+6‡/eü¥Œ¿”ñ—2şRÆ_ÊøKÿ *ãß]<¹öŸ	ŒëİIÀ•=úx‡§¾Zö¯–ƒË©½U1°¾} 80·Ïô €2 •v	€Rÿ¿ pï«÷Ô@£Cw |@ú’´9 GÿÜÚè<c,;'€ÍoÚ˜TçoÂû(ÎşT3„fğÎPqc(Æ¬#t©ƒ½îÊ‡ş›·
+„û¶ğ@ !ößÜ¯õ7öß²Œ¡×Ú¯ŞKı:µ¾z_
+ÔA ¿§òOz©íšòÉ*Ÿõó%‡ÖU‹Ğ]×]Æ¹®„ÈsDÂâÀ½ÿ³ûªã)u_™ëİÀĞö¯é:•êbÈÉyLPğQøx å‰¶‚
+ÒTªáñ¦©Y½w×Mñ¦›†×½õnwİT©Ã=/óu{ }ß4EM€ÃàTåÁÌ$xHhôŞ£Za2QëŞŒ
+4Ç¹ò›=v¶ryÌUÇ’qd(¼urÃ”Ñ³=ÂF_Œ ÌÅh`ÒÅÈãÜµ© ›¹öÙŒÃ£FÏÓèuY
+Ãú²PyaønDGk‘|I¬/ÛW4øÍ¶·Ú~)Æ[$üf{âcöÄ0—¡KàU‰8ó(·Ø*O-¥¡çm©Ë•ì#GİĞ­4²ë Û&*>I,9˜dÿ|®x˜µ,WLÌòù
+%	Í]•J›‹Ïuü¨ë‰PËÖ¥7ÀGñZì@–;&¼zXSïÔõìõ'
+è»ÿÖ#³Ñ‹ç"…hù-?o
+K·úná~QõK…\¯êÂL½Vª:÷Ïç§GKº’ù¾Ä«,õùŒvk±İ­¨˜;§¦»f¸‘ï'§W9ÖÿÁ
+ÎgvØ—î=Õ
+©!aä§†íì(•²
+€^GXw±Aõ›È7[Šµ´-ú=?ê+'ÛaÇ¾ˆ;É³Ô¿
+4ì|¢'îë<íõ”`öe4àİ–SÏ=Q0Ì¤o;àÍØ#­ûs½yĞ¹Ë ñ
+@ÔÏwÛüÿ´ 5óo²Û.‘İ=f£=£Øc×¦$í6%=Z›oZrÏ¼ÅF§}×*å†îŒ^½a÷íŞcÊìÉÅÖáúÚ›Ùs–•‹4Şl¯î¦ÈôH¹À{ |mhù€ÛçhviİØÕ9ÁŒmçª¬ Û˜ÁBÏN	ÆÎony›­jf†»Å»üÎØ¤—F‹p{±wöDÍ
+ºÙ²[)„§_wj*âä–oî£¯ªÄQÇI±ql>î'«Á¢ÌİÚboö˜0`ÀR–±×‰ÂŠ÷¤t’©àÉlŒkpgRRY í´RÈB›£ãrÂJ¯;zzSùëU@ÿ*r7ÃcZïÙè>Yëî¥³ĞdàŸ—u+”ÄxÉ„ø`¬šKr·—•wF‚f3ö„7˜ğìãóÉÚ-á;O(ö§gièÊÚ&
+¿ëC–|†~^cU$Ü-z5‹é•¼<ÅÎtoæ²k?aı3-ñ•³»G#aÏñ÷‘3H(&Ê²Íõ£„²{ôsÚrOÄz9QÜ’Qñ%Y’cM¹
+¼ÇTÜù=ìKsàõôª§	Î†‡5—Itõ,¿æ3¼æZU¼­">fŸüà‰±>(MùÚöaîÚö´İı]¹™F»Fªö çfs°É5ikô@ù£tæfèY=®œZ¶,_
+†út.",ê[ìÖÖR0Øº>ğ!»­7 ¾=¯oŒ;«”mFÄ`hmkÁàù+ÊûÊÓ²h…)­:²ÓX`xÏÖµM¦JGO×#ğC¦Û‚#ŒÊØól
+ø0ˆİ †e[n‚Úã©nıªPt¨ŒlŞ)½ÒAæº ½Æ Pe¯œƒÜräq¢=¢
+íw^Á'Ö oegvıÛƒº×Õ×6Æ9E;úò!…‚”wÏ9Zj>gaN+5ghÛH’yí?:D%Émí¬Zœè“c‘¸NÚrS2ú±H1E€û1é7¼ì
+ì—°SÎ¬5ö`õ»,ª÷éïÓÃ;ÊÉ×údÿÁÜ¢ÊÚ´Œö˜jx’×cƒb€¡ÛcÔ§-[çÖ™˜ƒmîN(LY2ı¯İvŠn{jö‰bĞ/Sy´ I¿‘H(Ú'IwOÅØĞ[ÿì!s2d{ì®/!êß#ÕçGMzõáçúM ‡Jíbwôúó—Ÿ~ü¾9÷ıÿçîÕ¾ÿøÓ/ßùé×_Ü«ïşúo_ªğÛ¾ÿóŸ­ÛÕ«WİÑÍ',ºU%Ö/Şz…Øm$)Ôïœ™7N{ğ“‡:í!'7àİÉPOYî›³÷gCáYİãİæüŠƒCüí@xØŸ¤á­_J7Ïœ©‡†"L–­ô³9…w':ãıY6GöA“yÄÕĞqòóÜo$)úşËêñö¤Ç¹·¡‡<“6<möÀŒ”_¥îmŒ"%¥n”|ğYı{ú]" n}Íàß/¼ûõ×/·çS/z–=úbfYL!¬’@ïÎnœğ<$OSË“oô=Ñ…OŸËÉP§@8‡Ÿ út¨óU½5,ÚØıÌSN–ÕM_Yo<»ñú©69÷T>êéHoÏ"3ŸL~®àiu8ÓƒÎJÓéäçº?Sğt³å÷8ƒâ©ÿkÎô8cVsİëí©gñ%K}»u—FÍWåª¡5$äĞwş­KÈ-#'ñÓvÇ¶§ç3{¶§^ã­‹‡Ó‰Õpªáÿ ™ßdº
+endstream
+endobj
+2 0 obj
+<</Type /Page
+/Resources <</ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState <</G3 3 0 R
+/G5 5 0 R>>
+/Font <</F4 4 0 R
+/F6 6 0 R
+/F7 7 0 R
+/F8 8 0 R>>>>
+/MediaBox [0 0 612 792]
+/Contents 9 0 R
+/StructParents 0
+/Tabs /S
+/Parent 10 0 R>>
+endobj
+10 0 obj
+<</Type /Pages
+/Count 1
+/Kids [2 0 R]>>
+endobj
+15 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 14 0 R
+/Pg 2 0 R
+/K 14>>
+endobj
+14 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 13 0 R
+/K 15 0 R>>
+endobj
+17 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 16 0 R
+/Pg 2 0 R
+/K 15>>
+endobj
+16 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 13 0 R
+/K 17 0 R>>
+endobj
+19 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 18 0 R
+/Pg 2 0 R
+/K 16>>
+endobj
+18 0 obj
+<</Type /StructElem
+/S /H2
+/P 13 0 R
+/Pg 2 0 R
+/K [1 19 0 R]>>
+endobj
+23 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 22 0 R
+/Pg 2 0 R
+/K 17>>
+endobj
+22 0 obj
+<</Type /StructElem
+/S /TH
+/P 21 0 R
+/Pg 2 0 R
+/K [2 23 0 R]
+/A [<</O /Table
+/Scope /Row>> <</O /Table
+/RowSpan 1>> <</O /Table
+/ColSpan 1>>]
+/ID (node00000128)>>
+endobj
+25 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 24 0 R
+/Pg 2 0 R
+/K 18>>
+endobj
+24 0 obj
+<</Type /StructElem
+/S /TD
+/P 21 0 R
+/K 25 0 R
+/A [<</O /Table
+/Headers [(node00000128)]>> <</O /Table
+/RowSpan 1>> <</O /Table
+/ColSpan 1>>]>>
+endobj
+21 0 obj
+<</Type /StructElem
+/S /TR
+/P 20 0 R
+/K [22 0 R 24 0 R]>>
+endobj
+28 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 27 0 R
+/Pg 2 0 R
+/K 19>>
+endobj
+27 0 obj
+<</Type /StructElem
+/S /TH
+/P 26 0 R
+/Pg 2 0 R
+/K [3 28 0 R]
+/A [<</O /Table
+/Scope /Row>> <</O /Table
+/RowSpan 1>> <</O /Table
+/ColSpan 1>>]
+/ID (node00000129)>>
+endobj
+30 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 29 0 R
+/Pg 2 0 R
+/K 20>>
+endobj
+29 0 obj
+<</Type /StructElem
+/S /TD
+/P 26 0 R
+/K 30 0 R
+/A [<</O /Table
+/Headers [(node00000129)]>> <</O /Table
+/RowSpan 1>> <</O /Table
+/ColSpan 1>>]>>
+endobj
+26 0 obj
+<</Type /StructElem
+/S /TR
+/P 20 0 R
+/K [27 0 R 29 0 R]>>
+endobj
+33 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 32 0 R
+/Pg 2 0 R
+/K 21>>
+endobj
+32 0 obj
+<</Type /StructElem
+/S /TH
+/P 31 0 R
+/Pg 2 0 R
+/K [4 33 0 R]
+/A [<</O /Table
+/Scope /Row>> <</O /Table
+/RowSpan 1>> <</O /Table
+/ColSpan 1>>]
+/ID (node00000130)>>
+endobj
+35 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 34 0 R
+/Pg 2 0 R
+/K 22>>
+endobj
+34 0 obj
+<</Type /StructElem
+/S /TD
+/P 31 0 R
+/K 35 0 R
+/A [<</O /Table
+/Headers [(node00000130)]>> <</O /Table
+/RowSpan 1>> <</O /Table
+/ColSpan 1>>]>>
+endobj
+31 0 obj
+<</Type /StructElem
+/S /TR
+/P 20 0 R
+/K [32 0 R 34 0 R]>>
+endobj
+38 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 37 0 R
+/Pg 2 0 R
+/K 23>>
+endobj
+37 0 obj
+<</Type /StructElem
+/S /TH
+/P 36 0 R
+/Pg 2 0 R
+/K [5 38 0 R]
+/A [<</O /Table
+/Scope /Row>> <</O /Table
+/RowSpan 1>> <</O /Table
+/ColSpan 1>>]
+/ID (node00000131)>>
+endobj
+40 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 39 0 R
+/Pg 2 0 R
+/K 24>>
+endobj
+39 0 obj
+<</Type /StructElem
+/S /TD
+/P 36 0 R
+/K 40 0 R
+/A [<</O /Table
+/Headers [(node00000131)]>> <</O /Table
+/RowSpan 1>> <</O /Table
+/ColSpan 1>>]>>
+endobj
+36 0 obj
+<</Type /StructElem
+/S /TR
+/P 20 0 R
+/K [37 0 R 39 0 R]>>
+endobj
+43 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 42 0 R
+/Pg 2 0 R
+/K 25>>
+endobj
+42 0 obj
+<</Type /StructElem
+/S /TH
+/P 41 0 R
+/Pg 2 0 R
+/K [6 43 0 R]
+/A [<</O /Table
+/Scope /Row>> <</O /Table
+/RowSpan 1>> <</O /Table
+/ColSpan 1>>]
+/ID (node00000132)>>
+endobj
+45 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 44 0 R
+/Pg 2 0 R
+/K 26>>
+endobj
+44 0 obj
+<</Type /StructElem
+/S /TD
+/P 41 0 R
+/K 45 0 R
+/A [<</O /Table
+/Headers [(node00000132)]>> <</O /Table
+/RowSpan 1>> <</O /Table
+/ColSpan 1>>]>>
+endobj
+41 0 obj
+<</Type /StructElem
+/S /TR
+/P 20 0 R
+/K [42 0 R 44 0 R]>>
+endobj
+48 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 47 0 R
+/Pg 2 0 R
+/K 27>>
+endobj
+47 0 obj
+<</Type /StructElem
+/S /TH
+/P 46 0 R
+/Pg 2 0 R
+/K [7 48 0 R]
+/A [<</O /Table
+/Scope /Row>> <</O /Table
+/RowSpan 1>> <</O /Table
+/ColSpan 1>>]
+/ID (node00000133)>>
+endobj
+50 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 49 0 R
+/Pg 2 0 R
+/K 28>>
+endobj
+49 0 obj
+<</Type /StructElem
+/S /TD
+/P 46 0 R
+/K 50 0 R
+/A [<</O /Table
+/Headers [(node00000133)]>> <</O /Table
+/RowSpan 1>> <</O /Table
+/ColSpan 1>>]>>
+endobj
+46 0 obj
+<</Type /StructElem
+/S /TR
+/P 20 0 R
+/K [47 0 R 49 0 R]>>
+endobj
+20 0 obj
+<</Type /StructElem
+/S /Table
+/P 13 0 R
+/K [21 0 R 26 0 R 31 0 R 36 0 R 41 0 R 46 0 R]>>
+endobj
+52 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 51 0 R
+/Pg 2 0 R
+/K 29>>
+endobj
+51 0 obj
+<</Type /StructElem
+/S /H2
+/P 13 0 R
+/Pg 2 0 R
+/K [8 52 0 R]>>
+endobj
+54 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 53 0 R
+/Pg 2 0 R
+/K 30>>
+endobj
+53 0 obj
+<</Type /StructElem
+/S /P
+/P 13 0 R
+/K 54 0 R>>
+endobj
+56 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 55 0 R
+/Pg 2 0 R
+/K 31>>
+endobj
+55 0 obj
+<</Type /StructElem
+/S /H2
+/P 13 0 R
+/Pg 2 0 R
+/K [9 56 0 R]>>
+endobj
+58 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 57 0 R
+/Pg 2 0 R
+/K 32>>
+endobj
+57 0 obj
+<</Type /StructElem
+/S /P
+/P 13 0 R
+/Pg 2 0 R
+/K [10 58 0 R]>>
+endobj
+60 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 59 0 R
+/Pg 2 0 R
+/K 33>>
+endobj
+59 0 obj
+<</Type /StructElem
+/S /H2
+/P 13 0 R
+/Pg 2 0 R
+/K [11 60 0 R]>>
+endobj
+62 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 61 0 R
+/Pg 2 0 R
+/K 34>>
+endobj
+61 0 obj
+<</Type /StructElem
+/S /P
+/P 13 0 R
+/K 62 0 R>>
+endobj
+64 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 63 0 R
+/Pg 2 0 R
+/K 35>>
+endobj
+63 0 obj
+<</Type /StructElem
+/S /H2
+/P 13 0 R
+/Pg 2 0 R
+/K [12 64 0 R]>>
+endobj
+66 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 65 0 R
+/Pg 2 0 R
+/K 36>>
+endobj
+65 0 obj
+<</Type /StructElem
+/S /P
+/P 13 0 R
+/K 66 0 R>>
+endobj
+68 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 67 0 R
+/Pg 2 0 R
+/K 37>>
+endobj
+67 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 13 0 R
+/Pg 2 0 R
+/K [13 68 0 R]>>
+endobj
+70 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 69 0 R
+/Pg 2 0 R
+/K 39>>
+endobj
+72 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 71 0 R
+/Pg 2 0 R
+/K 40>>
+endobj
+71 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 69 0 R
+/K 72 0 R>>
+endobj
+69 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 13 0 R
+/Pg 2 0 R
+/K [38 70 0 R 71 0 R]>>
+endobj
+74 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 73 0 R
+/Pg 2 0 R
+/K 42>>
+endobj
+75 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 73 0 R
+/Pg 2 0 R
+/K 43>>
+endobj
+73 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 13 0 R
+/Pg 2 0 R
+/K [41 74 0 R 75 0 R]>>
+endobj
+13 0 obj
+<</Type /StructElem
+/S /NonStruct
+/P 12 0 R
+/Pg 2 0 R
+/K [0 14 0 R 16 0 R 18 0 R 20 0 R 51 0 R 53 0 R 55 0 R 57 0 R 59 0 R 61 0 R 63 0 R 65 0 R 67 0 R 69 0 R 73 0 R]>>
+endobj
+12 0 obj
+<</Type /StructElem
+/S /Document
+/Lang (es)
+/P 11 0 R
+/K 13 0 R>>
+endobj
+76 0 obj
+[13 0 R 18 0 R 22 0 R 27 0 R 32 0 R 37 0 R 42 0 R 47 0 R 51 0 R 55 0 R 57 0 R 59 0 R 63 0 R 67 0 R 15 0 R 17 0 R 19 0 R 23 0 R 25 0 R 28 0 R 30 0 R 33 0 R 35 0 R 38 0 R 40 0 R 43 0 R 45 0 R 48 0 R 50 0 R 52 0 R 54 0 R 56 0 R 58 0 R 60 0 R 62 0 R 64 0 R 66 0 R 68 0 R 69 0 R 70 0 R 72 0 R 73 0 R 74 0 R 75 0 R]
+endobj
+77 0 obj
+<</Type /ParentTree
+/Nums [0 76 0 R]>>
+endobj
+78 0 obj
+<</Limits [(node00000128) (node00000133)]
+/Names [(node00000128) 22 0 R (node00000129) 27 0 R (node00000130) 32 0 R (node00000131) 37 0 R (node00000132) 42 0 R (node00000133) 47 0 R]>>
+endobj
+79 0 obj
+<</Kids [78 0 R]>>
+endobj
+11 0 obj
+<</Type /StructTreeRoot
+/K 12 0 R
+/ParentTreeNextKey 1
+/ParentTree 77 0 R
+/IDTree 79 0 R>>
+endobj
+80 0 obj
+<</Type /Catalog
+/Pages 10 0 R
+/MarkInfo <</Type /MarkInfo
+/Marked true>>
+/StructTreeRoot 11 0 R
+/ViewerPreferences <</Type /ViewerPreferences
+/DisplayDocTitle true>>
+/Lang (es)>>
+endobj
+81 0 obj
+<</Length1 5908
+/Filter /FlateDecode
+/Length 747>> stream
+xœí˜OHWÇ?ïÍÌ:±Vk»fB*2î]%nÌº£Š´‰;ĞP	Q("®Í ³»–Õ]vWÙÜzğÔKshMÏ)äÚÒPJ/…È¡‡ŞòçTB.–^RJÕL™q
+¹öĞÃû|aŞï÷æış¼7s¼Æ'hL^[ºs~«^q
+¸±¾åÕµÙ?ú@œ Î—½f“·rõf©üÕŞï şT|ocvğ‹9ËÀt¥â{ƒ;V„	œ«lµÚ¯ó5t/CÏÕÚº—Ko‚ö7$nlyíºö¼üØÛŞ–ŸlLÎƒüD¦^k¶‚ïÉÏÂû$&İA@´
+â\Æ=ˆ¯á(ĞÍà»(şU˜‘‘l  ÁOÉöItŒ–ViÑ|:6 £‡şş£ €ı‡A0°ØQ[|¶úóĞ•‰úŞyvœıñ“»3áøôÛ¾{ÁAğ<Ù6
+ ŒËèf¸…iLé€/Gù€’|Œn!ED¸øş–l›w÷î?:®dì+l3òÂexşú±‹Fˆşá~c¸Xß;LiW®Ê{Æî?Ÿ»Ÿ|Å
+L1o¥²ÒÉOÏˆ9m*7$-1$’½2ıÂY-d,KŞ>ë^_™˜X¹î•·-+3_Ì
+Æ
+EgÜMi÷G.&“£—FgRî¸S,Œdï‚3ĞŸŸ“SÃ¹!9Lt‰^‘NŒŠ¬ÈV„‘/Îg,ë¨äÜY[»ã•,+A~­0–q‹ùq7}8³°¼¼ İO¹Ñ»X	Ÿ’~
+ØàãØœÃmI/³±­uÌë¶ÁìØND'·„O™>.UvğÙ¦Åû¬Sc›&âÓ ÉfäÛ\$‹Ã4‹QÜU<Yì—òØ™îb“c’ÓØ,°É:
+j4©QŠÖ^¡FƒztõhÅ5³Ø¼G•*6‹lR¦B‹fäù4£şvñÙ |—O+)))))ı§*P3¢ï<…B¡P(
+…B¡øÿ1å_¶Øï÷
+endstream
+endobj
+82 0 obj
+<</Type /FontDescriptor
+/FontName /AAAAAA+SegoeFluentIcons
+/Flags 4
+/Ascent 1000
+/Descent 0
+/StemV 244.14063
+/CapHeight -1000
+/ItalicAngle 0
+/FontBBox [-2.4414063 -5.3710938 2558.5938 1002.44141]
+/FontFile2 81 0 R>>
+endobj
+83 0 obj
+<</Type /Font
+/FontDescriptor 82 0 R
+/BaseFont /AAAAAA+SegoeFluentIcons
+/Subtype /CIDFontType2
+/CIDToGIDMap /Identity
+/CIDSystemInfo <</Registry (Adobe)
+/Ordering (Identity)
+/Supplement 0>>
+/W [0 [645.50781]]
+/DW 1000>>
+endobj
+84 0 obj
+<</Filter /FlateDecode
+/Length 232>> stream
+xœ]PËjÃ0¼ë+ö˜‚÷*­ƒ}P5 Kk#¨WB–şû"5I¡‡İe˜™evy;tùü#«1ÃäÉ%\Ã–,Âˆ³'vnÀy›o¨v»˜Èx;tz_3.MI	À?qökN;]ñÈø{r˜<Íp¸¶úÈ¸ŞbüÆ)ƒ`JÃ‰ñöÕÄ7³ ğj;
+)û¼Ÿ®­şS|í¡©øü›Æ‡k4“¡™B²ïû^1$÷¿¹Æé.j:e\ÈK×½T×/
+Ê¡tvK	)×oÔD%‹'|<,†X\¥~ qî
+endstream
+endobj
+4 0 obj
+<</Type /Font
+/Subtype /Type0
+/BaseFont /AAAAAA+SegoeFluentIcons
+/Encoding /Identity-H
+/DescendantFonts [83 0 R]
+/ToUnicode 84 0 R>>
+endobj
+85 0 obj
+<</Length1 28140
+/Filter /FlateDecode
+/Length 15562>> stream
+xœí½	xEş7ş©¾æè™™Ì‘L™	G'™$C€ ’†B5F9TD¼"«ÂŠGtÕu#Ë®»:€«AÑe=X/vu½oDVAñ\Èôßªé		êîï·Ï¾ÏóŸw«Í·ª«ª»¾wU}« A ¨€SNU7¼ùe€th=}LSóEÍË_ì{ q×¬óf,§µ× .àY-ÿ„oyÈ {ñœçœ7~Ìç Ñ€ıÌsf,Z€¢ Qè(çÌ_:Çó«MA`Ä  ê‰¶äy—<ü³§å«ggÛìIR?ôR€¬0¤­möŒ§íç 9@¿¶ó_’sa°¬øäü
+fÍøÉôëgÜ× yğ¼—,~íØ | áógœ7{è½g´ÂF€{mÁ‹“q1@FĞö
+g/øÙg…[õ)Àªƒ€‡vxa1¸@yó&·aüpPÃU€è´Ÿ	õfÉ8™¾ó ¬÷t§××GÎ=ü’+ÍŞØ;½ÉjÄ®)ÍöÚğÙ®ß de
+|3âš´éÛ™GÎ=ú+mŸÀÖó^8…ÜV±CŒ$”Éù—0‡óXEN98§¬ZÙkÈ¦SÃaèw×‰/§'‡õ
+ƒ´M€ØA9ƒ    <5 P08Æ@ÆÃpœŒI˜Š30
+óp.Å ø ğ¾
+«áâî:Ã`o€2³ÿ(LÂœf`>.9®ÿHÃ0>ü'×5ÆÕìºjvÍæv~«ÿ:E~ğšÛØõ>"vRJÚÈZr€›Åıšû5àüïøßñ_ô¾„eb¾¸N4¤S¤Û,E–E–«-¯Y¬·ÚJlwÙî²ÓôKù4ùWôRV(+”'ô¹ptŞë
+»:U›ú+·êêŞìŞì~Û³Ô³Û;Ù»3glÎ¾ˆï'¾ƒş	ş	ş=i§~äz»Ïõeæ
+ZÍ+öO®é}®Åÿ?»n
+Şü ß=¦QMlÌÿ$Í2Š©f™ƒcÍ20JÍ²Ğ«ˆ œfY‚À©˜spfã4ŒÇé˜…X„¹¸ ç#ŒT`(ª{õ
+³~aLa5K03°ğ¸»ã{ÿaT£Õ¨AM˜‹YXˆ
+°`#Œz\€…XÀà,6Ç§¶6
+ó1Ÿ7ç 
+‹±È}Ãõ"ÌF’õtÀÎşÆa6fb!fãb„q
+`6ÎÇT,e¥0&b–â,a#ÏÇ8‡aÆ,\€XŠ…=c…{p¯Dœñ4{7ejÁ
+Ğ†0ÆaÎgï˜…sÍ¾pÚ'Ça	’Œâ]SÑ†¹Œ–ù?ŠÏÆ0Fc.fb>«Á¸Ñ—ÆÌ{.0)
+³Q–`!f1z³\¾˜É†Ö,ÁùH2î…±m¬®	ã1•qg.{î|ÆßØó³YÙ83·“†MŒ²}Ã¬~“í\,è‘â1:hûbÌÀ\ÌÇ"T â lÈ:%®êŸ;-nÖpóàï™^¶¡?Çdğ…ÆaN&æç	“°L˜ÄôÂ$\`æÓÌçüØâ@ø…›±Møg‰w`› `¿ÛÄå8K¼Û¸¶qo#GèÄ6ş)l³Ä°M<ŠmìıËÌüYlt,ª00û^ËRä±¶ùğ7"òcã
+LÄ~3Z…‡Ğ*ÄĞÊ]V¾ÈAÜHÃ ±AÚƒ
+´^H¡•>GûqÏ`?mÜCĞ„«q#ÿj†üo‘Ç¿'çÿc8ıh[­½ïÉA4÷i7qûßŒ—M¼ÎkãFãêçÿ¯$ª4ç6#
+B/š àÕ€6#
+ìFveÈF
+£8n8á2ÂÕ8
+nã(ÜğGàAq^s0À‡ q~È5#ˆ<ã0r‘oüy(0ş
+ EÆ?P€°q…ˆ‡P„bãÂègü‹QbüQ”G?ô7ş0¾E)ß¢?ßb 4ãD™ñ
+¡ÂøbÆ×(C¥ñ5ÊQe|
+T_#Æ`%_¡
+5ÆW¨Æã+Ä1Ôø
+ƒ1Ìø5¨5¾Ä7¾ÄPŒ0¾Ä0kq¢ñ†c¤ñN@ñF`”q'b´q#1Æ8ˆ:4 ¡£Áø£0Öø£q’ñ9ê1Îøc0Şø
+˜`|†±h4>ÃI˜h|†qh2`<N1`& ĞˆÉÆLÄdc?š0ÅØ“1ÕØSpš±“pº±“q†ñ)¦ Ùø§"a|Š©˜fìÃi˜nìÃé8ÓØ‡3p–±Í&p¶ñ	¦a†ñ	¦3x&f{Ñ‚¤±ga¶±gcñ1Zqñ1õÊÆÇ˜Éà,Ì3>FçQ¯o|„98ßøˆÎéÆGhÃão˜‹
+¿aÃ¹Xdü
+ó±ÄØƒóp‘± ç3x.6öĞÕØƒ
+±Ôø
+±Ìø‹\ŒËŒ±Ëİ¸+Œİßí#V»q	V`)~b|€K\†ÕÆ ¸W`9®2va®6vár\cìÂJ\k¼+Ğn¼Ÿ`ñ>Vá§ÆûXë÷p%®7ŞÇU¸ÁxWãFã=\ƒuÆ{¸?3ŞE;n2ŞÅuXo¼‹5¸Ùx ?Å-Æ;¸·ïàtïàFtoc-n7ŞÆ:Üa¼ŸáNãmÜ„»Œ·°woáfüÂx
+·àã-ÜŠ_oâ6to¢÷oâvl0ŞÄø•ñ~Æ¸¿6ŞÀ]¸Ïxwã>ãuü¿3^Ç=¸ßx¿ÄÆëèÄ&ã5ÜËàl6^Ã¯°Åx
+±Åx¿ÆCÆ«ø
+6^Å}è2^ÅoÑe¼‚ßa«ñ
+îÇ#Æ+x /#…Ç—±‰ÁÍøƒñ2¶`»ñ2Ä¿â÷xÂø+Â“Æ_ñ06şŠ.<m¼„­Øa¼„GğŒñÅ³ÆKØ†çŒñ7^Äãş;±;¿àø‹ñ<¿àIŸÂKÆŸñ4^6şŒxÅø3ş„W?ã¼fìÄ³xİØ‰çğ†±ÏãMc'^À[Æ
+Ø‰wŒğgÿ‚wğ"Ş3ÇKØe<¿âãy¼ŒİÆóxÏáUì1Ãkø›ñ^ÇGÆsxÏâMì5Å[Øg<‹·ñ©ñ,ŞÁ§Æ3x Œgğ>3ÁûîÂAãOø _Ân|eìÀ‡îÁ×Æü
+ß;ğ¾5vàc2v`/Oã6Æ>1Æ§îG·ñ0øã)|Nˆñb<‰/o<‰/üŠÆ“øšˆÆø†XŒ'ğ-±OàïÄf<CÄnüÿ ²ñG&ŠñG!ã8J\ÆvtÕØ4ƒqÛ·"LF>h
+’	á.2"[œ-Tg
+±l¡"[(Ë”lAÈølèGXÉ`0ÍàQ¿bğ
+2ø9ƒ ÜÇà;¾Åà¾ÌàN_`ğ9Ÿeğw0øƒO0¸ÁÇÌ`¶‰Á \Ãàu¶3x-ƒÃÊàjW1x9ƒ+\ÎàL'18A'…±Ç… 8EØ]øTŸasÔ¾¿ËÈåU ÙeşĞ²Ër_ú«?ÑÅş@şy
+üüùøùçï{şå
+ó/ÉñåŸ3/Ç—?gn/v[NhvÛ•æå.ò_ZŸYZŸ9¡ÚğZhµëÇÅ¶	!&òàD~‹×(Úõ¸ğwìb0,Üâp×ê]Â¾ÍrNíVc»ğù–Pqmİ(‡ğ5n¾A¥	?g8ïİ"«µ•‘Ó@°’B2uËú~Eu £¿{ÂEFán2
+œ±ëÁ/jµzÑ·œXŸÉû
+ yİ–²X&äÓüDİ_ªÕ~ô1¯é—UÔê‡òkõ©EEµ]Ævİÿ|4Z«¿9pPí©S8mÊnN
+§dGíVÂ¢‡8­û¨];ò€¨}¹›Ó|šÓô·¹µoïæ´.cû–İ•Uì%îİ…µúk@í§sÚãœÖEVo¾Í®u‘+2ÙÊLv¹îºÍ®İ~›]»­ƒÓ:Ö‹Z—±ëáÏrüµëÖò´¬+_{ıµû×
+ÚÚõıŠh…<+˜[;g¹y=—é°¾d@í°¡Ğ†®6Šºyh9§}Û®m%#ÉˆÍœ¦w‘›‹úÕv‘Øæå¼ÖE*¶¬æµ»HÙï‰şF —!l{ª¸¤V" w[¶ç…hşğvÕS»óŠÇö‡ŸFkŸ{†•uÿAÙQ»o§UÎT©~ÓœöÀŠ ^vyØ+ë? v¹
+×@#Wnn·³'ó×Ö^Û.hí«íÚu«yíŠË‰¶|… ­X!wÔÌ`níÌÕD»f5Ñ®^M´+WmÕjAûdõ?VssW“ş«Ih¨/8Äç«ñyû\qŸRí³Uù¤Jó¡Â7ª”L ğa™‚dNN€‹#µp’!d(œÉ0œ@†¡ñ»¿çÉ0Éœ@†`:*B¤Í¼Q4*BìD†‹X‰
+N"
+œ8—XA +N V4~—?J¬ø”Xq„X!A&vL'v\Gìà‰¤óFQiç€ş®š!Îø× ÍY¦¹Š£Î~QWa‘3\äÂHTR…0©¢q;R©¯$
+íÄaQûéıô»»ŸàRİŠÍ.+’Åªğ‚¨€pJ©”_$ñÁ"_Ç¿Ïówá}p®@Q à]9E9±>D
+AKÃ§!Ç
+‘²ƒFQ:¢ßˆâá…#B#‚#|#<#\#l#¤üŒ˜ŸJRF4Nò’F4::×»øğ”TµÖ˜²MšŞ¼‰ë©¸–â®é"˜š®éâ05å©Ÿ6½¹‹äÒæ+C[AR­Wş4¡i©dã©Í©•‰T5-ÜX@cªzr*­Ÿ1°hÑ¢ì}¯²¶i@iCjPÃŒTYCëÖ¸¸‹H
+s»ˆ½aîŒ.bé"ÖÌ}k±FÇ˜¯è"Ãií°†¹­]díÅî‡°û!ÑÌ»zaA-^ò=Ô¾'MèUşWiÑ"mÑâ,u´ÄjSÁT]ã©?ÀŠE›l”ë“¦ŒnLY§4¦¬“¦§ò¢£SÏLiL
+™4=¥DGoW?uGÄÕO>½y”ŒD’Œ@’F’T#IbH’
+$I’DA’HIBôS’F2<šü*ùEò`òóää¾ä;É·’o$_NîL¾|.ùlò™ääSÉ'’Û“%LnJ>\“¼.Ù¼6¹:¹*yyrEryrfrRr\Ò™üŸrâXJüïÑ4q?©ˆfaï$ Scì5®=Ó'§ ß°şH?’éÉí4ˆ¿€ƒg|Ê'à ŒO{¿É8 ÄáA'îÃu¸§ïÏ¶XÍ?!sÛnV/2ós\ˆ•˜ùO6¼¯áµc›œÂF¬5Ë{Ehùv´õÜß‚5&f«X~Ú<6q\Ú…]¸{Èã„û^ÛUô<OãI\	˜†ÉâÛâÛ¸
+Í¸Íßñ¡÷ÁÅ_L:Kp1.Å\Š+Ì¶+ÀÚÎcù:\u¸wãò2&b1’ØxìeRÏbÎc±Ğ¹x÷`%Và\±n®Ü<ŒÏqÎùïÿ~º³p3¶§·¥¿d1Ã‹p÷-àn6¾ÂTŒÅ<œ‹‰–¹é*ìÉDÏ2IØ	·t7Õ™4ğ<„ù yæãÑÿ="Ò³ºÏë¾Èø‰±JüDüPx\ØÏ'…\œË±·ãW¬´w÷æÑÓÓÓÓÓÓÿEi¶á&Üd\iÜ)(åà~ŒÅØt³ØŠp%®Ä™læınE3>ÀhÄ\<hìíó–;Ä ˜†F@<ĞO»29}Zbê”SNnšØ8aü¸“ÆÖ¥×<qÄ	Ãk‡
+R38^]U«(/Ó
+Ğ¿´¤_´8.*,Èåå~_×ãV]N‡"ÛmV‹$
+<GPF‚©`}sÃ¼Tn}kJ‰‰ªá”ròÁ¦X
+P$êÇc‰r³WJÔRğ6¦r&5o‚>,‘’´ã»œœâKÔ/#)xšBá†”P’J¢f$S¦4G¢êk¡öD¢¼,•Wß‰„R\IŠ+ŸâKR|É„ádJÔ¡
+¬f|
+“šé_—±{X$”Â°H"”Â”æTaö6‘ø!$·ÆöãĞ<™´«›”Üú1)äl‚²;ívpR‘ ¥¸5…ìmˆ¥HÎ—)âM_S
+¾CĞÇv
+û4$çE’sS¹õÉÖc<=˜áh$ÜnŸÒì‡"†tcê™ÉÍ›d{}´~¶=Q^VMv¹>Z/ÓŠ”]°‰(#	+pJÃğM¬ò²”‡¢Û@ÿæ¥ôëZS\ItL$)/KyµtÛ×ônBÊ£eKŞL)ƒDJªOY2H„ç¦ô)\ŞT¶½}M—Š™­š’Œ&gœÙœâg$ÊË6/ih›šÊoœ4­9Å—4Ğ¿Ö¶0÷¨ğÂ
+máöèÚÖÖšâK¢c¨ĞûÔ'Ûf·R5!­Ñ1åe)[}óÕ‘í¡”§¾ùê†”[K9¢cRK÷„øö†àÜ0½mo¿:œº{rsïÖ…‰D"X^noˆ6´µ)/k˜7šŠ$Ö#6¦ã“L8úu3Â©•3çetoÆš¬şGÚÕ”òm$‰D"T<ìA“•ÉÖyåy3(™
+óÂí×Íf¤®a¤E"¡pÃ¼1ô>nHá´T°~ZsC[´áØ€áöèŒpŠ/9şÙH$•«Ñ ÛÛ(Š3’£ËË2(§rµcøS›i$Å•Ô§ô©,ÃT&ƒpCJŸ1&aV™¦ÑÇhKë˜D"’‘;_NYJ®+¢ávúFKI*GS#OEÊË¶——5NinbÔ§¸úæC åe“zªI°qJs{ì@(Ã£ÆS£“3ZĞ–­S3ÌõH>I˜ıÙ[wC;åec£c[ÛÛÇFÃcÛ[Ûgt+gFÃj´}“¢´/hh
+3Ë'3ºŒG®
+¥Æ®I¤ÔÖ62¼¼,Lõmì”Æ”wòt*±á¶gQ
+EÜ‰lŸI?ÖlÚYÊRŸ’˜µ«ûËËRJ}s$KİK—qpX(¥£fNá´æ.³˜Î20#…S›S\ˆZ
+Ÿ(i˜{ªÉ P$«0ÔïM6kåe‘µ¡ëºtÌ,/‹¤VNnÎÜ‡13´zLK¤¸VÚ²=Ûâ;¶¬Ì¶ô<Ş”—iøéŸêto}nwG=áÚã?s·ÉÔö©Í]Æ¡a)ë0SÜŞúf>Ä™%.ÄÓ’]‹ªá©€Æ¤<I
+ĞÚÕhøÅhJÕRb}óöĞˆDXu§à!åe©qµ®D}1ú,¡¾9jŠŒH?­‡7E˜KçÃRÄÛ£<á†öVS»z“eN É¶¦-%”¨Ñ”òm(Óßí‰R
+_`.ÍôÔ%c©-…"™)'õÇ)ç~ÊËR¡úæpŠ´6¤0™Â
+á6*ìT¸us‰Pïê.cWëêöšÃ
+´KÈTëD(£ÚÇéÚÿ\ÃW^J]±&Ñ6¼¼,¥Š”—…kR¤•YËÔf“KÃB¦Ñ±ÆSRú¶÷p1ÛçûÜmœÚç®×{é„iœÚsCß›«e_•¹?I
+õ¾w\óøl3R\IØ=2µËØ>,Ô§îÔæ”©jœÒ¼<t)O82zS”\3y“N®9uZó&£·ª@øš©Í›9ÂÕ·NlêG®™Ü¼5è¬–£µ´’Ş„é
+Iã”æÍœ•õmÕ•¬U`ì~V«³fëfuq™:53P)H ‡Y]B¦EÏö0«Ëš©[ÉêXbËfİ.êVİ¦+œƒ
+m"´j³¨[!€`‹B$´i%W?…Uw‘•›lz(Óc%lDÏ`xÍiÇ†>mZób0‘HŒ¦é;Q­Lqõ“R„²}zJ¥BŒDÕT8ïÙP»Jİu*¡Q—ö7ê ç)/ÛTB®™Ô›¦3S9S¦‡R$QÀM¿§–e
+²ßƒçé7¾¼ Ñz™-‹Å*IV+/H¢X$!J™vÉ"Z$Ábáyğ6‹ÅbDÁ"BÅ^«[éXÆ³wöYûšaHÿ™ÄC€"[½P ^äÅïÑfµX)m6^°H²
+X$
+¥-‹Ÿd‘zh“³´I¥ÿ9mâ6‡bíáYm;
+¥ m6‹d³ñ¢URì°ÀJ1Szğ³X%«E°š´Y­VQ¢´QK–c£ÍúC´	øÏ$J›Ëi?öBªB¼ÄKVš@/“6»Í&[-vYm‡L¿¯²Z'¬6“v›ÅfmVA€à°Úl6Q­ªÊ½†³ËöLd¤ÿ,mD¨® ÍFèÕC›]¶ZeYlV§B¿³Yl}i³QÚœôaÉ"Ú¬°Xÿ	m¶¾´™=Eüg¥Í­ÊÇ^Hi,‚åm&Õ²]VlVE%»ÕE¿¶SÌTØì™v›İj·‰v;¥ÍE¿f—,’İ
+*ıcÉv,£¯µÛÿÏÒ&ÁëQ½š‡`,ìc{JA–6EVv›Ã!Zd›ÛI¿ğ£˜y Ë™v»l“í’,‹"DU–eÙb¥>ÇÖG6öc0û¬™¬ÿYÚDHğå8{tÑ&ZE+ÅN¦d‡r*—lwº$«b÷ªPà ˜å@Q2í²bWd‹¢PÚ<Š¢(›E±ÃŞG6ò±Œ¾6û¬™L.HøÏ$ıj>0·'ÚE›ƒ&ĞË¤Íåt¹EuK6§ì÷Ğ¯1À‡3Ó®8e§ÃêtÒ™Ãçt:V;µKYé-“‡IÓÙ “
+}'†?I°"”ë>öBj’,É.š@/“n—Ûëtx½»êæĞ¯K)f¹p¹2íNUQVÕEg€KUU›ls9 8zËÆy,£ºÔ>È˜\è;1üûÉ
+BŞc/¤æ!)’¬Òz™´yİ—3Çgµ»y~úÍ,¥*Õiw¹n—Í­RÚrU·ÛmWìª§£×p®c¥-û¬™”ÿ4mv„
+}=ºÎ\—ÅaQÜ4^¦D}¿ªú6Ùë*Â¯Û
+ÂãÉ´«^—×m÷zè¬˜ïñz½²Sö¸àrõÖ;SNn“·2&úNÿ~²BF¤èû´9<4^YÚ¼9·Ø¯Z˜K¿oö¸¢üÜÚ¼Œ6o†6¯
+—êê5œ»/mŞÿã´•Dƒ=vÌÜ²ÕeuæĞz™*ôò¼Ü<»ÃçäÃ ˆ"Ç—i÷úİ~¯â÷ÑY1ìóûıÕáóÀíé­wŞc¥ÀçïƒŒÉ…¾“Ş¿ŸlP0¨¨G×AŸÍmS4^&CÁ¼Ÿ¯ PvsJ‹D®ßôGÀü~Á—ëÍõ;rƒtVìÌÍÍuyœÁxszËÆäƒß¤ ˜Û “
+}'†?ÙáD…VØ£Ì-Û=vO.M —ÉÆÂ¼üpÀ(jÈ?°yÈ
+¹y™ö@È
+:CytV
+…Ô5ÏŸß×k¸@&
+šN1/Ô “
+üg’Õ±pwf.]Î‘½!š@/Ó3‡
+Š¢¹Áâ~OA°¼ù(å1ädÚs
+yjA¾¢@Ñò
 
-<aside>
-<div class="logo"><div class="icon">ğŸ¬</div><div><b>CEDIS WALMART<br>HUAMANTLA</b><span>ACCESS</span></div></div>
-<div style="background:#D9E4FF;border-radius:10px;padding:10px 12px;margin:0 8px 10px;font-size:12px"><b id="userNombre">â€”</b><br><small id="userRol">â€”</small><br><small id="userTel">â€”</small><br><small id="userTurno" style="color:#0B3D91"></small><br><div style="display:flex;gap:6px;margin-top:8px"><button onclick="cambiarUsuario()" style="flex:1;border:0;background:#fff;padding:6px;border-radius:8px;cursor:pointer;font-size:12px">ğŸ‘¥ Cambiar usuario</button><button onclick="verUsuarios()" style="flex:1;border:0;background:#0B3D91;color:#fff;padding:6px;border-radius:8px;cursor:pointer;font-size:12px">Usuarios</button></div><button onclick="cerrarSesion()" style="margin-top:6px;border:0;background:#fff;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px;width:100%">ğŸšª Cerrar sesiÃ³n</button></div>
-<div class="lbl">CONTROL DE ACCESO</div>
-<div class="menu">
-<button data-view="accesos" class="active" onclick="showView('accesos',this)">ğŸ  Accesos</button>
-<button onclick="openNew('general')">â• Nuevo Acceso</button>
-<button data-view="qr" onclick="showView('qr',this)">ğŸ”³ QR y autorizaciones</button>
-<button data-view="bitacora" onclick="showView('bitacora',this)">ğŸ“‹ BitÃ¡cora</button>
-<button data-view="vehicular" onclick="showView('vehicular',this)">ğŸš— Vehicular <span style="margin-left:auto;font-size:10px;background:#E0F2FF;padding:2px 6px;border-radius:10px" id="countVeh">0</span></button>
-<button data-view="peatonal" onclick="showView('peatonal',this)">ğŸš¶ Peatonal <span style="margin-left:auto;font-size:10px;background:#E6F7ED;padding:2px 6px;border-radius:10px" id="countPea">0</span></button>
-<button data-view="proveedores" onclick="showView('proveedores',this)">ğŸ“¦ Proveedores <span style="margin-left:auto;font-size:10px;background:#FFF3D6;padding:2px 6px;border-radius:10px" id="countProv">0</span></button>
-<button data-view="huespedes" onclick="showView('huespedes',this)">ğŸ¬ Empleados / Internos <span style="margin-left:auto;font-size:10px;background:#D9E4FF;padding:2px 6px;border-radius:10px" id="countHue">0</span></button>
-<button data-view="dentro" onclick="showView('dentro',this)">ğŸ“ Dentro del CEDIS</button>
-<button data-view="puntos" onclick="showView('puntos',this)">ğŸšª Puntos de acceso</button>
-<button data-view="incidencias" onclick="showView('incidencias',this)">âš ï¸ Incidencias <span style="margin-left:auto;font-size:10px;background:#FFE6E6;padding:2px 6px;border-radius:10px" id="countInc">0</span></button>
-<button data-view="instrucciones" onclick="showView('instrucciones',this)">ğŸ“„ Instrucciones</button>
-<button data-view="contingencia" onclick="showView('contingencia',this)">ğŸš¨ Contingencia</button>
-<button data-view="usuarios" onclick="showView('usuarios',this)">ğŸ‘¥ Usuarios del sistema</button>
-</div>
-<div class="lbl">COMUNIDAD</div>
-<div class="menu"><button data-view="amenidades" onclick="showView('amenidades',this)">ğŸŠ Amenidades</button></div>
-</aside>
 
-<main>
-<div class="top"><div><h4>CEDIS WALMART HUAMANTLA â€¢ Centro de DistribuciÃ³n</h4><small>Operaciones â€¢ Huamantla, Tlaxcala â€¢ SesiÃ³n: <b id="topUser">â€”</b></small></div><div style="display:flex;gap:8px"><button class="pill">ES / EN</button><button class="pill">ğŸ”” <span id="notifCount">0</span></button></div></div>
+Ü>w~` ×p¦œòLédŸ5SN&ë;éıûI¡ŠÀÑßS«Å‹ÀÃ‚<]¶^ /Š6±ÚØNÄvÖí¬ªŒ»#î’ˆ;²ïèCÜCİÄ‹·ß$œ‚5éG¸ÓÅØ0J×DU&M„‚a‘x„Å}Ù ÈV«"5YUYj²îãiÆÇ´4ÍSûàµPWWUIZ4DáVIn•›º.ırSzGú2“³p6r~zuÚ’–é/pıßUîfcNØ
+É8¸E&Mè2ê²Lš†ÚØÈ|—qğ÷t }Ö.ãî C[e"í±ĞQİZŠCÏàŞÁ³Kï¸‰K?B."ßËÒëºÿŞı:vÿô!2{À£A/¨åI-§ó›„©	d©	+9İ;ë2ömQ¤&š?$KM\L$-1MÓòvjÔoóvÒq[Jø¨—Œ¸{É’=é²Ÿp#9Ìmæ–G¾®räÔÄ)¡¿æE˜k‰µ Ö¢UU’HM„ÛÜıWL_AŸ[`ì#“ğ<däënH©éğÚ(âc<ÇÇ¤%vá ¨Óª*Å¥5ƒ‡Ä«ı¾éıŠQ£*b£GûGWTÔ×WTŒˆ±Çğğåb xäê‹	*£‰ş0š‹ÅP«ª$Z
+!QÂ—wOº»_ìøÇ%Ò5àpºñ1TÜAÔ}¸ÖíÎó]«Û]Ş„Ë":b.ê4ë4ŒåğÔÆTU’N’¢Å¥¥\Í`Ï!ñ0¯FÂn5æZ¶eáü_/Qwéï—'7¦ßMï$åd ÷òƒé}˜uöCÄvß6~rV·›Kv¯í~{ îñ8Q ;´«ÅBD]§6'±;âU•‘¨ÛÉ[jFòCãÜ+ŞñÓgWYº¤­t¤ğº·ªr²Á¯kˆP® ğ»ÅÍ„za¡÷Z{(+¸V À.¸-Úí¢SìH8-¨ÓÜˆ cušÛƒÚ,ÚÕU•dp-vr–š!CâÕ…œ/ÇÉYœ¼/â‹ÔÉ
+ÉóÂÀ“Z‡UyÆähÃ}Ëšo>¿®ÿ)—L½ª©ˆ{îèuÎ\?ÿä¹zH(=sT8¯BïŸª?)>óÆ–ÓÚ/]0|ÜœDbøÏN:sÍŠ§›3g.–ó[ÅÍˆ…ú(ÿµyŞ~¼µ¸ØŠku—K³ææW‘ù¼¼`A°#ÑÏãõz:^¯½À2ÄJ`U­a+oã­V»h7åÆH;û¬–ÊGFá±*óÔÆò¸kc@-ª“‹÷¯ñÇ«Gr5j$Z» GŠ-5âUÑWÈó[Ç_ùÈ‚K×>Ú¸ôŒXzÁÅ’™é/o½òÚÇ¦­k«MïÙ´8¹yÆ]<9µ°tÜä^G¬_Ï¹kJõ´Ó›,X‡6_ö
+av±Nø0R/ä‰Ø.éªS’\«`uY;6âvº\’S’LEğÔÆãŒyjkİñxÚ]½£ª’¸ã¾¨;êPİ ·“ç§tuİÓ}ÖYÛXO÷#Ÿ4^µô|±ãhÓÍé Èäëç}qèïmâ_õç×P\.0>æÓâf„1cõ~;®D†h¹×êöüÒD^~~¥ËãÉqå0£¨ìeŒ›Ô+Õfì£šˆ»6ËÍ
+Ó@ª¾RªI¾8ã¥ÅT,_N!G¹Í§Ç\²aÆüû.yêmo\yÓ´
+–µvœ‚0kÏY·œ;|céIm£Ol›¨
+š8W9gÜ ò§¹©•'Mûõ×·=JªŞ¼hàíµ§ÿü½k¶èKî¹¤ñ’©å§Ì=aÂ­CcS—ĞĞÑ4ãfáQE#¦ë±a×ZG·{DŸÇê±zwmEES¿kuøÄø‰'Æ;'8ĞQ4ğ¶DQ®ã¤„Ã’%ÔƒÚ`F…z¬ä€»¶6FE¡PTUz©M”–RÓÈX‹d)ä}&†š¤Ö˜¤{»ŸÖ¯~V]Ëù'Î¿éô3nš?âüé#gÖ÷³ì¾sæüæ²†ÍÏU7¯I8qŞè‘s›Êâ%£N¯ª:C/-ÑÏ¨®9£®˜ÜX»(9%8ø—³N¹jæĞa3¯:yÖ/  §$ÕuÇ#G^pÇüúù š8ôˆ¹“*´¦s¹DüŒQ%¥£Î¨Ü¬—”j¦zÀ¼±à‡Œ Fè~	©é’ªxRÓ¯÷=PäŠ¹8W—±ŸN4§S„+–Ë¦ˆ
+?¨­5yUUéíå¯ùğİ13ç‡®¨ĞõŠŠÑG7÷¸s}ë;`
+/êe
+±JÄ¦*hâ¬6»Ld‡ÓÅ
 
-<div id="view-accesos" class="view">
-<div class="kpis"><div class="kpi"><b id="kHoy">0</b><span>EVENTOS HOY</span></div><div class="kpi"><b id="kEntradas">0</b><span>ENTRADAS</span></div><div class="kpi"><b id="kDentro">0</b><span>TODAVÃA DENTRO</span></div><div class="kpi"><b id="kSalida">0</b><span>SALIDAS</span></div></div>
-<div class="card"><div class="card-head"><div><small style="color:#0B3D91;font-weight:700">CEDIS WALMART HUAMANTLA â€¢ BITÃCORA AUDITABLE</small><h1>BitÃ¡cora auditable</h1><p>Cada registro guarda quÃ© usuario lo hizo. No se puede editar ni eliminar.</p></div><div style="display:flex;gap:8px"><button class="btn-exp" onclick="exportar()">â¬‡ Exportar</button><button class="btn-new" onclick="openNew('general')">+ Nuevo Acceso</button></div></div>
-<div style="background:#FFF8E1;border:1px solid #FFE9A8;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:14px">ğŸ”’ <b>BitÃ¡cora protegida â€” Append-only.</b></div>
-<div class="search-row"><input id="buscador" placeholder="ğŸ” Buscar persona, empresa, placa, WMH-, VEH-, PEA-, PROV-, EMP-..." oninput="render()"><select id="filtroTipo" onchange="render()"><option value="todos">Todos</option><option value="entrada">Solo Entradas</option><option value="salida">Solo Salidas</option></select><select id="filtroDia" onchange="render()"><option value="hoy">Hoy</option><option value="todos">Todos los dÃ­as</option></select></div>
-<div style="overflow:auto"><table><thead><tr><th>FECHA / HORA</th><th>TIPO / EVENTO</th><th>PERSONA / EMPRESA</th><th>PUNTO</th><th>OPERADOR</th><th>DETALLE</th><th>RESULTADO</th><th>ACCIONES</th></tr></thead><tbody id="tbody"></tbody></table></div>
-</div>
-</div>
+/…•'´EÊ2‘t{¤¥ËØÎ
+2ı^¿––œ›]eÅêšİã§HºÕÅñ.~mÂå’x"Z]ŠÌsN›Ãn/É% b—±WwÊ
+&"È ÜbÌiZK‹'P‹X¬®6¦A
+>¥>•§¾«iOyµU•šF4M£^æêíÛÛ·«W;·o·o'ZKK$ÊGø(‰{ùÒşQÉÂ‹Gní¾û†G¹Òûïú@–»ã}².MÍõnVáè£İ?§z¼şÆWì€
+á]±9ˆ$^ */P,+d4YƒnwpmÂíÎ%È]›€‡¨k„·å*%ZR(¥&eyA—qp‹Cjb¹’Éõ˜,5ˆ´›¸ürñÑÏ*KM>_ÄK—K«riUî
+t‡è;Ğe|KßAïu]MDtM]8|¢iu
+šÖò‰V›­q×~ß¬è
+Ê²–¸;Â´Åâóû}9B”wÇ«‡ÔdómäÖGŞZ½xíıéCÏşmûéÜsÓ/ÓÄ‡Ö]ú`©àŞzS×‘KW]¹ô¥îî£k.MÓYñ,c¯°FÜnÓ]
+v2dO\¢ğ6ª$Š‚&>(£É.ÃG+êe4ù|^Î»6Áy!…—e‡Õ±6a WR•ª“‰, TÊ\•rM].ª©I¤L½²Ô$š{jc-Z¼×Œd–´¸;ÎÔ…––)†[E$ã1i1^=TXs×ôŸÓ7’;ÉÈ®êxäïé¤è“7î1•´4“'l9=ıPzúpúÙVjÉÛ q¤iA·è¥à	x¢Š°1¥°R¥¨8Š©@Å),wt_S1:LÕp˜butûô ,59n%ÕFIµQ=²­`²Ïè@ÚÔôªYQ3ÙgŠ=îR
+*æ0%•wÇ)Í‘md
+÷mzzú®W^#ydx÷CbGwCúÁôy"wäfRA|\Jÿ Ø
+ôÁ’mmBâˆ´V«”ì±¯M'®Mp¼`¬€C²S„ía;EØ¾‚˜Ô‘.ã0E˜å²ÔDzkk<N—=ª!Óª*#wÄgşñv[¹7º_ä¤îÃÜ$±ãÖtô–´İÄï&¶Î?G/£¸¸8"ógµx¬dmÂÊÓƒ™“(^ÅK¢xI+,]ÆŠ—Åä:Í©µÄäÌ¼ 73O-Õ#¶¨f(Eİş¦B¹7D.­ŞÒ}%ıY@Fó÷‹›‘‹ûuìÄ%Ud:‚‚¦``m"´"«é.¹HæìÇt=ğ©²JY "¦c…¯ËøŒ"Js½˜ùˆP_K FÀÌAík	&-lİp¼IÄ=µŒ×`Ş³DŠü€9¸#5aÿéCéé+É½¤~ß]÷öEúRøÍÆeéd÷ÌKÉ2–4‘û&>r~úÁô¡ôÁô³õdİ­ù_2ıYª³òkVI´®Õ*‰GôØy‰·Ò@C‹YB/'„P2ˆ‡ª
+qXÚC =ÚCX!šP4-HŒçø4jûuuuYEŠº©¼è5.|¹±;oãFî£Üõİ
+Åîë¸%ÈàI’lG£>„„x8uu$ö{<N’7Š È1öršØçéz¼LˆËFTQ’¬¼um‚÷Ê¼H}{>ÅO5zP£‡•gRû0uÎŞe¦:g·;nO·®ÑgFNYãm!9ÙÕ²Ûç´7~?uÈÓ?ÜÈqFúoÁ
+ıÉ|‡Éí{Ä¨¸CÏ_î$µNn!ƒÈpÂ©AÅA&ªtëíÌÎÛt×ÙTnwªD©ÙğN—‹¨
+@@s)ğØE*…Ì\E¥ R
+:hZĞ!İFMÈÊì'K¶[jãñ•›¦é$­µ´Ğ9™”ö2‘Ä‡%q"Ü³¯ûµ"‹°q£àrÁ—ºoãn,qt;ºÏò‡¸
+»'™2â;Åˆ¸J·yÆí-*S†ƒ¦R°–å2Ë÷n±³|×Ë·ëA{Ñ8Q´|O³ˆ©Y¤Ëø’ÑDÄŞ¾Êt®Ì·Öe<TÜá;»ƒ9]ì8œ6±”ŠáİwiYâ%¥Ş!^n¡Ÿø§Yæ³ÕÎPZòçÑæ<n‡¾§4y´"ÚÕB$ÓÒØ)ğRş R“×ÑËPzÔî.ãKJÛÔ8wL£1­¶ZóÔjZLk‰3Âj3"¢âa‡–HÔ=xhT²&)¿ÊŠøLZÒÂ_9… 7íŸ’øü‚õ÷HWÜ%iyäåŸXxïŒAG6
+c+gşäQ]ì8\T{Ñp~O†3¢.vÀ‹ßé‹²P&—pd9!2µ»Œ&—ÕäË!=ÆÖ"
+6;o#®ïû	7qS~¸İ”UnúL®,5¹}²h¥}­´¯•öµ®°™|°eu53fåZ[mrƒİÄË0ƒ…1zÔõJkÜqQÿswa¾G²n|‹ûs¹C°o.Öb·ùZì8rûØ¼‘ëù/Í•0Pì€Ü¨+ÎEAÁÚ„¢ğœ‡—×&xŞB%l±öÑr•j-&U‘B*PêÔU5G!”¶Œ
+PÈ
+ÎÔY®ËøšÑÆ	,”Ôg5ØkA@ï«*ÙÒĞYŒ®ı`.úÔIn$íu§?şü±Ôı§S\a÷n±c×
+/¤r{º¼k-É7©Ú.v ıñ¨>¼ÁExİI\QÄ@¡ÕZ¸6aµÚ
+ä‚µ	™'ö€ÍMéËÈ‰Ò×o¹{)G.%„ëã‡JY)Ÿs
+Ôù0+Xø½%İ”¥İ\QØÍ…’I•»Zİ¡µª©«‰}À¬±øqkß³Ïj!-gÓÍAe›ùlÀÅWÈ ˆ;³W,
+ÛŸ99ª1Ö¾‘üö¬»–Œ.?uÉø~5•±‚îM{êÎ=¹lıOÉºa§T ºï;b­7´6.ŸÙàÔÃNŠñ§v*=é}Ñ Xjìåß7£Õ}5dB[BÆä‘±>28¨ i•¸‚¦Ì¡)—rätMnÚj+ó
+Áª<„ˆÂ‡‚z°`m"(€™'UUÒÚD•7*+¦\+¦Œ.¦Œ.^îõ’2ZWFëÊh]Ùr57—,5…mÄfJ¬ÇÍ†™|Ë,}Ô§ØjyAuçÙgµ¸ãÕns×eºó–¡5…<Û+Tpı+øÌ<‚È)äÇöåK‹Ï;¯üöÛâÓ–Ôø“Ö¡§¯ÙÒòÊŒËÿ4ôüÓ‡œ´¨±©½íÄSÚ5§8ÙÖ2|GaeÄ³hşğÓOÕ¯ôä³.4síYñÇšƒ§œ0tÒè‘%¥Sç\6iŞÏÎ(ûŠ@è¿:%(l¾B—y%qmB¢3St‡u}áäxqô_D:ãq”=eGÁ­àéÒ‹ÏF„yŞfµéT]ÆöÍtŸ¥¹{UŒeDİŒU0ó¢sv["FÙªIIÏÜ˜Å(r‡Ó"G×Cy€¥•Îd”^"KóÈE9ä" Y¤%6²Œ#¡°‚¦<
+r¨
+Ød4yé6ÉA'0M
+ıÁ»]A“İJ·È¶Ì–4t&b©|m
+š@wê¡.ãÅ-
+¡ù®-–ïÕ½2iR*Ò¤„¤I	Ê„NŒÏèÅÔÃ(t1Ğé .Ùê2`Î³.:HµQ"º¼É.óö¯D¸€Íî
+„©3§Ê OìÒs4¹(Q.)ÀË@+ -toŸ™w4w<ù/ë}3É\5ôM-™D2³›¥zf'3·´¦Ï}:ı¦W¤œôëO¦ÏÜJª¼¢(æ‘A*U« H‰Øqx¬?eÂØ#‰Glh¬™.L<òÛÚ¦Áô_T#ğ •–³õÈ"‰6BDŞãàEŞÆQÇÄQÇÄI½1÷d4×ıLuDÇrÀ%±i_Ã.Ò‹kîxìwVƒèÌK]òÎ8x	õÈ=4­éşÓñ?QRoÏ'“Ä£—tÆ9ù5İ—(‹‡p×€ĞÓLH²Ğİ©HD D%a6"e|-Õ /¢à‡‹DNóÅ2‘ğ"²6!xè‡jºa’ØI'jRvV!ŠbŞåPw¡Pú,"e6Xîzµ±Xv}”ñ·uÇü-˜¦ÑY‡Ğˆ6=›’G»øÁG^âGusÄ…GJo	/ßJçÍiÆ^~•DŠğ}Š¤Øˆ*H,,$ûnNÈTe9ßC||¾˜¿>!ú]ºMçr9<õ	vUº8—\tüÂa5á2+¼¯Íıègz€RD"®ÜUVJ¥•N 1+±ÆZ4í“ø±	4µdwPšiígİAE¢5QzTQ£–”¨QÌ»-Iòåø©‡äWu
+ç¾xÛïÈyëú[&s;ÿ¾pñ¹‰Kïº»ë«HQL#âŠ­éŸÜT¬N>§ñìûV±38c¯0UÜ¸C×`'ªÄûˆÏå[Ÿpù-![h}Â¦
+8>î´*h.‚tÒTXş¡'KMÁ`‘Äyhwíî¡İ=«™×sS÷ÇQE&ì®¨×†¸ÏjÂä@×;û¬–’¨/³ªW{|*-æMÂ —F‹%r²ĞÙ),ıäé÷¿ùüü{/_ÿë;¯¾áş›n÷w·¾>ğqÚH?Ï¿áòM{¿ï‰? ÕØËÏ‚ğáJ}z3Ol®\'ÃGEŠÖ'8?Û8¯OXU„ÒD?‚R¤&™“¥¦2‘i|üºx•˜Cw
+´£íµY¦K@M‹Ç´^Ç4æn¹ª’®J¤h1jÃœŞ2RÊ·^tÏÛé¯Hñ—WŸ³ğ'?ö±»®º(v)ø°›Ä«7Núàá _LP)¶{Õ”âíú0—DT)Ÿ)4CTƒ‰Ïé“}ë²ê‚ÛqüF`53š{ÈÔÜƒú ¦¹EAJ`¤WY©uXT™©´­½…Ø[Ÿ{„È²ªJ3•˜ËwÇùŒø2¢ÔNaágü˜àÕ—[…ÎÎÎ7ÿöŞë®½ïşÄ{ Mª7p—ùğ–Ë~ûÎ›vîÈPÍ¿+Ğ¯grñÀï]¢Jİƒ•ËÎq’D„\²>‘›+¸lÂú„Íïò¯O¸ÔË-Äâ§«a*>‹«¼,¾¬`¢×œÍ¼æ4ä¥³Ô½ŞP.óX„2,³¦Y¥P6(42¢P{8nQ¬}RMß²°]#FüTÀ¾nx|ıK)+,ü»İåBªãwk¯~ïÍCÄõì³ïl$W_²ø/yı¾GvÌ$îÏIyúèÇ5×ß¹á*º/¬¸»%9hß
+ÕØ®§±OÀYÑáPÖ'.·>á!
+¨jÆ@ÿáBEtÚ(Y6J–’e[m7w ,Ï,?Òí,’à÷Åü¤¥W4!^M£k-Z<vìÉÍÂ>uTÜ¥ÑbŸ/s­‰³“ƒ wwå‰¿=xğ—<ğÈueâ™¡7ï\st
+¿xÍ†_<ê¡M
+ªD%xNWíá]N¢Jı˜.[»Œ]LTl§=\vÑ6gYŸàòíQGt}Âá¸|Ş‚õ	¯*ørıü÷<´M4÷j”8¶ZÕ(İ¶şB˜v
+Ó®aÚ5¼J¥V©¢«TÑÕXÿcŠŞËs âÙĞW¯EÅœ‰ãì–5Â",a·©şª‡ªÍñêß½çñë÷sr©°äÓ?|rä­¿$…ÎÎ{—İúÛ{¯iÿİ”îÆu¶’u
+"îˆHo¸¾û/·\zÿ»ºoçST
+6 ü!q?Ü¸YÀ©„S‰*ŸÍ§.ª¾ßŸ°E%²–H/d–ïUßë®¶qæ¥Mæ¥b[]oß°æñN¼.iŠDİ*%ÖŒÎÄÃnşPçg—tvv
+½E¦q'}ëÚîmâşîyO¤Ï‡2G|2\8YBš5N—Ã6“w(üL£òø9iµÃÄÍaâæp¸ÕŒÂÒ]‡FÔŒÕí8î\ËuÇ—YV^Wíì…'XQ6òğQúå/gO2<q®>˜ãˆ*8¼³¦;d
+Î­Oğùş™ªêL£Rú“/·»‰˜İDÌnÏËÍ ÖB1Û‘A-;5ì0#ë%½#s½OßÈ„ç;zÂè]“L¼µ£éÏÃ·•“9üAÒƒ¿©d‚¸<†ë~âã~P Ò¦ìn„ˆÂ1¦±/TXœrBg§¸?óFiªDŞ}h¼BÆ
+¤°ËØû0]–GŸße¼¨—Ñ>?QÑç	 c}¢ ¨z]vâùgÃï×óéøN»Ç>:ÇM;ºiG7íè^í¡›¬*º¢pÒEèøíûj»n¯ìºƒ4¹ìDáÃûêÊÌ¼£i*
+NMªª5¢4	Æâñº:zˆ³éX#g·h™@U©©¯=zËÎ½ıª¼ÒÔÎ¹—ÍıYç'ó×tv
+ç½4÷‚…»Énâonİ~Uw×J*~¿¶»KÀ=,9û•ôÙ=6Êf,j£îc6jwe­ô‡ôíØhÎÿØFs~ÄFMıAÍĞê£FºìÂâw6næÆ‘±[J©úÍoî4W“„ ;i¾Væê2×Ïúü’²>!©ÇKi•Ïœ^}™­¤ÔöUú8_—ñ[rø|¹.:)¹ìôhš>âZÅSOÌÓ‰‹ÏeëÆÜ¾K–ãO¥4±5ô„¾ğYÿZ3¸”›òaú
+’wğo„¤?}÷Î®Gî¸ë¾û‚¤è áHqú£Ãß¤ßä7¼şØCıóãÛ_¤«ãô@êzŸÕq(»:\’¹>şß­=Çoğş—«ã>³MvuÜ#±²:ŞñŞá7ÿ´ guÜ½^|ıÁXÓyx ›‡)İëõšÌR’„xs1ér9ÌÅ¤Ãíüş$ûŸ^Lâß£Y#Qwï•ä÷¦ÒNáÜ¯şø	Á=‹N¢—ßôÛ
+«n¼/=»úâ=`ª
+×wï\¿âş·ÿ´éÙ§3–Ém<P‘Ø
+ÅØ«÷§$[|V`çœìĞûñ§}«-]ÆWº“ÆXé‰šEì{PQKwu;««cuÙ%Qi±åĞ6mòÜŸvv
+Ñz1?-²ã¾îo¼<©“z‹6c/ï‚¨À/ô\K)áı„·)ÄFcÖD4•¢è¡ü­¡%û0¶6à*rÊ¹9¹ë9*è–ğ2Oør~}¢Ü(\åraÀ*znÁ¢	a±RäD±TÈ7}İ,hG#v=áº™p]PİAãtl…Ã¶ßgÓ@?^ı/ÃtmWıâ’ºÓªÆœÓ}şO¯œ{áÏ*&Ô›3âÀúë&İY’šuãÀÚ²¨74´¡ù„q4–Vl˜à+­	2¨8'ohÃ´‘LèG9¤û¸+Ärp™~Ï´4'ÇÃyèîÍn·8%Ùb‘Ö',.ÀA¿dpHI¶º¨]RƒY-˜_Á<áè‰(=¶éµÔ­Å´ìR®_z¶pU•=ìw³UîPv‚ËönÜÃÏN•Ju.;yd¹=LÊ¸³Ö®I¿´¦ûç4³ï-¿Û‡îè—Ñ¿Ğ‡Œ—Èx‰ğ&XO‰øxET¨Í©.«‹|má".„Ì„Íšßóeçry?4_m±SU¥©ª÷xƒ;vÈ™±µ)æî-ìvÇİ*õ-î8¿»S˜óZzİ/]r{ç= ¹d÷Cém›nàè×¹N€Æp°Lw,•ÉR\LÈE=•Ù¥Ë4|$°p;`ÈÍ.²
+û(C¶ğœwÉÙĞ5óéC ıŞhó1Å¾´j}_WËÎš²á<Ò+†Ç?ŸnûEú² ‰P`ì~¢
+8
+İÁ)'6äög¢¨ü:~Í½K÷.ó’EN²T!‹ídO–âÍ~ã¤û%%{g§w|öm¦.)fÎN¢¼ÔåÓM#¡ ªéi,“n;u7;šRÙ©)ƒ|æüÊA&ºi$U¢{RŸLšxÉíd‡Kç9Î'Óï\6+ô[w<Fõ³÷QÓG9m\Ôür)JHÜëÄ	¿.½‘LùÃ³Ş<A´ó1Ò’Şü‡~Ÿ@(“§%2±(fkH?H¾åìé{ú$÷Sv¦
+ùWú•øíºİ‘Cà Gr¨ËØ±dFÈaE¦<w).•IX%rÏ
+Zbrvfµ€H2¯ädEŸ“½ßAŠ)zå˜èµ=Ÿ!Äâq­.«¼ŒbB²«é¡Ç‚¹ü«é+öèZMÙe#§¤<D|¢*‰.päÌôŸynz‚Oİïª
+æı™˜(¿@ ?«¸WwÚ%"Ñ˜hĞŒ‰fNœşe˜SÏÒø/‚§ë‚O×'¬®‰şh04“ú„Dùİ÷pÍGæÎê~›÷ó/}tMœµÆ02QÉÎ•b@,¸ŸĞß3è2ç)«(áŠİ¥ĞjˆVÃÈD]Xïq™ŞÄeöî*P<%\~ïŞÍ Éô~
+ ®‰õ%D/!Rï¾™ìf®“Ù›ß ı”ü[AŒ£º­Àk÷”‚ìL„IìİSLLFgúsÆİ–›«H#¹¼:É­Üü‘«+pêom
+ó„µì¤û€<úñpïmÖ=m7ßÜÖ¶n¹u]Û9·Ğ"®àÉŞ‡/á	Ïa%Ë£?VÈÄÙ£^NI¾ü}Éî"ãzö`ôWÜ¨Òı¼
+¾Ü=¤ôÚ{}oë%°ÿûWTØÌuŠ›áÅ$İeW¨¢B‘8	)hò>ølOév¯Ãay+ápë¼û­„Gl ;i{Mà$–÷‰§6ö‰9‡ŸİBr¤hq´‰²P
+Î¹ÎÖ)'MoÔ|Vëé£¦N2UÜ<÷ÊÁÚ…ç^1¸l1€ÿ‰wZ™
+endstream
+endobj
+86 0 obj
+<</Type /FontDescriptor
+/FontName /BAAAAA+SegoeUI
+/Flags 4
+/Ascent 1079.10156
+/Descent -250.97656
+/StemV 53.222656
+/CapHeight -700.19531
+/ItalicAngle 0
+/FontBBox [-572.75391 -411.13281 1999.0234 1298.33984]
+/FontFile2 85 0 R>>
+endobj
+87 0 obj
+<</Type /Font
+/FontDescriptor 86 0 R
+/BaseFont /BAAAAA+SegoeUI
+/Subtype /CIDFontType2
+/CIDToGIDMap /Identity
+/CIDSystemInfo <</Registry (Adobe)
+/Ordering (Identity)
+/Supplement 0>>
+/W [0 [645.50781 0 0 273.92578] 11 12 301.75781 15 [216.79688 399.90234 216.79688 389.64844] 19 27 539.0625 29 [216.79688] 36 [645.01953 573.24219 619.14063 701.17188 505.85938 488.28125 686.03516 709.96094 266.11328 356.93359 580.07813 470.70313 897.94922 748.04688 0 560.05859 0 598.14453 531.25 523.92578 0 0 934.08203 0 552.73438 570.3125] 68 [508.78906 587.89063 461.91406 588.86719 522.94922 312.98828 588.86719 565.91797] 76 79 242.1875 80 [861.32813 565.91797 585.9375 587.89063 588.86719 347.65625 424.31641 338.86719 565.91797 479.00391 0 458.98438 483.88672 452.14844] 105 [508.78906] 112 [522.94922 0 0 0 242.1875 0 0 0 565.91797 585.9375] 135 [406.25]]
+/DW 0>>
+endobj
+88 0 obj
+<</Filter /FlateDecode
+/Length 356>> stream
+xœ]’Ínƒ0„ï~
+“C„1ˆ„RR$ıQi€ÀB‘ŠAsÈÛWìäGêĞ·ÌxgµöòòPšÁIïÓNMENvƒi-§‹mH¨Œğµl‡ÆİˆßÍXÏÂËËCu=;KÓM"M¥ô¾¨ÎÎ^åjßN'Z
+ïÃ¶d ÓËÕ1¯ÖÂ«.óüK#'•È2ÙR'¼ü­ßë‘¤Ç¶MÙ’qƒ»nyõT|_g’šÙGšfjé<×
+ÙÚô$R¥”ÊdZE‘	2í¿ÿ¾†íÔ5?µeyÉT)­²…üS°½€Ğ´g
+à‹à
+ö ˜i‹S^}¦Xv t %LÅM	_0%q&S­´æAn‰“{şç¼©rÌ¬ª`òcs.j´|ş„èD(BiqX€‰#$aQÜÂw	Ñ(B¤Ê8¹
+€ÈËR–ËóØxs±–ŒãÆ[^ö;z\Âyš×òü±-¸
+endstream
+endobj
+6 0 obj
+<</Type /Font
+/Subtype /Type0
+/BaseFont /BAAAAA+SegoeUI
+/Encoding /Identity-H
+/DescendantFonts [87 0 R]
+/ToUnicode 88 0 R>>
+endobj
+89 0 obj
+<</Length1 18364
+/Filter /FlateDecode
+/Length 10337>> stream
+xœí{y|TÕÙÿ÷ÜmöåÎL–™	Ë$L’!„H4IØ"!ÚL „E"‹ˆÊÒBãŠˆK´ÕZ¤µµzÁ·6ÚÚb‹
+*UDD\Q¬Ä
+-’{~=w&adñmßÏûşşês?sî9ÏYı9çŞ™`'€ \45R<1ı§¯ ¤@ã%Uë¯¨_¹ °€x`öÂ¦vá:~
+Àù Ü8ûŠ¥•#Ûæ ÛãĞ9ís¯}c.w0Î˜Û´¤~„ bfTæ.X1'ï¥İÏ EöÖæ…WÖ½¾aàø0¼İÚÒÔLªJ/È Ã[[[š\VÃ$€Ì 0 uáÒ+ÿ8Æ6àw \ù‚E³›^Xº{ÀmH`aÓ•íBÈò@2 .kZØRÖ] $ Ükí‹–,¥S° å¬¿}qKûüÏ3ô€ş5@( =ŒpBG)l`º¹…û
+Ø8ØÁµ ÷ªqm´t[ó,@ ı½*`ûê»ù'^²©ÚŠ©p‹†»k·L¸ê–Kmå_Ã¯×:ıºüQv?´õxËwóOŞlS³A`è_º¹?B„^ì£ ñ'îünÌáz‘3é98ñÈ§’œ85 »¾÷¨SˆEÿ Ç@(ë v1ÍÀË–œé¯QuAÀ• Òa #ˆ £0“q1ZĞ†+°_Rª­0E…*LÂT4a.$úèÁ³^×¡™ïCğ¿½*Ñ‚lÀç¤‘ü‚œ8ûÅÍÒ®.noâç~ïú5ß#äk×SÂÇbÚ9®ÛÅCÒ i‰ô’ô’n„®]÷€v=©ÏĞOÕoĞ`(44ËŒíÆß²Ë$ş¯Œù!Á–>Eq%?¨ÇsÆşFú²æ]xMèÂT¡
+Ë„.ºpó¿³–x?ŒıõCØ,ŒÆfa06‹
+&œkT‹Í’Œ	Â'ØÜ‡®ÁAA¶¸ÿúÂ$”	ÇÑÁïÃ8á+Œê0NÃ³úntpc°¨_î1èĞÕ¡CØ‡áCŒcóØ8>‚¾£ùLöa™p	Ë}ëÓ“ÿ?ÿ LÈğ¿	ÜB”Ğa‹pÁ åõYÉ:µÉ: =&$ë<ÒQ˜¬
+)u>ø’u	l˜ŠÌÅ"´àbŒGFc — ‹±mX„Ë@	†¢Å)ãÚŒ@ÿŒ¾ûé#B Å(D1JÀD´a6c–`æ`)¨Ä",F»V6ai’æP0
 
-<div id="view-vehicular" class="view" style="display:none"><div class="card"><div class="card-head"><div><span class="tag-veh">ğŸš— VEHICULAR â€¢ VEH-</span><h1>Vehicular</h1></div><button class="btn-new" onclick="openNew('vehicular')">+ Nuevo Vehicular</button></div><div class="search-row"><input id="searchVeh" placeholder="ğŸ” Buscar vehicular..." oninput="renderAll()"></div><div style="overflow:auto"><table><thead><tr><th>CÃ“DIGO</th><th>CONDUCTOR</th><th>VEHÃCULO / PLACAS</th><th>NAVE</th><th>WHATSAPP</th><th>FECHA</th><th>ACCIONES</th></tr></thead><tbody id="tbodyVeh"></tbody></table></div></div></div>
-<div id="view-peatonal" class="view" style="display:none"><div class="card"><div class="card-head"><div><span class="tag-pea">ğŸš¶ PEATONAL â€¢ PEA-</span><h1>Peatonal</h1></div><button class="btn-new" onclick="openNew('peatonal')">+ Nuevo Peatonal</button></div><div class="search-row"><input id="searchPea" placeholder="ğŸ” Buscar peatonal..." oninput="renderAll()"></div><div style="overflow:auto"><table><thead><tr><th>CÃ“DIGO</th><th>VISITANTE</th><th>EMPRESA / MOTIVO</th><th>PUNTO</th><th>WHATSAPP</th><th>FECHA</th><th>ACCIONES</th></tr></thead><tbody id="tbodyPea"></tbody></table></div></div></div>
-<div id="view-proveedores" class="view" style="display:none"><div class="card"><div class="card-head"><div><span class="tag-prov">ğŸ“¦ PROVEEDORES â€¢ PROV-</span><h1>Proveedores</h1></div><button class="btn-new" onclick="openNew('proveedores')">+ Nuevo Proveedor</button></div><div class="search-row"><input id="searchProv" placeholder="ğŸ” Buscar proveedor..." oninput="renderAll()"><select id="filtroProvServicio" onchange="renderAll()"><option value="todos">Todos los servicios</option><option>Mantenimiento</option><option>Limpieza</option><option>Seguridad</option><option>Entrega</option><option>InstalaciÃ³n</option><option>ConstrucciÃ³n</option><option>Otro</option></select></div><div style="overflow:auto"><table><thead><tr><th>CÃ“DIGO</th><th>EMPRESA</th><th>CONTACTO / PLACAS</th><th>SERVICIO / NAVE</th><th>WHATSAPP</th><th>FECHA</th><th>ACCIONES</th></tr></thead><tbody id="tbodyProv"></tbody></table></div></div></div>
-<div id="view-huespedes" class="view" style="display:none"><div class="card"><div class="card-head"><div><span class="tag-hue">ğŸ¬ EMPLEADOS / INTERNOS â€¢ EMP-</span><h1>Empleados / Internos del CEDIS</h1><p>Personal fijo del CEDIS Walmart Huamantla.</p></div><button class="btn-new" onclick="openNew('huespedes')">+ Registrar Empleado</button></div><div class="search-row"><input id="searchHue" placeholder="ğŸ” Buscar empleado..." oninput="renderAll()"><select id="filtroHueTipo" onchange="renderAll()"><option value="todos">Todos los tipos</option><option>Propietario</option><option>Inquilino</option><option>Empleado fijo</option><option>Residente</option><option>Administrador</option></select><select id="filtroHueNave" onchange="renderAll()"><option value="todos">Todas las naves</option><option>Nave 1</option><option>Nave 2</option><option>Nave 3</option><option>Nave 4</option></select></div><div style="overflow:auto"><table><thead><tr><th>CÃ“DIGO</th><th>EMPLEADO</th><th>EMPRESA / NAVE / UNIDAD</th><th>TIPO / VIGENCIA</th><th>CONTACTO</th><th>REGISTRADO</th><th>ACCIONES</th></tr></thead><tbody id="tbodyHue"></tbody></table></div></div></div>
-<div id="view-incidencias" class="view" style="display:none"><div class="card"><div class="card-head"><div><span class="tag-inc">âš ï¸ INCIDENCIAS â€¢ REPORTE PDF</span><h1>Incidencias</h1></div><div style="display:flex;gap:8px"><button class="btn-exp" onclick="exportarIncidenciasCSV()">â¬‡ Exportar CSV</button><button class="btn-new" onclick="openIncidencia()">+ Nueva Incidencia</button></div></div><div class="search-row"><input id="searchInc" placeholder="ğŸ” Buscar incidencia..." oninput="renderInc()"><select id="filtroIncTipo" onchange="renderInc()"><option value="todos">Todos los tipos</option><option>Accidente</option><option>Robo / Hurto</option><option>DaÃ±o a propiedad</option><option>Falla de equipo</option><option>Conflicto / AgresiÃ³n</option><option>Ingreso no autorizado</option><option>Emergencia mÃ©dica</option><option>Otro</option></select><select id="filtroIncEstado" onchange="renderInc()"><option value="todos">Todos los estados</option><option>Abierta</option><option>En seguimiento</option><option>Resuelta</option><option>Cerrada</option></select></div><div style="overflow:auto"><table><thead><tr><th>FOLIO</th><th>TIPO / PRIORIDAD</th><th>FECHA / LUGAR</th><th>INVOLUCRADOS</th><th>DESCRIPCIÃ“N</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="tbodyInc"></tbody></table></div></div></div>
-<div id="view-usuarios" class="view" style="display:none"><div class="card"><div class="card-head"><div><span class="tag-hue">ğŸ‘¥ USUARIOS DEL SISTEMA</span><h1>Usuarios registrados</h1></div><button class="btn-new" onclick="cambiarUsuario()">+ Registrar otro usuario</button></div><div class="search-row"><input id="searchUsuarios" placeholder="ğŸ” Buscar usuario..." oninput="renderUsuarios()"></div><div style="overflow:auto"><table><thead><tr><th>USUARIO</th><th>WHATSAPP</th><th>ROL / TURNO</th><th>REGISTRADO</th><th>ÃšLTIMO ACCESO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="tbodyUsuarios"></tbody></table></div></div></div>
-<div id="view-qr" class="view" style="display:none"><div class="card"><h1>QR y autorizaciones</h1><p>Genera un acceso y el QR aparece al instante.</p><button class="btn-new" style="margin-top:12px" onclick="openNew('general')">+ Generar QR</button><div id="ultimoQR" style="margin-top:14px"></div></div></div>
-<div id="view-generic" class="view" style="display:none"><div class="card"><div class="card-head"><div><h1 id="genericTitle">SecciÃ³n</h1><p id="genericDesc">SecciÃ³n editable.</p></div><button class="btn-new" onclick="addGeneric()">+ Agregar</button></div><div class="search-row"><input id="genericSearch" placeholder="ğŸ” Buscar..." oninput="renderGeneric()"></div><div style="overflow:auto"><table><thead><tr><th>NOMBRE</th><th>DETALLE</th><th>ESTADO</th><th>FECHA</th><th>ACCIONES</th></tr></thead><tbody id="genericBody"></tbody></table></div></div></div>
-</main>
+° Ô¢
+sÑŠ¥X¢µZ°Dãï
+´ YiQûŒC
+fa1Z°\„v´à2Ôa…V
+àB4aa™Fya®ÆQ ³±íXÅı´ı¼"Š òú[¥È×øhÂ´£ŒC.ÓÖ˜ùÉ±°­šöÆaš5‰rÕ¡mš,
+ÎÉÏML¿m˜…¶IÓÆ÷eL¬³()i@£²‹1[“·OËËÑ¤Í`.C³¦½ –¢UÃMÄxÔiÚiÓæ]¦éw¤6¿EÑ‚…˜¥i»Y+IúÆ4üÍ¶mhï·â)9XÿR4¡
 
-<div id="reporteInc"><div class="reporte"><div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0B3D91;padding-bottom:12px"><div><div style="font-size:12px;letter-spacing:3px;color:#0B3D91;font-weight:700">CEDIS WALMART HUAMANTLA â€¢ CENTRO DE DISTRIBUCIÃ“N</div><h1>Reporte de Incidencia</h1><div style="color:#666;font-size:13px">Control de Acceso â€¢ Huamantla, Tlaxcala</div></div><div style="text-align:right"><div style="font-size:12px;color:#888">FOLIO</div><div id="repFolio" style="font-size:22px;font-weight:800"></div><div id="repFechaGen" style="font-size:12px;color:#888"></div></div></div><h2>1. Datos generales</h2><table><tr><th style="width:30%">Fecha y hora</th><td id="repFecha"></td></tr><tr><th>Tipo</th><td id="repTipo"></td></tr><tr><th>Prioridad</th><td id="repPrioridad"></td></tr><tr><th>UbicaciÃ³n</th><td id="repUbicacion"></td></tr><tr><th>Guardia que reporta</th><td id="repGuardia"></td></tr><tr><th>Estado</th><td id="repEstado"></td></tr></table><h2>2. Personas involucradas</h2><p id="repInvolucrados" style="white-space:pre-wrap"></p><h2>3. DescripciÃ³n</h2><p id="repDescripcion" style="white-space:pre-wrap;background:#fafafa;border:1px solid #eee;padding:14px;border-radius:8px"></p><h2>4. Acciones tomadas</h2><p id="repAcciones" style="white-space:pre-wrap"></p><h2>5. Evidencia</h2><p id="repEvidencia" style="white-space:pre-wrap"></p><div class="firma"><div><br><br>Guardia que reporta<br><small id="repFirmaGuardia"></small></div><div><br><br>AdministraciÃ³n / Firma<br><small>Nombre y firma</small></div></div><div class="no-print" style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn-new" onclick="window.print()" style="padding:14px 22px">â¬‡ Exportar a PDF / Imprimir</button><button class="btn-ws" onclick="enviarReporteWhatsApp()" style="width:auto;padding:14px 22px">ğŸ“² Enviar por WhatsApp</button><button class="btn-light" onclick="copiarReporte()" style="width:auto;padding:14px 22px">ğŸ“‹ Copiar</button><button class="btn-light" onclick="document.getElementById('reporteInc').classList.remove('open')" style="width:auto;padding:14px 22px">âœ• Cerrar</button></div></div></div>
+°CÿŒˆĞ‚‹„# ˆ	ŸÆ.6XÊŞ;àñf¼¶×ãÍ¸úÿêkÒv¿êñf\±ÜãÍXØîñf,XäñfÌ¿ÌãŸÙêÅéK—¹Üsç¹ÜsÚ\îŒ–V—¿¥µãòô´%«*Ó‚+*Ó‚‘Qfá"¢ß€$Ë€pì1‹\ë>Ùfr•=A·
+Ÿ=æÏ)«e¾Á-Â— (L–Ÿi,~ü˜É^VñıÏ~…ûÉ¨˜…ûö.üõWbø«o„p7İşØ7¡PY7İËüÆé)ûø0>|ˆ
+Ç9İeÃ&S_äÂµ/ráª§È"Ô‘EàÈ"²`ÍÿgrYHæƒC˜, ó·ñáš'É|²:Vu¯¾ïn1|ïİBø»¹p×İRøîMÆpÓO…ğO7ráÛ7
+áÛ6ˆá
+ùğÆMîlûìÀlnìÏ¸ğ]›lÙwnâÃwlâÂİô@Ìº)wPÙ%›ÈÎMäËã:ßã^™v·ÚÊ m¤56„Ú)„?éäÃ7t
+áë;¥pç:CøÇ«IxÍ*!¼z•^¹J^µ×Ö9Ë—V6k	¯_GÂ×­#ák×‰áuRxí:]Ø_êö
+w»KÜan[Ôm.vŠÜR¡›¸1Ô=ÊL.B„\L 5pc2¹ídB,B}n;ú™õHuşQb::òhÍÑ?ıî¨h:6ıØ
+Ç¾;&áivŞ@ë ¶<É~‚Ì!scNÛ°5?lË	Y „lYÙÖ@¶íIÒDf‘öØ¥f›]6Œ&³¤Ó›yA4ƒpf‰÷eÛø
+ş"ş=^¸ïó“L‹O—nqÛ½‡à²Dü$¿|Hù ò¼òå9åò¬r¹¯Ü]î(·•Ê¥r¾å“£uDqÔ ¦n´â$5¨™:Z‰†kºù@­R®Q“§×o%äæ¸
++Üún‚:EXßÍ¡NqTN›^ßMÒXw‡ÿ	¥¦±ã¦x8œ©4×L­WÖdÆ•bV¹53¥xŠâŸK´bÉiØ­ƒòª•!ÕMJ~uc•6`©r¤Z9VİÖ¤
+U)G«Û”cÕÊÑP¢7œ² 9ƒ,YzŠ^
+ñ%‰¢±$¼d‰ÆÍ’¥KÂaÅ§TÔL=
+ÓK¶˜~&×®Qôµ5Š~òt%=4ºFy¾¶F>yºb†vN' `Æ·z
+=T…FªÂ¨•&˜¨
+3Ì´Xi/¬°Ñ“°ÁNOÂ™„ ı¸èwpj¥
+^úÜğÑğh¥iô|H§'†ú¤#“ş~dÑ ÙôÈD€~‹,é·ÈFıöŸÏè7jeré7!~ƒH¿A.ÑãÈÃ`z1„Ç „é×Œ|ú5†`(ıaDèWÈG!ı
+(¢_a(ŠéWˆhe!†Ñ/Q„ú%Š1œ~‰(Jé—†ô
+” Œ~á8~R”Ó/0B+Ëp>ıçáú9F¢‚~rŒ¢Çp>FÓc¸ Uô*PM!†júFaı£1–~†JŒ£Ÿ¡
+ãéQTc=Š1¨¡G1Ò£‡‰´ ãqíÁL¦=¨ÁÚƒ
+1…ÁDÔÒ#˜„:zábz“q	=‚)øıµ¨§Ÿb*âôSÔaıc:ı—`ı?ÂLú	êµ2Kéß1
+Môï˜®•30›~Œ4Ó1-ôc\Š9ô01—fû
+=ŒYZ9óèa4c>=Äö/zsp=ÄN'ôZÑN?B.§aÓ0KèGX€eôC,ÄôC\¦•‹°œ~ÈÎôC\ô ãjzK´r)®¡ ±+é ¸«è ÿ|Î\C?øçSØú>Và'ô}\¥•Wc}× ƒ¾•¸–À*\G`5ÖÓXƒëé{ø1:é{ø	n¤ïa-n¢ïan¦ï¢7Ó÷p-n¡ïâ:ÜJßÅzÜFßÅõØHßA'n§ïàl¢ïàFÜAßÆM¸“¾›q7}· ‹¾[ÑEßÂÜCßÂm¸—¾…ø}
+·ã>ú&6á~ú&îÀÏé›¸Ğ7q~A÷ãnl¦ûÑ… é~Üƒ-t?îÅ/éø)~EßÀÏğ}÷á7ô
+ÜßĞ}ø9~K÷á<B÷áx”îÃfl¥¯ãA­Ü‚môuüÑ×ñ+<F÷â!<N÷â×ø=İ‹ß ›îÅÃè¦¯á·x‚¾†Gğ$}
+âtü‰îÁV­Ü†?Ó=xÛéü¦¯âwø
+}ã¯ôUüÏĞWÑgèn<gén<‰çénü;énü/ĞWğ^¤¯àOZùgì¢¯`;vÑ—ñ4^¦/ã/x…¾Œ¿jåì¦Ã3ØCÿ†gñıÃ^ú7<×é.ìÄ>º
+/à
+º
+/b?İ…—ğ&}	»ğ6}	ÓÊ—ñ}	¯à]ú"vã }¯â}ú"öàú"^ÃAúöâCú^ÇGôìÃ!úŞÀaºûñ1İ‰7ñ	İ‰·ğ)İ‰·ñ)}ï ‡>wq”>÷´ò Ñçğ>>§Ïá|IŸÅA­ü_Ñgñ¾¦ÏâÓgqßÒgñ1¾¥Ïàï8AŸÁ'ø>ƒOµòzéôhåQPºŸBwà!ô¯øœğô¯øB+¿$ı+¾""ı
+¾&:ú'zú|Cô/ø–éÓø 1Ñ§q‚˜éÓøXèÓ8Ilt;z‰n‡ª•”Èt; Àí&£î´w!àEHRPìu$%ŞÂÀ ×ı-
+$¨“ Óñ oÔét:AtRâÓ9Aw6$cÅlÒŸ…'¶lê=`$C’'ƒĞéßãIÒé’<™Ø\QÙÿ>Oì!×bÖãÔÓn-Á“0ösa4ê>•'^Òë ×
+€`ÖëõzQ™6ÏJ6EĞ³ód³ÏàI ƒ”	0éõ¦DÃl2 zƒ)uyƒÎ ‡ÁÀx²²¹’N2èÏA6EĞ3Ad/4mÿ"OfCO³‘Ğœº¼Qo4ÀhÑf4’N2ÎA¶ŒgC2d»)QIAëÁ–Mb,ı\X,FfÀïñdÒ›0i<ÙFó©ÿ9ONÙ|LRPÀj4Z
+›Õ˜LÖÔåÍ³fãI6›Íf½^Ç´yV²)‚	,*ÜNëéá!À–Mbl&“-ÑíÀl¶¥ô›,F‹	
 
-<div id="pase">
-<div style="font-size:12px;letter-spacing:3px;color:#0B3D91;font-weight:700">CEDIS WALMART HUAMANTLA</div>
-<h2 style="margin:6px 0" id="paseTipo">Pase de Acceso</h2>
-<div style="background:#E6F7ED;color:#1A7A3A;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700" id="paseEstado">âœ… ACCESO AUTORIZADO</div>
-<div class="codigo" id="paseCodigo" style="margin-top:10px"></div>
-<div id="paseNombre" style="font-size:20px;font-weight:700"></div>
-<div id="paseEmpresa" style="color:#666"></div>
-<div class="pase-datos" id="paseDatos"></div>
-<div id="paseQR"></div>
-<p style="color:#888;font-size:13px;max-width:440px">Muestra este QR en caseta.</p>
-<button class="btn-pase" onclick="document.getElementById('pase').classList.remove('open')">âœ• Cerrar pase</button>
-</div>
+§Åb±è
+z‹I³ù¹Ár.|ûéá¡3ÁÊ %‹YN4œ`±Ê©ËÛÌ6
+lVj›Íf3š6Ë9È¦z&0Vüiò<™ag‚r.«Õ™h¸]2`³»R——-²
+²…Zš]–e“Ùd·ƒlŠ g‹ÔL¿óôÕ[ 3HA¹ ·ÍæN4¼ `—İ)ıv‡Õa‡Cf<ù‡Ãl19ì€? ³!YT2İ§‡‡Á
+¶lê/à“eo¢‘æs§7Ud—Í%Ãåd¡–ét¹\«Ù)ŸC)‚	,*‚Ygòdƒ“Ái<9úxJOsN§/Ud—İå€ËÅxÊr1l—ãªøoyÊÍñ²F;ÜRPé€ßåLO423¼€ÛãO]Şëğºàõ°PËñx½^›İêqƒlŠ g‹Ô!yşÓ3…É	ƒTíñd%Á@:àKËJ]>İ•îEzš0ç¥¥§§Ë{š÷dS=X¤’uzÈš]Hg‚
+ 9>_0ÑÊ ÒıÁ”ş´LOF22XøÉÈÈÌp¸i@Úñ”q6$Ë@ÅC‰J
+ÚƒL)¨ëOhÊË22 ¤ôû³}Ù~dgYëĞ¬ììl—Ç™å üøÈ>’eñ{×,v1‘Ä.ø¾?BHŠJ'Jz@?ÔÁôkm<Ô'O»àäÆÑ¾–%4ÚóC}ò£~‡°[CoKvßƒ;ğ öâês.pŒ, Õÿ­T u¤’‘VEÊI¸¿^F¸­œ—X‰_àï8€}ø'ˆ„÷ñ-ş‚OÎ²°’Bc	™@BäNâøã^À
+ )&vìÁzÜˆ•èÀåØƒ/p(u
+mV&\w9~‡q~œìüš“µ[±ˆ•» s ó ŸAÆ<‰{ñ¶œ’ëÿ#°7Ó5çêÔµ©Ed$I9K» K÷3ê¥äÀí ÀÃâ{ß©sÔIBôT*¥=ä2‘dà öãoØı¸IıB]ß»°÷~º–^.ß^­ü=B®Ã³Ø‡µPğşŸIÿøü şÿÿÀÿ5¬Åq;n§ôÔb°äÂ#ƒ1j½Øˆ[ĞÌ@Æ;±`
+É&jĞ†ÿ:m•½h&£µo§$N~ ÀïÅI@ìâæéÓâuµMšxaÍ„ñãÆ©=*VqÁùå#Ï+Q:¼dX´¸¨02´ ?<dğ y¹B9Á@vVf†?=Íçõ¸]N‡l·Y-f“Ñ ×I¢ÀsùÄ§ø*ë«ç)i•Š9T² ó¤c#
+ş`HD#ñ‚ä(E+pÖ(®Éõ[W¤ğéC&)|®ı‹ ÇD Zr!74¡©YT[Ù_÷÷÷ÇãùJze}0èW¸\…Ë¯ğ¹
+Ÿ;¡)Ğ¬Ø'× Y‡†¯`r=ûtÓFı
+Fã~µõJV_3?“O tûilN"ö­æ´Ê*®­0 ÀÍ†åÊ °ÂåÚ”k«!¢×
+q*Ä=Qãû$Ø´#Î¢ƒêæy¡êæ6%­²¹ñ”N%4t:këå¨?Ô˜®QŸR¿Õd¬U¶ãùĞØj4U†*M¡˜Cí[‰ù¢U8sõy[9è-ùŠƒ±[Í>ó”Ø
+
+—ª
+ƒùŠóTO7İ~cjG¸¯æLÔL(R¥¢K0hSbM
+nlÍßŞyc·³ÃææPsÓŒz…oŠäoŸ[İZ§dÔLV¯ğ¹ÕìÓØ`æ®Ò
+f¼@uk 3TÅúZ>7TÅŒş=|skK#sÒª*ÈW•õ×·ûGeıuÕŠV,¡*ÅrÕ‡~¾³Ú×`ÍÎÎëÊıSêS{ƒ¬ŒÇã¾‚ü@gu¨ºµ±ª ¿zŞhf’H¿Ù4oß¬'vCS@Y3k^Â÷šnìóÿ`§]1úƒÁ`™G›˜Tesã<Æò¼&&fõ¼@ç
+-š¨7j¢ƒş@õ¼*öaÕ
+.V|•Óê«[CÕ§:CM…Ï=}n0¨¤…ÙÄÎÎjÆbSóè‚üËJZøÿ,&üa¢p¹•J¬N»¡N³A Z‰5UÅ“¨ä€ilëi¬ŠÇƒ	»ó¹E—{84èd+êrWØÜ,Èß^_S[_]å×¤W¸Êúó{|şxA~Íä~4ñÕÔÖwFzü	ÕL
+ÕLIxAk_ÑX—`®ßòÁ`<9^[u—Ï¿+^?&4¦±³sL(0¦³±³©›®™
+ØC[ÍæÎöêÆ€ù¤©›>yƒ_sc\±7¶’ó
+òÌßÆÔÖ(Î)Ó™yÆZ›É¢"áÊñ¾1“ÏÕŒ3EW©HZœuÚä+æÊú ?0†¥—nzl„_±`aPpq}·³5ŸÕŠ&SëÎÏ"…çV·MM*Èìs–÷¦$±ñ‚ü`ÅĞ
+İ1Ì*È*k¦Ô'ÚÌòoC,+\#ëÙŞ×ã¾˜õ¬éëéŸŞ
+äûØ¯~Ğ§Sı¹S9eMÿZºmV¶×ÕwÓoG(úIs;+ëy?—¬q~ÕŒá=P®xÃÚD¦eP¸Ó
+¼RìaE¬¬ßî/ ì² )ÈWÆ…YÔp¹öWB;	ËpÙR®ÃÃ©-¥óŞ
+qö;O º³1é]©b%7€æÖ³Ë¦¹öb>îOŒ—!&áKZJKfêÜ1,–üÁÄˆ	qÅÊò±b=¢ùŠ¿²> ÆjS´J :ĞÊŒ­«´4÷§¢»éÆ*–öêÕlˆ?éÖqÂµOóµİÃ×ÜàW~|c¼õ¼‚|%6$X(QH£-uõI-ğ'£ˆÑÏDù~¿ûÆœ©İšºïµRÖeB°¦®¿ÁÖUÆ„û–J´Ç†ı©Íq§uïë†ÂåäñL©İtûÿ÷pSë•XUS[¿ÒÛO82zkˆ¬Ÿ²5FÖOV¿•Ãè'ì@`}]ı6p•£ã[ õSêŸ 1
+Ë1,C²F€5PCjjë·qzm¼ÿ‰°Fë4„ÖİM áô}8‚Ùİ\gOÊÓÅÀav·è‰õ0»[ŸÀ­Ñpl“?fcú˜!fæ,œ+a¨mbLÿ$™‰…ø·®á*k5t7Y³Õó'F¬Ä®¿øé‹§Õ?f†…øµ2fğOS­Q¸ÊÉ
+ajŸ®d1#Cv%¾ÓßigéZ‰‡YJûˆåÁ¶ª‚ü­¹dıäT™f(®šÚé~…Ä
+À±ßa
+ëÄ+ÀC‡ô˜IGx¼(Dv9Ê"»ÙU±«¨0* åÜ ÜÂ¿{òqîñŞ	â':o&`=L^&E0Á³BR¦Ãix4ÀòièAE¸¨PÌÉ+6<Zìq»$â˜Ô:ò”¹micÆÍh;¾„¾Lüf±
+<B1Çó|ŠÙÏùE²'Îq\¤¡GFv1c AÂoî­Vqİb×?®”Ö³_D½ğ1ñI˜ŠÉ¤3Æé
+÷Äy³^Ï™uœ²ˆ£,L|‘ô¢B" e+¯“‡/åcê3éc'_2äê7ëÅ'OŒ.ñzEbĞ^	‚©€`·a jcCñ_oµòyN'®'VŞãtz<rWÜ£Àã8ïCEXFÔ—(#²£¬L’È¥3Ò{¢¬é)’ ,vWz_2,/”£“‡G‹³8·ËÊé¬<ù-×xrÌ„öòŠKGZç?ñĞ>]øÛ++ÎoY7¶0^5ˆHê‰—=zÃüpAí”©‘37ÏŠ²yw6ÌîZÕV”S9ê,£‡¸
+9Xn29|×[­Y×Ç$i Øw=vpFé&£ÉxwÜd
+ºƒüİq;i$¼`šÍAŒ¼ÃávÛï»uI¹˜$ÑÈÌ†°ì@™/¢İˆ†NˆÇÄì‘Ë"eE…¥²'Z<œÉ*‰J†%Åô¸í¢Ûãq»„`Î²[·¯¸î—·u\M|ûn]çÎ·¿VŞ¥¨oª½ïFˆ³­µ¡±õ‹'m Ü…ÏşL=<Vtş¾cç'ì¡Yì‚nŒˆùm’ˆ7Äd«d vı¾¸ [u:É*IıeüG‰/¦÷GeÌ¢îÌLq_J˜cğİ?¬è½eê¶-·«’KBµÓfˆ]'¯<¢¾Iò¾ixç“'¯$_êøñ
+ÜL
+NímşŒØ0‹Åu½$¥Û>1Æ´/‹Œ#oà²şî¸,{MŞ¤z9#Oˆ7Íd½'n’P†¯"ÊÔ×§Ğ>e¦Û{ú¼¥O‘Á3( ùDH!”sóÆ-+oR÷,Ú0œû¦÷„kâˆwN¨¯Ó—s‰uÚò9{e> ªêûÒÇ;ö«=àØ·Yâ±
+:Øp},Ó¦#ˆYâô£‰˜,V/˜“Ñ`Ìænúm¬È„‰fQâx½ÍÆoˆÛlfÄ
+¼(éô&³MI2^e!O.rb¤!ÊÂµØá-CÄ[\-+‹0µËQÙQ–½ÑBûuâöíÛ·Û¯c%¹tfCC0È ù 	ò|ŞÀ¤ãÅ
+êısT®E}€3’Õ.Y§]÷’
+õi±ëäOÉ Ãk*.PÓ™lÄ{5yìˆÄ2`Ø‡ƒè7Æ	/¬XˆÅâ0¬
+ "
+L™ZZ‚¥¦¨Èvy9é¢›ÉIî¤z©úà÷¿úYÏëbWoµºUm6\rrÿ®OY¦Ùœüß‘	ccƒ%ÃÆ¸$9bÜ'NÜçxA/èô`‘Œ«¤p$ÒĞSÌhG£‘H’|ÒÒE…Á Ü	8¹™©êÉ^5Ì¥‰]ê?Ô§Õjw’2ÿ¾ØÎ‹åh´8½Î¡'ãz^’$Mœ´* +Ôqº~’I‚2FŒô“âßW%²[¨Oñç
+ÕûÕ½{Ä.L ‡ÅóÅmHÃŒX”¹0'ˆ‰Ó³àónŒû|N=ç¼-Î9M&‹Şr[\/x½n»É„Un·ß¾RŒh.[¦%‚¾„‘".³÷Ì4äJÁ ˜ö‹½r^(‡s»<ÑâRÆ™xş«êóêõrò_dŞ‡l9¶³÷àÓK«Ô÷¹Y+Èj2™Ô’_W¨»ÕïŞ|ç‹ ñ.©ñö­FÆB¥f2ĞTjâˆhsFƒÃÈVË²Û$êW …Îiè)+ÖX²ôàe¹ ¡a0!yC7c„x¼Ñ¼9(>¢>Ù»u˜KĞ«/“\ÙÀ  'E|ÇEƒ.¼÷ä±ëä#Ï+ŞÈ§1dÚ{NÜ¼óÂ±!§dŞ—ÃÊ€›¸İi¶•|ä4OªĞJ’#iº`ÉsêKê5¤“T“(¹Z]®¾úëçŸà—;ş”F6Ñ¤lV/S¯>¢Î~G_İûíç¯¿÷m2*„?j¾bGY,Ç„ŸÆM&sğÆŸÆy^Z°Z9«Õa"«\ab-Na)é,L	Ù¥EH dXVŸ"'¸,u§z²k5áT•Ub—Zú†ú5÷_ê¨ØßÙ©@&nC	nŒÅ%é%&ºÁDLs§q‚ÏåãL6b°#ÒÁñÈ &É0T x¢éÙìÛãAË‘QáöxÔ™>tÀJ™]0ƒ¡´/¦4†í¯±FcÛş,Û˜´Šœ°ç¥3piCJe'Z|W2l(70/m½ÑbWÊ‡r¬œÛ•Åy³x¶û†ròfıè¥Öó§ŸŸU8uñè_=8í—·ÿvü€‹§Å •N» 'oLsÅ%×Ï6ıŞ——\±·”ÄÆ÷,É2zÄ0ÿ˜niÿyk‘?Cİ›–—fvç• ”E‹Ò L™³öGWş¢%û†XØ¨e­‚˜—wQ7Æ%"DnU!OxŞ —5ñ¢Å‘¾(ª8¾ÂFu®úGµMX*lün¡°‘è˜Ş7ÒÃb‰Ø
+Æ¼œaCœsšy‘Ç*“É¦[
+NH$ÁTT0¿#ö`@–ƒrâ&–ônéí&UÄNL¤’[Ø{·œ/?¹]İL&ó2¿*£‡ùıBÜÈÆ†Ø½Î§ãRšÄ™Ò½„÷oòÃd7qÑ”é$n>SÌ¼3.z:l6‹ÓrWÜi·™<èH˜mé×ê#=e	Q£ıù"\sfÛ"¶
+ÛE¶Km‹l«m·Øî³üq$OU²£Œm˜`ÛGaa)%,	I¡œ¼{n.;h”
+Èb‰.Pü~u¯0÷…M¿!MÄóøïıÑLò¸ºïÉ®šX¼}ãÃİD†ÍıÕÂ£9ÃÔšÕ>×òáÕW3©;èaáñìÈDulï&n›{SÜæ‘üÿ¦¸Á.À¼6à+ôq>_6çÖõŸ€‹û‚*õ@XQT˜r3;F‡G‹n;ÊáûC>”#‘gu )–½ñìë'v?5oq|Áò…-—®\¾\<Ò{Õcê±#ê
+\¬möO~y÷ê[nf¶Gó7i–Ër»œsSœóh)zS\o7%÷ ¯}m"A7DSr3»æJ¡”ôgä„ÒJù›æ¿pD}›”éwSf_µş¾»:®¸<÷’õIA¡úÕ„ûn\Ï¦§qô°°(©§±,Ş/ú7ÅEq[İ&÷¦8û•L°ÖjÍö­Õ'¶‰h´_7Úm‡š¹’aˆ{£r$”’P°Hİ!,Ø½ıÂí~v’@ÊÕ–6´]±¸¥qÅM[ˆíK•ßÌ5”&6¯{ğÖënëJr•)¤A†
+±Rˆ1‹¢È/ùYÜkÕ{6®PÏß×{¬®»âV{…D$‰È×…ÎáHó’u¦H2?Êe‘†dÚ#yôeÊcnH‚`q©[S#ãŞáfn(é„ÌŞf;1<´ææƒßªGÉ 7|­¾µíÂEf²å½É^HœÇ)¢ÿğü·WÍÔô¨f
+—
+iHÇ@4Ä†tH’×ßç3,¹¶\æwi6o¶;{SÜm½>?u&Ó`1g­#ÒeJõö Ò÷üE•¡PŠI“¥FIhğÇ
+‹ríæLœ,“j·kj/9Mí—««Ï½¼âg?¿_ìÙqˆ`÷˜úŸ_2£íÊÅ³g­X¦TŸIŒ3Ú0åaâú˜¤øÖå½G¦4]¿yÓšMw‚ fˆG £(æ'·Y°	›â6»XGˆÓ¬_×¿3'“T‚}Í-d¦Km_fq…ê3›ëZµHYú™ÁyUSo·x¤÷š­ê¦ÇE yK<lóXÜV›„ÙÓ%xo^°Z8Ë©
+_K±)Ï«ì Mr'Ï™3yJKKFéK«ÇN›6vÜŒïf
+HÈD€‡'f&nX×ä[o0‘ƒäi6W<’/½'¤!
+-±2dÚ39“D²ÛaË6Å3ìé.³Ï¼)î³“u1Xõ²a´Ë¾21òrº~]Ì0¬T˜x’-c	=Åaâ³•Ş“0936$Ml)zë×Ÿ;:|x´ØË”(½§>³yÒ,uÇÏ§4iòmmÛ?yÙA2‰÷ŞµÍ½å&í_sYïsî¯ûç?«ÍI™…YZD%ìh´õYò\vL:ãivt'ì8K}æ×µó4ê—¿Aê¸²£Ìøƒ:-¿÷
+i0Á…p,
+ò¦8<’yS\²Öœ…NÎéôØÖíLU2Áb¸]às$·=Z,Û¹…ê[¤ğ”ä¨{O¶_sô`É>®’lõı#T}ƒuİ¤î'’­e~u°ğˆ;2´ÌïïËü‚MJ7¤³ÜßŸù³$ w–Ìÿ½8d™¿OòÓ2¿=5ñ¿öÜşŞWŸ˜×>}ÁòW›®^Ş»MÜ×õ˜úÙ§ZŞV;ïÚ_ŞM¬¹b°°Hã0#c‹›øûò®Í–Èº«Ì3ÃœÊºŞhÒİ“[iT;YüPü³´;ÿ•§?%ÜËœ–H»ÓÛ®\6³y…:˜kŞB,_hñş÷ÚæõŞ¶öö;~Â  lìÉLçÖÛŒá,öä^$¥u§U‰uWC±„y©>RìåƒeÎ]ªé¦æ¯ÅÜÁì;¢züé3FÓÃ|†b\Ë×åË9‚§¨ƒ¡H¸+^äéHOÏôdŞ÷ØÓÓsò;uÃHÎ:9Ò³£/©§œ<L‹ÒW§sé1›†S¬ÏÂ‚;F&“FÒN¤\vÀ[VX”8[×–Cù¾£¥;/ïŒ£åèI÷T×5åW×æßP¬YùóUİXU~ıèìÒ!¾ç
+UÌ?ğ¢µ¿™ñŸ 2th$kP–Ïæ-3£â’k.Êu»¾
+…Lî ;cP¦×ì6fæ¨é?’Ë¢r0=ÌKáÄ¬ØŸÍs&É‰;âN§¬ãdv0uVÉ¤ÓIwÄuì—Ø‰HÉ¤·­
+¤Qh×‡,F‹#
+‘¾MDÊg>ÁåJ¡€,‡J¢%¹ÚûW´¸”;6æ&uÛ–-dä¡C«‹KÌ¹d:Ùû÷w¦©;ÿ®Îº?É÷Qµ’™ÃÍ›E3óT»ŞfÓR‡ñ”Ch§TDû#'q0Ğ«.¦j9(ÔªÏˆËv¨÷’‘_<‡Œ¼÷wäQn^ï¶ıËçp@Ø…:ıl64'e)%dç6ñ¶<~8Ï
+F8ßw<²|d—ö²ÑQÖĞ€Šâ
+í¡°¡½v:=ŞèğR§P§®UïR7‘ÚmY¢ Ëz\ÀIè½~~ÍØ6n%@èI5[£ìÂÌØ0›=ÛÎ™»É¤w‰1IÒ›yı¦8Ÿá2ÛDb*6‘\1ÙífW’	h1G¢É—(er´¡Af¶(î3Aú.™¡/ÙPTHÌXÂj¥©6Ş¡¾ºdBÅ„«
+‡«dæŸFÁà{ZÀw¨—§ŸÌ]²šW{7œwÑy¹ËAi"ÇŠ!µ Ñáf²”ıP>fâÆzİ¼!—óÊy—p	³b©ğ W'~i1·† ¿‡½®å4Õõ "]{O"\úÜ‡D?RŸ"•ÿ“-LO
+endstream
+endobj
+90 0 obj
+<</Type /FontDescriptor
+/FontName /CAAAAA+SegoeUI-Bold
+/Flags 4
+/Ascent 1079.10156
+/Descent -250.97656
+/StemV 83.984375
+/CapHeight -700.19531
+/ItalicAngle 0
+/FontBBox [-572.75391 -430.66406 1999.0234 1298.33984]
+/FontFile2 89 0 R>>
+endobj
+91 0 obj
+<</Type /Font
+/FontDescriptor 90 0 R
+/BaseFont /CAAAAA+SegoeUI-Bold
+/Subtype /CIDFontType2
+/CIDToGIDMap /Identity
+/CIDSystemInfo <</Registry (Adobe)
+/Ordering (Identity)
+/Supplement 0>>
+/W [0 [645.50781 0 0 275.87891] 17 [270.99609 443.35938] 20 24 575.19531 36 [703.125 0 0 737.30469 532.22656 520.01953 710.9375] 49 [790.03906 758.30078 614.25781 0 0 560.54688 585.9375 723.14453] 68 [538.08594 620.11719 479.98047 619.14063 541.01563 0 619.14063 602.05078 284.17969 0 0 284.17969 916.01563 604.98047 611.32813 620.11719 619.14063 397.94922 439.94141 389.16016 604.98047 541.99219 0 0 538.08594] 121 [610.83984]]
+/DW 0>>
+endobj
+92 0 obj
+<</Filter /FlateDecode
+/Length 321>> stream
+xœ]RËnƒ0¼û+|l‘m H)"EâĞ‡JóÄ^(R1–qü}Å.M¥0šñÎx¼kQÖ—Ú‹w?éïk<ÌÓİkà7è ËTÄÍ Ã†pÕcë˜(ëK³ÌÆÚvËsÎÅ ôÃüÂŸÎfºÁ‰7oÀ¶çO×²Ù1ÑÜû†là’7Ğ1Q¾´îµ
+”ík6aÙ_Ëæ¯âsqÀ#ÄŠÒèÉÀìZ
+¾µ=°\J)
+WUU¬ù·ŸêÖé¯Öcu\ğ\ÊH+ŠD‰Bt(e'DÙ	Q£ïæpüõ{¯–©ˆ|ŸQ«ÈWñ“}”QÉ™ÎLŒIS¬„äqJ$É1’É–•È”<“ÍŒ’§‘éèi¹]€"¯=Zgù€¾{6àÀ±ék» 
+7á&·ªÖï BY¡ª
+endstream
+endobj
+7 0 obj
+<</Type /Font
+/Subtype /Type0
+/BaseFont /CAAAAA+SegoeUI-Bold
+/Encoding /Identity-H
+/DescendantFonts [91 0 R]
+/ToUnicode 92 0 R>>
+endobj
+93 0 obj
+<</Length1 39180
+/Filter /FlateDecode
+/Length 23121>> stream
+xœì¼y|TEÖ?ü­º÷vßŞowÒéNºÓ};4NHHI ’#;Ä4’!a‘UY‚ûBtD0nè8n3ã6ÎŒË lÀettD\Ü£Œ2¸AîÏªÛÂãÌï™÷Ÿ÷ı<ïç¹®:UçÔr«Î9uêT¥A ()3JÊ–üÇá Ihi¬ŸÔ4õ¥ÿJ6 Î;ç_ØºÒ°Ò¸
+ o82ÿ’5ê¦ oäRÀpÑ+]Xõ›¬(ày°$µ¶­D6B ±²V-¿ü‚§;Ÿü¨óç}¾xÁ…—uöö “¼xaë‚ï¯}º í F,^¼°ÕUn9 ò_¸æ²Í
+”n@x —-_1¿õıÛ_¾ ^ ¼°õ²•†™/â  ^ÔzáÂQßÏ~* úİÊmk´BÜ†_¹záÊ‡º~
+„› k	È0Ã	IÓà ›ŸĞ-¨Á‹0‚BA7 ’ÇZ	ø£
+buş‹‡ ÆÑ}“1VÁw›¿»Bá9g<?á9Fçg¶³îúÃ\GÍ?eŸÌ0¨Åí¨ºà»Í§)§0õ× ÈFH¥û¤r€øôXxP—,Q‹A¤ìíÀ&gN«"›¤×û¦‘rãhÒÑ4
+#Ò62p³ñÿ¿~®Æ£ØK´ÃÒ\ö1Üm¸[®—ëå« ~L˜>0?iYŸşXGYGÙ®MìcìcÛÛ”óœ9Î×óì“qÓÀ{…{EÖK^){|NvN¶/è¯ôWæ¾xT½3ôDŞşğ?ÂÿÈÿYäÓAÏ³Oáö‰~Í_”¦Ş<µLˆx@)TˆP ¢#P…‘¨C=&¢S1³pf£`	Vb
+.Åx›Øè@EQ‰±ı%f¦JÌÇb,ÃêÓ%´şãÏ|mşxã¿}ŠĞêÿgei5§£Vc;++¶a–Ø†ƒbjÄ64¦éÄ6LJÅ3Rå¶ı»:¥FíŸÇÒó¸ÿ_´¹S§û±¼H:½ô<âí}€Ò4l¼Ùııù Cş]ûbÎá10UlÃx±
 
-<div class="modal" id="modal"><div class="modal-box"><div style="display:flex;justify-content:space-between"><h3 style="margin:0" id="modalTitle">Nuevo Acceso</h3><button onclick="closeModal()" style="border:0;background:#f0f0f0;border-radius:50%;width:30px;height:30px;cursor:pointer">âœ•</button></div><p id="modalSub" style="font-size:12px;color:#888;margin:6px 0 0"></p><input type="hidden" id="tipoAcceso" value="general"><input type="hidden" id="editHueId" value="">
-<button class="btn-scan" onclick="toggleScan()">ğŸ“· Escanear QR / CÃ³digo</button>
-<div id="scanBox"><div id="reader"></div><p id="scanMsg" style="font-size:12px;color:#0B3D91;text-align:center;margin:8px 0 0">Apunta la cÃ¡mara al QR. Si ya estÃ¡ registrado, llena los datos solo.</p><input id="scanManual" placeholder="O escribe / pega el cÃ³digo: VEH-XXXX-123" style="margin-top:8px"><button class="btn-dark" onclick="buscarPorCodigo(document.getElementById('scanManual').value)">ğŸ” Buscar por cÃ³digo</button><button class="btn-light" onclick="detenerEscaneo()">âœ• Cerrar escÃ¡ner</button></div>
-<label id="lblNombre">Nombre *</label><input id="nombre" placeholder="Ej. Carlos MÃ©ndez"><div id="campoVehicular" style="display:none"><div class="grid2"><div><label>Empresa</label><input id="empresa" placeholder="Ej. DHL"></div><div><label>Placas *</label><input id="placas" placeholder="YZW-184-C"></div></div><div class="grid2"><div><label>Tipo de vehÃ­culo</label><select id="tipoVeh"><option>Auto</option><option>Camioneta</option><option>CamiÃ³n / Trailer</option><option>Moto</option><option>Otro</option></select></div><div><label>Color / Modelo</label><input id="modeloVeh" placeholder="Ej. Blanco / NP300"></div></div></div><div id="campoPeatonal" style="display:none"><div class="grid2"><div><label>Empresa</label><input id="empresaPea" placeholder="Ej. DHL"></div><div><label>IdentificaciÃ³n</label><input id="identPea" placeholder="Ej. INE"></div></div></div><div id="campoProveedores" style="display:none"><div class="grid2"><div><label>Empresa proveedora *</label><input id="empresaProv" placeholder="Ej. Limpieza Total SA"></div><div><label>Contacto *</label><input id="contactoProv" placeholder="Ej. Juan PÃ©rez"></div></div><div class="grid2"><div><label>Servicio *</label><select id="servicioProv"><option>Mantenimiento</option><option>Limpieza</option><option>Seguridad</option><option>Entrega</option><option>InstalaciÃ³n</option><option>ConstrucciÃ³n</option><option>Otro</option></select></div><div><label>Placas</label><input id="placasProv" placeholder="Ej. YZW-184-C"></div></div><label>Destino</label><input id="destinoProv" placeholder="Ej. Nave 2 - Recibo"><label>Frecuencia</label><select id="frecuenciaProv"><option>Solo hoy</option><option>Recurrente - Lunes a Viernes</option><option>Recurrente - Toda la semana</option><option>Recurrente - 1 vez por semana</option></select></div><div id="campoHuespedes" style="display:none"><div class="grid2"><div><label>Empresa *</label><input id="empresaHue" placeholder="Ej. Walmart"></div><div><label>Tipo *</label><select id="tipoHue"><option>Propietario</option><option>Inquilino</option><option>Empleado fijo</option><option>Residente</option><option>Administrador</option></select></div></div><div class="grid2"><div><label>Unidad *</label><input id="unidadHue" placeholder="Ej. Bodega 2-B"></div><div><label>Placas</label><input id="placasHue" placeholder="Ej. YZW-184-C"></div></div><div class="grid2"><div><label>TelÃ©fono personal</label><input id="telefonoHue2" placeholder="Ej. 5512345678" type="tel" maxlength="10"></div><div><label>Correo</label><input id="correoHue" placeholder="Ej. juan@empresa.com"></div></div><div class="grid2"><div><label>Fecha de ingreso</label><input id="ingresoHue" type="date"></div><div><label>Vigencia</label><select id="vigenciaHue"><option>Sin vencimiento</option><option>6 meses</option><option>1 aÃ±o</option><option>2 aÃ±os</option><option>Temporal - 1 mes</option></select></div></div><label>Notas</label><textarea id="notasHue" rows="2" placeholder="Ej. Acceso 24/7"></textarea><label>Contacto de emergencia</label><input id="emergenciaHue" placeholder="Ej. MarÃ­a PÃ©rez - 5512345678"></div><div id="campoGeneral" style="display:none"><div class="grid2"><div><label>Empresa</label><input id="empresaGen" placeholder="Ej. DHL"></div><div><label>Placas</label><input id="placasGen" placeholder="YZW-184-C"></div></div></div><div class="grid2"><div><label>Nave</label><select id="nave"><option>Nave 1</option><option>Nave 2</option><option>Nave 3</option><option>Nave 4</option><option>Caseta Principal</option><option>Patio</option><option>Recibo</option><option>Embarque</option></select></div><div><label>AndÃ©n / Punto</label><input id="anden" placeholder="Ej. Caseta principal"></div></div><label>WhatsApp â€” SOLO 10 DÃGITOS *</label><input id="telefono" placeholder="Ej. 5512345678" type="tel" maxlength="10" inputmode="numeric"><label>Motivo / Notas</label><input id="motivo" placeholder="Entrega / Mantenimiento / Visita"><label>Guardia en turno</label><input id="guardia" placeholder="Ej. JosÃ© RamÃ­rez" readonly style="background:#f8f8ff"><button class="btn-new" style="width:100%;margin-top:16px;padding:14px" id="btnGuardar" onclick="guardarAcceso()">ğŸ’¾ Guardar + Generar QR</button><div id="qrBox"><div id="tipoBadge"></div><div class="codigo" id="codigoShow"></div><div id="nombreShow"></div><div id="detalleShow" style="font-size:12px;color:#666;margin:6px 0"></div><div id="qrcode"></div><p style="font-size:12px;color:#1A7A3A;font-weight:600">âœ… QR GENERADO</p><p id="linkPasePreview" style="font-size:11px;color:#666;word-break:break-all;background:#f8f8ff;padding:8px;border-radius:8px"></p><button class="btn-dark" onclick="verPaseGrande()">ğŸ”³ Ver pase completo</button><button class="btn-dark" onclick="descargarQR()">â¬‡ Descargar QR</button><button class="btn-ws" onclick="enviarWhatsApp()">ğŸ“² Enviar pase por WhatsApp</button><button class="btn-light" onclick="copiarMensaje()">ğŸ“‹ Copiar mensaje</button><p id="wsInfo" style="font-size:12px;color:#666;word-break:break-all"></p><button onclick="closeModal()" style="width:100%;margin-top:10px;padding:12px;border:1px solid #ddd;background:#fff;border-radius:10px;cursor:pointer">Cerrar y ver en BitÃ¡cora</button></div></div></div>
+´)Üzò<6¤ğÈóø©áq¬gùbêYÌûø8Ö‰@-­F~ß‡¡¿
+`0ëf3®M 
+àºL`Æe)˜Â¥)X@=")X@#Á
+{
+6À «±­XI˜‰F,Äj´a	Và"¨¨ÄP”¢“xzÖàr¬ÄBÎér*¦c!áb,G+VCÅ`LÂÌÇj¬@Và¬ÁÿBuºücPQ†R”aTÌÄb,„ú£UŒÅ
+¬ÆJ¶bMªC¡¢ËSıX‚EXŒ5hKõª¿Ï%XˆœÒ3ÿ…˜‡ÕXˆK¡b
+oá"Ììoë\´âr¬ÀÅXË±‹ø©˜X‰Ëyïõ¶Ôş7(E9TDúS•(âı`o¹‹¡âl´â"^Ç|,KÑƒXÌGûl\Œ|Äô÷bc±„¿ËòÛŸ
+øx¨ƒ%˜‡å<WŸ•3ßQ¯gEêMUŞÊÅXùü}Ó³t)Ÿ–s1.Â>z*ÖôÏÉDÌä£³„—»ˆï(^~!§Xˆ
+1öª©¥iUßÆyC×viNK¿ Ã¯A+–`9Ú0¶#[ÚéwÈ#ğÚÇ€v”Å}K´£Ïbú)€dê
+<ŠMd	6a'!ÇàÅflCşêñK\…;±ÌÆ_p#¦c:$ÔãN’­õ AÀCØÎÃ5Ø,âÕ>ÁZ¬^Çz¬ƒ
+y¨ÃT¬À-ä\íbÌÁAñ§¨Ä¹¸+I»Ö¤İªİ¡=‚ß`›ğí,ÈÁ|ÌÇíséMí]c~{qÜaÚ‚ÎC;¶	¿ÂjÜ'4‹D[¤}÷CB¸{ bö]4ŠsŸ‰—\%Œ•ŞÔ~­%´İàG3ã>l'ÃÉ’æh“´=ÈB1.C;îE¶b+’øŞ&Vé˜öˆvÙ(ÂD¬E^&»„¾S×öÕ2¥/† ±Äóx…„ÉŸè
+É*•I1é
+m21Œ¯V¿C>"_Ókè5t­ğœ8^;Öáv6Úø3Ş'9¤„L!t]AïVCF†a`	nÄ=x H”l¥VºWøµø„ø½!·ïf‡ü¿ÂŸˆx‰JÚÈud?ù€¥sé/èaáNñ1ñ5c+üø	.Ä-x_©"ÓÈùd1¹Š¬'·“{Éò
+9JëèLºŒ~!,V	ÇˆcÄb›øSéé&ÃÑ¾¦¾İ}¯ö}­•i7`®Âµ¸?ÇıèÁ6ìÅ[x
+ q˜HÄBìÄNT"³È•äJr
+¹…<L%‘ò
+y…&Ÿ/É?É÷Ô@}4Dóh
+ÓÕôRz'ı%İK÷ÒWègô[Á#ä	Qa¸P#Ä…Â*a½°QØ(lŞsÄ½¢&•IeÒ]ÒÒ£ÒÒ3Ò1ƒÕxù¥“¿>Uxê@ú6ôİÕ×Õ×£½7²‘?‚¨Á4´¢KqîÂo°¯+ñ’RHF“sÉ42—,%«Èeä:r=¹ü†÷ıIò4ÙCŞ _PPõó>¥Ãé:…N¡?¡
+é*º‘ŞA{è~ú`,‚Cp
+…Â¡YX(¬.îÂKÂ{Âaá„pR8)h¢YŠybDŒŠÄ¹âÅâıâÇâÇÒé¯Ò‡³áBÃ
+†¤áÆÆÑÆ©ÆiÆfãmÆ­Æ}r
+¶âYlÁS×UrH¸V'lÁ­´\Ì¦/Ó—QŒ¹X L¢µ }”l W“š/]fEG‘É8&Fèô9ú =AG	“H™¥t˜^›!S|@ø,zÅ§éBú²°—¬äú…ÁŠ.Âmòg¡TŒ
+ÅÛÂAbÂ;¢™xH/ı0•XÈÄÑRBÂ/ñ¤°Š\-t`ş^¾™DÉdò8Öc&)#ß:=¨>ÀO±Œ¾‰^\Š
+¸›,áV”“«ğ1~Kï†H
 
-<div class="modal" id="modalInc"><div class="modal-box"><div style="display:flex;justify-content:space-between"><h3 style="margin:0" id="incModalTitle">âš ï¸ Nueva Incidencia</h3><button onclick="document.getElementById('modalInc').classList.remove('open')" style="border:0;background:#f0f0f0;border-radius:50%;width:30px;height:30px;cursor:pointer">âœ•</button></div><input type="hidden" id="editIncId" value=""><div class="grid2"><div><label>Tipo *</label><select id="incTipo"><option>Accidente</option><option>Robo / Hurto</option><option>DaÃ±o a propiedad</option><option>Falla de equipo</option><option>Conflicto / AgresiÃ³n</option><option>Ingreso no autorizado</option><option>Emergencia mÃ©dica</option><option>Otro</option></select></div><div><label>Prioridad *</label><select id="incPrioridad"><option>Alta â€” Urgente</option><option>Media</option><option>Baja</option></select></div></div><div class="grid2"><div><label>Fecha y hora *</label><input id="incFecha" type="datetime-local"></div><div><label>Estado</label><select id="incEstado"><option>Abierta</option><option>En seguimiento</option><option>Resuelta</option><option>Cerrada</option></select></div></div><div class="grid2"><div><label>Nave / UbicaciÃ³n *</label><select id="incNave"><option>Nave 1</option><option>Nave 2</option><option>Nave 3</option><option>Nave 4</option><option>Caseta Principal</option><option>Patio</option><option>Recibo</option><option>Embarque</option><option>Estacionamiento</option><option>Ãrea comÃºn</option><option>Otra</option></select></div><div><label>Punto exacto</label><input id="incPunto" placeholder="Ej. AndÃ©n 10"></div></div><label>Personas involucradas *</label><input id="incInvolucrados" placeholder="Ej. Carlos MÃ©ndez (DHL)"><label>Guardia que reporta *</label><input id="incGuardia" placeholder="Ej. JosÃ© RamÃ­rez"><label>DescripciÃ³n *</label><textarea id="incDescripcion" rows="4" placeholder="Describe quÃ© pasÃ³..."></textarea><label>Acciones tomadas</label><textarea id="incAcciones" rows="3" placeholder="Ej. Se avisÃ³ a administraciÃ³n..."></textarea><label>Evidencia</label><textarea id="incEvidencia" rows="2" placeholder="Ej. Foto, video cÃ¡mara 3..."></textarea><label>WhatsApp para enviar reporte (opcional)</label><input id="incTelefono" placeholder="Ej. 5512345678" type="tel" maxlength="10"><button class="btn-new" style="width:100%;margin-top:16px;padding:14px" onclick="guardarIncidencia()">ğŸ’¾ Guardar + Generar Reporte</button></div></div>
+nò]"vĞÒ*>Æl’O)×“fá>Ãô-\Œ½¢ „ß‹OÓ½ôIa’xLšNãB\°J»—KMâkdÒˆñîÄUB™ÂX‹Õ˜ƒl…Û‘D0	«áEç’¥dîÅ}¸÷ 
+".Ãdâ<\„—Ñc˜I“X$ÙÉB|ˆí›ÙÚoq¯¶iw XÛ‡õÚUHâQ|ˆÛğ(Y×w%V"€·p€œ+§{¥ñZ1í oÑô®3ç Ä‹Oñ)üa5ZÚñ
+Ì@­v³ö7¸1y¸ópàB|q¶°
+å}“i§6^X‰Ë¥ƒ˜¦ıN
+3kË1Oã7F	­Æ(zÅy
+[q%ÒéÚaaßÜ‰Û0‡ï¥.Æ¸Q\%şTü7ãvÜ…_àAüc3—}ö°½]‹Å,Ÿ¹DA0fÒF#·âÀ#Œ0a†ä¤ƒ…DeVX4`xƒÕbúqıF#«Îcc„ÉÄ‘õæL0š`é¯Ÿ5g``,¬°hØ¦
+’ÍfæÆãicUÅÓõ§0¦şúM©$«ß6 ~cª~cº~‘×ot8,ÿ¥~IeY–Y/åÓõ[,zıf™aÉ ô×á¤²,BfõÛXaIÁŞOVÖ×o2±î²^¦0X­zı=iÉÂê7¥Û—M&¼	›l2õ×ot:mlÍ;ıHI:]¿tfıÒõ; Ôo2™$˜xı¬°!İÿŒûë·XØp°ZRìvOl©$¬6¶°êx3Ì‹f&Q1[,0˜%F“Û­àô.Ua4¬VÖ]+¬iŒ
+‡^?oÆ ¬v¶Ù¶éx+,«	fQ±X-0Zàãçõ¸ú¹@gÙh´Ùl6VÖ–Æ8àtêõ+,Rà„İ	¯Boßj·a—`5dÚmvÈV#ØøY}şÌ~.ĞYÁ$Ë ë®4Æ…ÌLO\,r"Jü¼
+½}»Ãa„Ã »!‹6Ùe°ñ³å²şKıfYVEa½TÒ˜¸İ:Ÿg¤’Èp# ½9FêPŠvc6+lvÈ`ãgWUo?è¬`1™\.—‹•u¥1nx<:Ÿ¸SIdx 2ß ôRœN3\F(FŸËé„E1_(/û?¨?
+^¯^V*	·yêwºÔï‚Å©×¯DüĞ…2õ˜­f³ÛÍ†Ã
+w“
+ŸO¯?;•„Ç‡¯ÜÅ‘áÎ4ÃmD†1È
+[]fÀ ¸
 
-<div class="modal" id="modalGeneric"><div class="modal-box"><div style="display:flex;justify-content:space-between"><h3 style="margin:0" id="genericModalTitle">Agregar</h3><button onclick="document.getElementById('modalGeneric').classList.remove('open')" style="border:0;background:#f0f0f0;border-radius:50%;width:30px;height:30px;cursor:pointer">âœ•</button></div><input type="hidden" id="genericEditIndex" value="-1"><label>Nombre / TÃ­tulo *</label><input id="gNombre"><label>Detalle</label><textarea id="gDetalle" rows="3"></textarea><label>Estado</label><select id="gEstado"><option>Activo</option><option>Pendiente</option><option>Rechazado</option><option>Completado</option></select><button class="btn-new" style="width:100%;margin-top:16px;padding:14px" onclick="guardarGeneric()">ğŸ’¾ Guardar</button></div></div>
+Õ~.ÖYÍnµz<l8<ğ¤1~:úSIäPäèxÜ
+3Üæ|VØir÷Ğ¡á~.ÖYÍa³åäää°²9iL¡^0•„?Ä¶~ŸON9fxÌVØá±9=eeèB“zìN»İï÷ûYYB>ßµÛJ%ÌGôæi¶ßo‡ßŠlë`VØ™m Â@öˆCú¥Dge—Ã°á ÆäcĞ ÏóSI„aôæ©/p ×Ÿ­87€Ëç 9#GAÊÔ£d(Šªª*ó*©iÌ êõJ%‘_ˆ‘¼‹à¨\UU Ú°
+c…3r0‡ˆì˜2èB“z2²22
 
-<script>
-function construirMensajeWhatsApp(d){
-  let qrData = `CEDIS-WALMART-HUAMANTLA|${d.codigo}|${d.nombre}|${d.empresa}|${d.placas}|${d.motivo}`;
-  let qrLink = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=' + encodeURIComponent(qrData);
-  return { qrData: qrData, qrLink: qrLink, mensaje: `Hola ${d.nombre}, tu acceso CEDIS WALMART HUAMANTLA estÃ¡ listo âœ…\n\n*CÃ“DIGO: ${d.codigo}*\nEmpresa: ${d.empresa}\nPlacas: ${d.placas}\nNave: ${d.nave} â€¢ AndÃ©n: ${d.anden}\nMotivo: ${d.motivo}\nGuardia: ${d.guardia}\nFecha: ${d.fecha}\n\nğŸ”³ *VER TU QR AQUÃ â€” DALE CLIC:*\n${qrLink}\n\nSi no abre, muestra este CÃ“DIGO en caseta: ${d.codigo}` };
-}
-let usuarios = JSON.parse(localStorage.getItem('walmart_huamantla_usuarios')||'[]');
-let loginCodigo='', loginExpira=0, loginTimer=null, pendienteRegistro=null;
-function limpiarTelefono(t){t=(t||'').replace(/\D/g,'');if(t.startsWith('52')&&t.length===12)t=t.slice(2);if(t.startsWith('521')&&t.length===13)t=t.slice(3);return t;}
-function getSesion(){return JSON.parse(localStorage.getItem('walmart_huamantla_sesion')||'null');}
-function guardarSesion(u){localStorage.setItem('walmart_huamantla_sesion',JSON.stringify({nombre:u.nombre,telefono:u.telefono,rol:u.rol,turno:u.turno,loginEn:new Date().toISOString()}));}
-function cambiarTab(tab){document.getElementById('tabLogin').classList.toggle('active',tab==='login');document.getElementById('tabReg').classList.toggle('active',tab==='registro');document.getElementById('panelLogin').style.display=tab==='login'?'block':'none';document.getElementById('panelRegistro').style.display=tab==='registro'?'block':'none';document.getElementById('paso2').style.display='none';}
-function renderListaUsuarios(){let div=document.getElementById('listaUsuarios');if(usuarios.length===0){div.innerHTML='<p style="font-size:12px;color:#888;text-align:center">AÃºn no hay usuarios.<br>Dale a <b>Registrarme</b>.</p>';return;}div.innerHTML='<label style="margin-top:0">Usuarios registrados â€” Toca uno:</label>'+usuarios.map(u=>`<button class="user-chip" onclick="seleccionarUsuario('${u.telefono}')"><div style="width:36px;height:36px;background:#0B3D91;color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:700">${u.nombre.charAt(0)}</div><div><b>${u.nombre}</b><small>${u.rol} â€¢ ${u.turno} â€¢ +52 ${u.telefono}</small></div><span style="margin-left:auto">â€º</span></button>`).join('');}
-function seleccionarUsuario(tel){document.getElementById('loginTel').value=tel;document.getElementById('loginPin').focus();}
-function checkSesion(){let s=getSesion();if(s && s.nombre){document.getElementById('login').classList.add('hide');document.getElementById('userNombre').textContent='ğŸ‘¤ '+s.nombre;document.getElementById('userRol').textContent=s.rol;document.getElementById('userTel').textContent='+52 '+s.telefono;document.getElementById('userTurno').textContent=s.turno||'';document.getElementById('topUser').textContent=s.nombre+' ('+s.rol+')';let g=document.getElementById('guardia');if(g) g.value=s.nombre;return true;}document.getElementById('login').classList.remove('hide');renderListaUsuarios();return false;}
-function loginConPin(){let tel=limpiarTelefono(document.getElementById('loginTel').value);let pin=document.getElementById('loginPin').value;let err=document.getElementById('loginError');if(tel.length!==10){err.style.display='block';err.textContent='WhatsApp debe tener 10 dÃ­gitos.';return;}let u=usuarios.find(x=>x.telefono===tel);if(!u){err.style.display='block';err.textContent='Ese nÃºmero no estÃ¡ registrado. Dale a Registrarme.';return;}if(u.estado==='Inactivo'){err.style.display='block';err.textContent='Usuario inactivo.';return;}if(pin!==u.pin){err.style.display='block';err.textContent='PIN incorrecto.';return;}u.ultimoAcceso=new Date().toLocaleString('es-MX');localStorage.setItem('walmart_huamantla_usuarios',JSON.stringify(usuarios));guardarSesion(u);checkSesion();alert('âœ… Bienvenido '+u.nombre);render();}
-function loginConCodigo(){let tel=limpiarTelefono(document.getElementById('loginTel').value);if(tel.length!==10){alert('Escribe tu WhatsApp de 10 dÃ­gitos');return;}let u=usuarios.find(x=>x.telefono===tel);if(!u){alert('Ese nÃºmero no estÃ¡ registrado. Dale a Registrarme.');cambiarTab('registro');return;}pendienteRegistro=null;enviarCodigoWhatsApp(tel,u.nombre,'login');}
-function registrarUsuario(){let nombre=document.getElementById('regNombre').value.trim();let tel=limpiarTelefono(document.getElementById('regTel').value);let rol=document.getElementById('regRol').value;let turno=document.getElementById('regTurno').value;let pin=document.getElementById('regPin').value;let pin2=document.getElementById('regPin2').value;if(!nombre){alert('Falta tu nombre');return;}if(tel.length!==10){alert('WhatsApp debe tener 10 dÃ­gitos');return;}if(pin.length!==4){alert('PIN debe ser de 4 dÃ­gitos');return;}if(pin!==pin2){alert('Los PIN no coinciden');return;}if(usuarios.find(x=>x.telefono===tel)){alert('Ese WhatsApp ya estÃ¡ registrado. Inicia sesiÃ³n.');cambiarTab('login');document.getElementById('loginTel').value=tel;return;}pendienteRegistro={nombre,telefono:tel,rol,turno,pin};enviarCodigoWhatsApp(tel,nombre,'registro');}
-function enviarCodigoWhatsApp(tel,nombre,modo){loginCodigo=String(Math.floor(100000+Math.random()*900000));loginExpira=Date.now()+5*60*1000;localStorage.setItem('walmart_huamantla_codigo',JSON.stringify({codigo:loginCodigo,telefono:tel,expira:loginExpira,modo}));let msg=modo==='registro'?`ğŸ” *CEDIS WALMART HUAMANTLA â€” Registro*\n\nHola ${nombre}, tu cÃ³digo para crear tu cuenta es:\n\n*${loginCodigo}*\n\nVence en 5 minutos.`:`ğŸ” *CEDIS WALMART HUAMANTLA â€” CÃ³digo de entrada*\n\nHola ${nombre}, tu cÃ³digo para entrar es:\n\n*${loginCodigo}*\n\nVence en 5 minutos.`;window.open('https://wa.me/52'+tel+'?text='+encodeURIComponent(msg),'_blank');document.getElementById('panelLogin').style.display='none';document.getElementById('panelRegistro').style.display='none';document.getElementById('paso2').style.display='block';document.getElementById('loginTelShow').textContent='+52 '+tel+' â€¢ '+nombre;document.getElementById('loginSub').textContent='Revisa tu WhatsApp, te llegÃ³ el cÃ³digo.';['c1','c2','c3','c4','c5','c6'].forEach(id=>document.getElementById(id).value='');document.getElementById('c1').focus();iniciarTimer();}
-function iniciarTimer(){clearInterval(loginTimer);function upd(){let queda=Math.max(0,Math.floor((loginExpira-Date.now())/1000));let m=Math.floor(queda/60),s=queda%60;document.getElementById('timerCodigo').textContent=queda>0?`â³ El cÃ³digo vence en ${m}:${String(s).padStart(2,'0')}`:'âŒ El cÃ³digo venciÃ³.';if(queda<=0)clearInterval(loginTimer);}upd();loginTimer=setInterval(upd,1000);}
-function saltar(el,next){if(el.value&&next)document.getElementById(next).focus();}
-function verificarCodigo(){let guardado=JSON.parse(localStorage.getItem('walmart_huamantla_codigo')||'null');let ingresado=['c1','c2','c3','c4','c5','c6'].map(id=>document.getElementById(id).value).join('');let err=document.getElementById('loginError2');if(ingresado.length!==6){err.style.display='block';err.textContent='Escribe los 6 dÃ­gitos.';return;}if(!guardado){err.style.display='block';err.textContent='Pide un cÃ³digo nuevo.';return;}if(Date.now()>guardado.expira){err.style.display='block';err.textContent='El cÃ³digo venciÃ³.';return;}if(ingresado!==guardado.codigo){err.style.display='block';err.textContent='âŒ CÃ³digo incorrecto.';return;}if(guardado.modo==='registro'&&pendienteRegistro){let nuevo={...pendienteRegistro,id:'USR-'+Date.now(),fechaRegistro:new Date().toLocaleString('es-MX'),ultimoAcceso:new Date().toLocaleString('es-MX'),estado:'Activo'};usuarios.push(nuevo);localStorage.setItem('walmart_huamantla_usuarios',JSON.stringify(usuarios));guardarSesion(nuevo);localStorage.removeItem('walmart_huamantla_codigo');checkSesion();alert('âœ… Â¡Cuenta creada! Bienvenido '+nuevo.nombre);render();return;}if(guardado.modo==='login'){let u=usuarios.find(x=>x.telefono===guardado.telefono);if(u){u.ultimoAcceso=new Date().toLocaleString('es-MX');localStorage.setItem('walmart_huamantla_usuarios',JSON.stringify(usuarios));guardarSesion(u);localStorage.removeItem('walmart_huamantla_codigo');checkSesion();alert('âœ… Bienvenido '+u.nombre);render();return;}}err.style.display='block';err.textContent='No se pudo verificar.';}
-function reenviarCodigo(){document.getElementById('paso2').style.display='none';document.getElementById('panelLogin').style.display='block';cambiarTab('login');}
-function volverPaso1(){document.getElementById('paso2').style.display='none';cambiarTab('login');}
-function cambiarUsuario(){localStorage.removeItem('walmart_huamantla_sesion');document.getElementById('login').classList.remove('hide');renderListaUsuarios();cambiarTab('login');}
-function cerrarSesion(){if(confirm('Â¿Cerrar sesiÃ³n?')){localStorage.removeItem('walmart_huamantla_sesion');location.reload();}}
-function verUsuarios(){showView('usuarios',document.querySelector('[data-view="usuarios"]'));}
-function renderUsuarios(){let q=(document.getElementById('searchUsuarios')?.value||'').toLowerCase();let list=usuarios.filter(u=>!q||JSON.stringify(u).toLowerCase().includes(q));if(document.getElementById('tbodyUsuarios'))document.getElementById('tbodyUsuarios').innerHTML=list.map(u=>{let idx=usuarios.findIndex(x=>x.telefono===u.telefono);let s=getSesion();let esYo=s&&s.telefono===u.telefono?' (TÃº)':'';return `<tr><td><b>${u.nombre}${esYo}</b><br><small>${u.id}</small></td><td>+52 ${u.telefono}</td><td>${u.rol}<br><small>${u.turno}</small></td><td>${u.fechaRegistro}</td><td>${u.ultimoAcceso||'-'}</td><td>${u.estado==='Activo'?'<span class="status ok">Activo</span>':'<span class="status bad">Inactivo</span>'}</td><td><button class="btn-small" onclick="toggleUsuario(${idx})">${u.estado==='Activo'?'â¸ Desactivar':'âœ… Activar'}</button> <button class="btn-small" onclick="eliminarUsuario(${idx})">ğŸ—‘ Eliminar</button></td></tr>`}).join('')||'<tr><td colspan=7 style="text-align:center;color:#999">Sin usuarios</td></tr>';}
-function toggleUsuario(i){usuarios[i].estado=usuarios[i].estado==='Activo'?'Inactivo':'Activo';localStorage.setItem('walmart_huamantla_usuarios',JSON.stringify(usuarios));renderUsuarios();}
-function eliminarUsuario(i){if(confirm('Â¿Eliminar a '+usuarios[i].nombre+'?')){usuarios.splice(i,1);localStorage.setItem('walmart_huamantla_usuarios',JSON.stringify(usuarios));renderUsuarios();renderListaUsuarios();}}
-checkSesion();
-let registros = JSON.parse(localStorage.getItem('walmart_huamantla_bitacora')||'[]');
-let huespedes = JSON.parse(localStorage.getItem('walmart_huamantla_huespedes')||'[]');
-let incidencias = JSON.parse(localStorage.getItem('walmart_huamantla_incidencias')||'[]');
-let genericData = JSON.parse(localStorage.getItem('walmart_huamantla_generic')||'{}');
-let currentGeneric='dentro', ultimoMensaje='', ultimoTelefono='', ultimoCodigo='', ultimoNombre='', ultimoDetalle='', ultimoQRLink='', ultimoTipo='', ultimoReporteInc=null, ultimoDatosPase=null, ultimoQRData='';
-const genericTitles={dentro:['Dentro del CEDIS','Personas dentro.'],puntos:['Puntos de acceso','Casetas.'],instrucciones:['Instrucciones','Instrucciones.'],contingencia:['Contingencia','Protocolos.'],amenidades:['Amenidades','Amenidades.']};
-if(huespedes.length===0){huespedes=[{id:'EMP-9K2M-100',codigo:'EMP-9K2M-100',nombre:'Laura RamÃ­rez',empresa:'Walmart',tipoHue:'Empleado fijo',unidad:'Recibo 1',nave:'Nave 1',anden:'Caseta Principal',placas:'UTA-882-B',telefono:'5512345678',telefono2:'',correo:'laura@walmart.com',ingreso:'2024-01-15',vigencia:'Sin vencimiento',notas:'Acceso 24/7',emergencia:'Carlos RamÃ­rez - 5511112222',motivo:'Empleado',guardia:'AdministraciÃ³n',fechaISO:new Date().toISOString(),fecha:new Date().toLocaleString('es-MX'),estado:'Activo'}];localStorage.setItem('walmart_huamantla_huespedes',JSON.stringify(huespedes));}
-if(registros.length===0){let a=new Date();registros=[{codigo:'VEH-8K2P-184',nombre:'Carlos MÃ©ndez',empresa:'DHL',placas:'YZW-184-C',tipoAcceso:'vehicular',tipoVeh:'CamiÃ³n',modeloVeh:'Blanco',nave:'Caseta Principal',anden:'Caseta Principal',motivo:'Entrega',guardia:'JosÃ© RamÃ­rez',telefono:'5512345678',fechaISO:a.toISOString(),fecha:a.toLocaleString('es-MX'),evento:'Entrada Vehicular',tipo:'entrada',resultado:'ok',detalle:'VEHICULAR â€¢ Placa YZW-184-C'}];localStorage.setItem('walmart_huamantla_bitacora',JSON.stringify(registros));}
-if(incidencias.length===0){incidencias=[{id:'INC-2026-001',folio:'INC-2026-001',tipo:'DaÃ±o a propiedad',prioridad:'Media',fecha:'2026-12-02 10:30',fechaISO:new Date().toISOString(),nave:'Nave 2',punto:'AndÃ©n 10',involucrados:'Carlos MÃ©ndez (conductor, DHL)',guardia:'JosÃ© RamÃ­rez',descripcion:'El camiÃ³n golpeÃ³ la pluma.',acciones:'Se detuvo el vehÃ­culo, se tomÃ³ foto.',evidencia:'Foto de pluma',telefono:'5512345678',estado:'En seguimiento',fechaGen:new Date().toLocaleString('es-MX')}];localStorage.setItem('walmart_huamantla_incidencias',JSON.stringify(incidencias));}
-function save(){localStorage.setItem('walmart_huamantla_bitacora',JSON.stringify(registros));localStorage.setItem('walmart_huamantla_huespedes',JSON.stringify(huespedes));localStorage.setItem('walmart_huamantla_incidencias',JSON.stringify(incidencias));localStorage.setItem('walmart_huamantla_generic',JSON.stringify(genericData));}
-function genCodigo(tipo){let pref=tipo==='vehicular'?'VEH':tipo==='peatonal'?'PEA':tipo==='proveedores'?'PROV':tipo==='huespedes'?'EMP':'WMH';return pref+'-'+Math.random().toString(36).substring(2,6).toUpperCase()+'-'+Math.floor(100+Math.random()*900);}
-function showView(v,btn){document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');document.querySelectorAll('.view').forEach(e=>e.style.display='none');if(v==='accesos'||v==='bitacora'){document.getElementById('view-accesos').style.display='block';}else if(v==='qr'){document.getElementById('view-qr').style.display='block';}else if(['vehicular','peatonal','proveedores','huespedes','incidencias','usuarios'].includes(v)){document.getElementById('view-'+v).style.display='block';if(v==='incidencias')renderInc();else if(v==='usuarios')renderUsuarios();else renderAll();}else{currentGeneric=v;document.getElementById('view-generic').style.display='block';document.getElementById('genericTitle').textContent=genericTitles[v][0];document.getElementById('genericDesc').textContent=genericTitles[v][1];renderGeneric();}}
-function openIncidencia(editId=''){document.getElementById('modalInc').classList.add('open');document.getElementById('editIncId').value=editId;if(editId){let inc=incidencias.find(x=>x.id===editId);document.getElementById('incModalTitle').textContent='âœï¸ Editar Incidencia '+inc.folio;document.getElementById('incTipo').value=inc.tipo;document.getElementById('incPrioridad').value=inc.prioridad;document.getElementById('incEstado').value=inc.estado;document.getElementById('incNave').value=inc.nave;document.getElementById('incPunto').value=inc.punto;document.getElementById('incInvolucrados').value=inc.involucrados;document.getElementById('incGuardia').value=inc.guardia;document.getElementById('incDescripcion').value=inc.descripcion;document.getElementById('incAcciones').value=inc.acciones;document.getElementById('incEvidencia').value=inc.evidencia;document.getElementById('incTelefono').value=inc.telefono;}else{document.getElementById('incModalTitle').textContent='âš ï¸ Nueva Incidencia';['incPunto','incInvolucrados','incGuardia','incDescripcion','incAcciones','incEvidencia','incTelefono'].forEach(id=>document.getElementById(id).value='');document.getElementById('incFecha').value=new Date().toISOString().slice(0,16);let s=getSesion();if(s)document.getElementById('incGuardia').value=s.nombre;}}
-function guardarIncidencia(){let tipo=document.getElementById('incTipo').value;let prioridad=document.getElementById('incPrioridad').value;let fechaInput=document.getElementById('incFecha').value;let estado=document.getElementById('incEstado').value;let nave=document.getElementById('incNave').value;let punto=document.getElementById('incPunto').value||'-';let involucrados=document.getElementById('incInvolucrados').value.trim();let guardia=document.getElementById('incGuardia').value.trim();let desc=document.getElementById('incDescripcion').value.trim();if(!involucrados||!guardia||!desc){alert('Faltan datos');return;}let fecha=fechaInput?new Date(fechaInput).toLocaleString('es-MX'):new Date().toLocaleString('es-MX');let editId=document.getElementById('editIncId').value;let folio=editId?incidencias.find(x=>x.id===editId).folio:'INC-'+new Date().getFullYear()+'-'+String(incidencias.length+1).padStart(3,'0');let inc={id:editId||folio,folio,tipo,prioridad,fecha,fechaISO:new Date().toISOString(),nave,punto,involucrados,guardia,descripcion:desc,acciones:document.getElementById('incAcciones').value||'Sin acciones.',evidencia:document.getElementById('incEvidencia').value||'Sin evidencia.',telefono:limpiarTelefono(document.getElementById('incTelefono').value),estado,fechaGen:new Date().toLocaleString('es-MX')};if(editId){incidencias[incidencias.findIndex(x=>x.id===editId)]=inc;}else{incidencias.push(inc);}save();document.getElementById('modalInc').classList.remove('open');renderInc();mostrarReporte(inc.id);}
-function renderInc(){let q=(document.getElementById('searchInc')?.value||'').toLowerCase();let fTipo=document.getElementById('filtroIncTipo')?.value||'todos';let fEst=document.getElementById('filtroIncEstado')?.value||'todos';let list=incidencias.slice().reverse().filter(r=>{if(fTipo!=='todos'&&r.tipo!==fTipo)return false;if(fEst!=='todos'&&r.estado!==fEst)return false;if(q&&!JSON.stringify(r).toLowerCase().includes(q))return false;return true;});if(document.getElementById('countInc'))document.getElementById('countInc').textContent=incidencias.length;if(document.getElementById('tbodyInc'))document.getElementById('tbodyInc').innerHTML=list.map(r=>{let prio=r.prioridad.includes('Alta')?'<span class="status bad">ğŸ”´ Alta</span>':r.prioridad.includes('Media')?'<span class="status warn">ğŸŸ¡ Media</span>':'<span class="status ok">ğŸŸ¢ Baja</span>';let est=r.estado==='Abierta'?'<span class="status bad">Abierta</span>':r.estado==='En seguimiento'?'<span class="status warn">En seguimiento</span>':r.estado==='Resuelta'?'<span class="status ok">Resuelta</span>':'<span class="status gray">Cerrada</span>';return `<tr><td><b>${r.folio}</b><br><small>${r.fechaGen}</small></td><td><b>${r.tipo}</b><br>${prio}</td><td>${r.fecha}<br><small>${r.nave} â€¢ ${r.punto}</small></td><td>${r.involucrados}</td><td>${r.descripcion.substring(0,110)}${r.descripcion.length>110?'...':''}</td><td>${est}</td><td style="white-space:nowrap"><button class="btn-small" style="background:#0B3D91;color:#fff" onclick="mostrarReporte('${r.id}')">ğŸ“„ Reporte</button><br><button class="btn-small" style="margin-top:4px" onclick="openIncidencia('${r.id}')">âœï¸ Editar</button> <button class="btn-small" style="margin-top:4px;background:#25D366;color:#fff" onclick="enviarReporteWhatsAppDirecto('${r.id}')">ğŸ“² WhatsApp</button></td></tr>`}).join('')||'<tr><td colspan=7 style="text-align:center;color:#999;padding:20px">Sin incidencias</td></tr>';}
-function mostrarReporte(id){let inc=incidencias.find(x=>x.id===id);if(!inc)return;ultimoReporteInc=inc;document.getElementById('repFolio').textContent=inc.folio;document.getElementById('repFechaGen').textContent='Generado: '+inc.fechaGen;document.getElementById('repFecha').textContent=inc.fecha;document.getElementById('repTipo').textContent=inc.tipo;document.getElementById('repPrioridad').textContent=inc.prioridad;document.getElementById('repUbicacion').textContent=inc.nave+' â€¢ '+inc.punto;document.getElementById('repGuardia').textContent=inc.guardia;document.getElementById('repEstado').textContent=inc.estado;document.getElementById('repInvolucrados').textContent=inc.involucrados;document.getElementById('repDescripcion').textContent=inc.descripcion;document.getElementById('repAcciones').textContent=inc.acciones;document.getElementById('repEvidencia').textContent=inc.evidencia;document.getElementById('repFirmaGuardia').textContent=inc.guardia;document.getElementById('reporteInc').classList.add('open');}
-function enviarReporteWhatsApp(){if(!ultimoReporteInc)return;let inc=ultimoReporteInc;let msg=`ğŸ“„ *REPORTE â€” CEDIS WALMART HUAMANTLA*\n\n*FOLIO: ${inc.folio}*\nTipo: ${inc.tipo}\nPrioridad: ${inc.prioridad}\nFecha: ${inc.fecha}\nUbicaciÃ³n: ${inc.nave} â€¢ ${inc.punto}\nGuardia: ${inc.guardia}\nEstado: ${inc.estado}\n\n*Involucrados:*\n${inc.involucrados}\n\n*DescripciÃ³n:*\n${inc.descripcion}\n\n*Acciones:*\n${inc.acciones}`;if(inc.telefono&&inc.telefono.length===10){window.open('https://wa.me/52'+inc.telefono+'?text='+encodeURIComponent(msg),'_blank');}else{let tel=prompt('Â¿A quÃ© WhatsApp enviamos?');if(tel&&limpiarTelefono(tel).length===10)window.open('https://wa.me/52'+limpiarTelefono(tel)+'?text='+encodeURIComponent(msg),'_blank');}}
-function enviarReporteWhatsAppDirecto(id){ultimoReporteInc=incidencias.find(x=>x.id===id);enviarReporteWhatsApp();}
-function copiarReporte(){if(!ultimoReporteInc)return;let inc=ultimoReporteInc;navigator.clipboard.writeText(`REPORTE CEDIS WALMART HUAMANTLA FOLIO ${inc.folio} - ${inc.tipo} - ${inc.descripcion}`).then(()=>alert('Copiado.'));}
-function exportarIncidenciasCSV(){let csv='Folio,Tipo,Prioridad,Fecha,Ubicacion,Punto,Involucrados,Guardia,Estado,Descripcion\n'+incidencias.map(r=>`"${r.folio}","${r.tipo}","${r.prioridad}","${r.fecha}","${r.nave}","${r.punto}","${r.involucrados}","${r.guardia}","${r.estado}","${r.descripcion}"`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='incidencias-cedis-walmart-huamantla.csv';a.click();}
-function openNew(tipo,hueId=''){detenerEscaneo();document.getElementById('modal').classList.add('open');document.getElementById('qrBox').style.display='none';document.getElementById('tipoAcceso').value=tipo;document.getElementById('editHueId').value=hueId;['campoVehicular','campoPeatonal','campoProveedores','campoHuespedes','campoGeneral'].forEach(id=>document.getElementById(id).style.display='none');document.getElementById('btnGuardar').textContent='ğŸ’¾ Guardar + Generar QR';let s=getSesion();if(tipo==='vehicular'){document.getElementById('campoVehicular').style.display='block';document.getElementById('modalTitle').textContent='ğŸš— Nuevo Vehicular â€” VEH-';document.getElementById('modalSub').textContent='CÃ³digo VEH- + QR.';document.getElementById('lblNombre').textContent='Nombre del conductor *';}else if(tipo==='peatonal'){document.getElementById('campoPeatonal').style.display='block';document.getElementById('modalTitle').textContent='ğŸš¶ Nuevo Peatonal â€” PEA-';document.getElementById('modalSub').textContent='CÃ³digo PEA- + QR.';document.getElementById('lblNombre').textContent='Nombre del visitante *';}else if(tipo==='proveedores'){document.getElementById('campoProveedores').style.display='block';document.getElementById('modalTitle').textContent='ğŸ“¦ Nuevo Proveedor â€” PROV-';document.getElementById('modalSub').textContent='CÃ³digo PROV- + QR.';document.getElementById('lblNombre').textContent='Nombre del contacto *';}else if(tipo==='huespedes'){document.getElementById('campoHuespedes').style.display='block';if(hueId){document.getElementById('modalTitle').textContent='âœï¸ Editar Empleado';document.getElementById('modalSub').textContent='Actualiza datos. Su cÃ³digo EMP- NO cambia.';document.getElementById('btnGuardar').textContent='ğŸ’¾ Actualizar datos';let h=huespedes.find(x=>x.id===hueId);if(h){document.getElementById('nombre').value=h.nombre;document.getElementById('empresaHue').value=h.empresa;document.getElementById('tipoHue').value=h.tipoHue;document.getElementById('unidadHue').value=h.unidad;document.getElementById('placasHue').value=h.placas;document.getElementById('telefonoHue2').value=h.telefono2||'';document.getElementById('correoHue').value=h.correo||'';document.getElementById('ingresoHue').value=h.ingreso||'';document.getElementById('vigenciaHue').value=h.vigencia||'Sin vencimiento';document.getElementById('notasHue').value=h.notas||'';document.getElementById('emergenciaHue').value=h.emergencia||'';document.getElementById('nave').value=h.nave;document.getElementById('telefono').value=h.telefono;document.getElementById('motivo').value=h.motivo||'';}}else{document.getElementById('modalTitle').textContent='ğŸ¬ Registrar Empleado â€” EMP-';document.getElementById('modalSub').textContent='Se guarda en el padrÃ³n.';}document.getElementById('lblNombre').textContent='Nombre completo *';}else{document.getElementById('campoGeneral').style.display='block';document.getElementById('modalTitle').textContent='â• Nuevo Acceso â€” WMH-';document.getElementById('modalSub').textContent='CÃ³digo WMH- + QR.';document.getElementById('lblNombre').textContent='Nombre *';}if(!hueId){['nombre','empresa','placas','empresaPea','identPea','modeloVeh','empresaProv','contactoProv','placasProv','destinoProv','empresaHue','unidadHue','placasHue','telefonoHue2','correoHue','ingresoHue','notasHue','emergenciaHue','empresaGen','placasGen','anden','telefono','motivo','scanManual'].forEach(id=>{let el=document.getElementById(id);if(el)el.value='';});}document.getElementById('guardia').value=s?s.nombre:'';}
-function closeModal(){detenerEscaneo();document.getElementById('modal').classList.remove('open');}
-function dibujarQR(id,txt){let el=document.getElementById(id);el.innerHTML='';new QRCode(el,{text:txt,width:220,height:220,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M});}
-function mostrarPaseConDatos(d){ultimoCodigo=d.codigo;ultimoNombre=d.nombre;ultimoDetalle=d.detalle||'';ultimoTipo=d.tipoAcceso||d.tipo||'general';ultimoTelefono=d.telefono||'';ultimoDatosPase=d;let tipoLabel=d.tipoAcceso==='vehicular'||d.tipo==='vehicular'?'ğŸš— Pase Vehicular':d.tipoAcceso==='peatonal'||d.tipo==='peatonal'?'ğŸš¶ Pase Peatonal':d.tipoAcceso==='proveedores'||d.tipo==='proveedores'?'ğŸ“¦ Pase Proveedor':d.tipoAcceso==='huespedes'||d.tipo==='huespedes'?'ğŸ¬ Pase Empleado':'Pase de Acceso';document.getElementById('paseTipo').textContent=tipoLabel;document.getElementById('paseCodigo').textContent=d.codigo;document.getElementById('paseNombre').textContent=d.nombre;document.getElementById('paseEmpresa').textContent=d.empresa||'';document.getElementById('paseEstado').textContent='âœ… ACCESO AUTORIZADO â€¢ '+(d.tipoAcceso||d.tipo||'').toUpperCase();let filas=[['CÃ³digo',d.codigo],['Nombre',d.nombre],['Empresa',d.empresa||'-'],['Placas',d.placas||'-'],['VehÃ­culo / Servicio',(d.tipoVeh?d.tipoVeh+' '+(d.modeloVeh||''):d.servicio||d.tipoHue||'-')],['Unidad',d.unidad||'-'],['Nave',d.nave||'-'],['AndÃ©n / Punto',d.anden||'-'],['Motivo',d.motivo||'-'],['Guardia que autorizÃ³',d.guardia||'-'],['Fecha del acceso',d.fecha||'-'],['Detalle',d.detalle||'-']];document.getElementById('paseDatos').innerHTML=filas.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');document.getElementById('pase').classList.add('open');let r=construirMensajeWhatsApp(d);ultimoQRData=r.qrData;ultimoQRLink=r.qrLink;dibujarQR('paseQR',r.qrData);}
 
-// ===== ESCÃNER =====
-let html5Qr=null, escaneando=false;
-function toggleScan(){let box=document.getElementById('scanBox');if(box.style.display==='block'){detenerEscaneo();}else{box.style.display='block';iniciarEscaneo();}}
-function detenerEscaneo(){let box=document.getElementById('scanBox');if(box)box.style.display='none';if(html5Qr&&escaneando){html5Qr.stop().then(()=>{escaneando=false;try{html5Qr.clear();}catch(e){}}).catch(()=>{escaneando=false;});}escaneando=false;}
-function iniciarEscaneo(){if(!window.Html5Qrcode){alert('No cargÃ³ el escÃ¡ner. Revisa tu internet y recarga.');return;}if(escaneando)return;html5Qr=new Html5Qrcode('reader');escaneando=true;document.getElementById('scanMsg').textContent='Apunta la cÃ¡mara al QR...';html5Qr.start({facingMode:'environment'},{fps:10,qrbox:{width:250,height:250}},(texto)=>{detenerEscaneo();buscarPorCodigo(texto);},()=>{}).catch(()=>{escaneando=false;document.getElementById('scanMsg').textContent='No se pudo abrir la cÃ¡mara. Usa el campo manual abajo o permite el permiso de cÃ¡mara.';});}
-function extraerCodigo(texto){if(!texto)return '';texto=String(texto).trim();let m=texto.match(/(VEH|PEA|PROV|EMP|WMH)-[A-Z0-9-]+/i);if(m)return m[0].toUpperCase();let partes=texto.split('|');for(let p of partes){if(p.match(/^(VEH|PEA|PROV|EMP|WMH)-/i))return p.trim().toUpperCase();}return texto.toUpperCase();}
-function buscarPorCodigo(textoRaw){let codigo=extraerCodigo(textoRaw);if(!codigo){alert('Escribe o escanea un cÃ³digo vÃ¡lido. Ej. VEH-XXXX-123');return;}let encontrado=null;let todos=[...registros,...huespedes];encontrado=todos.slice().reverse().find(r=>r.codigo&&r.codigo.toUpperCase()===codigo);if(!encontrado){encontrado=todos.slice().reverse().find(r=>JSON.stringify(r).toUpperCase().includes(codigo));}if(!encontrado){alert('No encontrÃ© '+codigo+' en tus registros. Llena los datos manualmente.');return;}llenarFormularioCon(encontrado);alert('âœ… Encontrado: '+encontrado.nombre+' ('+encontrado.codigo+') â€” Datos llenados. Solo dale Guardar.');}
-function llenarFormularioCon(d){let set=(id,val)=>{let el=document.getElementById(id);if(el&&val!==undefined&&val!==null)el.value=val;};set('nombre',d.nombre);set('telefono',d.telefono);set('nave',d.nave||'Nave 1');set('anden',d.anden||'');set('motivo',d.motivo||'');set('empresa',d.empresa||'');set('placas',d.placas||'');set('empresaPea',d.empresa||'');set('empresaGen',d.empresa||'');set('placasGen',d.placas||'');set('empresaProv',d.empresa||'');set('contactoProv',d.nombre||'');set('placasProv',d.placas||'');set('destinoProv',d.anden||'');set('empresaHue',d.empresa||'');set('unidadHue',d.unidad||'');set('placasHue',d.placas||'');if(d.tipoVeh)set('tipoVeh',d.tipoVeh);if(d.modeloVeh)set('modeloVeh',d.modeloVeh);if(d.servicio)set('servicioProv',d.servicio);}
 
-function guardarAcceso(){
-  let tipo=document.getElementById('tipoAcceso').value;
-  let nombre=document.getElementById('nombre').value.trim();
-  let telefono=limpiarTelefono(document.getElementById('telefono').value);
-  let nave=document.getElementById('nave').value;
-  let anden=document.getElementById('anden').value||nave;
-  let motivo=document.getElementById('motivo').value||'Acceso';
-  let guardia=document.getElementById('guardia').value||'Guardia';
-  if(!nombre){alert('Falta el nombre');return;}
-  if(telefono.length!==10){alert('WhatsApp debe tener 10 dÃ­gitos');return;}
-  let empresa='',placas='',tipoVeh='',modeloVeh='',servicio='',unidad='',tipoHue='';
-  if(tipo==='vehicular'){empresa=document.getElementById('empresa').value;placas=document.getElementById('placas').value;tipoVeh=document.getElementById('tipoVeh').value;modeloVeh=document.getElementById('modeloVeh').value;if(!placas){alert('Falta placas');return;}}
-  if(tipo==='peatonal'){empresa=document.getElementById('empresaPea').value;}
-  if(tipo==='proveedores'){empresa=document.getElementById('empresaProv').value;placas=document.getElementById('placasProv').value;servicio=document.getElementById('servicioProv').value;}
-  if(tipo==='general'){empresa=document.getElementById('empresaGen').value;placas=document.getElementById('placasGen').value;}
-  let editHueId=document.getElementById('editHueId').value;
-  if(tipo==='huespedes'){
-    empresa=document.getElementById('empresaHue').value;unidad=document.getElementById('unidadHue').value;placas=document.getElementById('placasHue').value;tipoHue=document.getElementById('tipoHue').value;
-    if(!empresa||!unidad){alert('Falta Empresa y Unidad');return;}
-    if(editHueId){
-      let h=huespedes.find(x=>x.id===editHueId);
-      if(h){h.nombre=nombre;h.empresa=empresa;h.tipoHue=tipoHue;h.unidad=unidad;h.placas=placas;h.telefono=telefono;h.telefono2=document.getElementById('telefonoHue2').value;h.correo=document.getElementById('correoHue').value;h.ingreso=document.getElementById('ingresoHue').value;h.vigencia=document.getElementById('vigenciaHue').value;h.notas=document.getElementById('notasHue').value;h.emergencia=document.getElementById('emergenciaHue').value;h.nave=nave;h.motivo=motivo;h.guardia=guardia;save();alert('âœ… Empleado actualizado');closeModal();renderAll();render();return;}
-    }
-    let codigo=genCodigo('huespedes');
-    let nuevoHue={id:codigo,codigo,nombre,empresa,tipoHue,unidad,nave,andden:anden,placas,telefono,telefono2:document.getElementById('telefonoHue2').value,correo:document.getElementById('correoHue').value,ingreso:document.getElementById('ingresoHue').value,vigencia:document.getElementById('vigenciaHue').value,notas:document.getElementById('notasHue').value,emergencia:document.getElementById('emergenciaHue').value,motivo,guardia,fechaISO:new Date().toISOString(),fecha:new Date().toLocaleString('es-MX'),estado:'Activo'};
-    huespedes.push(nuevoHue);save();mostrarQRGenerado({...nuevoHue,tipoAcceso:'huespedes',detalle:'EMPLEADO â€¢ '+empresa+' â€¢ '+unidad});renderAll();return;
-  }
-  let codigo=genCodigo(tipo);
-  let evento=tipo==='vehicular'?'Entrada Vehicular':tipo==='peatonal'?'Entrada Peatonal':tipo==='proveedores'?'Entrada Proveedor':'Entrada General';
-  let detalle=(tipo==='vehicular'?'VEHICULAR â€¢ Placa '+placas:tipo==='peatonal'?'PEATONAL â€¢ '+empresa:tipo==='proveedores'?'PROVEEDOR â€¢ '+servicio:'GENERAL â€¢ '+empresa);
-  let d={codigo,nombre,empresa,placas,tipoAcceso:tipo,tipoVeh,modeloVeh,servicio,unidad,tipoHue,nave,andden:anden,andon:anden,motivo,guardia,telefono,fechaISO:new Date().toISOString(),fecha:new Date().toLocaleString('es-MX'),evento,tipo:'entrada',resultado:'ok',detalle};
-  d.anden=anden;
-  registros.push(d);save();mostrarQRGenerado(d);render();renderAll();
-}
-function mostrarQRGenerado(d){
-  ultimoCodigo=d.codigo;ultimoNombre=d.nombre;ultimoDetalle=d.detalle;ultimoTipo=d.tipoAcceso;ultimoTelefono=d.telefono;ultimoDatosPase=d;
-  document.getElementById('qrBox').style.display='block';
-  document.getElementById('tipoBadge').innerHTML='<span class="tag-veh">'+d.codigo+'</span>';
-  document.getElementById('codigoShow').textContent=d.codigo;
-  document.getElementById('nombreShow').textContent=d.nombre+' â€¢ '+(d.empresa||'');
-  document.getElementById('detalleShow').textContent=d.detalle;
-  let r=construirMensajeWhatsApp(d);ultimoQRData=r.qrData;ultimoQRLink=r.qrLink;ultimoMensaje=r.mensaje;
-  dibujarQR('qrcode',r.qrData);
-  document.getElementById('linkPasePreview').textContent=r.qrLink;
-  document.getElementById('wsInfo').textContent='WhatsApp: +52 '+d.telefono;
-  document.getElementById('qrBox').scrollIntoView({behavior:'smooth'});
-}
-function verPaseGrande(){if(ultimoDatosPase)mostrarPaseConDatos(ultimoDatosPase);}
-function descargarQR(){let canvas=document.querySelector('#qrcode canvas');let img=document.querySelector('#qrcode img');let url=canvas?canvas.toDataURL('image/png'):img?img.src:ultimoQRLink;let a=document.createElement('a');a.href=url;a.download=(ultimoCodigo||'qr')+'.png';a.click();}
-function enviarWhatsApp(){if(!ultimoTelefono||ultimoTelefono.length!==10){let t=prompt('Â¿A quÃ© WhatsApp enviamos? 10 dÃ­gitos');if(!t||limpiarTelefono(t).length!==10)return;ultimoTelefono=limpiarTelefono(t);}window.open('https://wa.me/52'+ultimoTelefono+'?text='+encodeURIComponent(ultimoMensaje),'_blank');}
-function copiarMensaje(){navigator.clipboard.writeText(ultimoMensaje||'').then(()=>alert('Copiado.'));}
-function verPaseDesdeLista(i){let r=registros[i];if(r)mostrarPaseConDatos(r);}
-function registrarSalida(i){let r=registros[i];if(!r)return;let salida={...r,tipo:'salida',evento:'Salida '+r.evento.replace('Entrada ','').replace('Entrada ','Salida '),fechaISO:new Date().toISOString(),fecha:new Date().toLocaleString('es-MX'),detalle:'SALIDA â€¢ '+r.codigo};registros.push(salida);save();render();renderAll();alert('âœ… Salida registrada de '+r.nombre);}
-function render(){
-  let q=(document.getElementById('buscador').value||'').toLowerCase();let fTipo=document.getElementById('filtroTipo').value;let fDia=document.getElementById('filtroDia').value;let hoy=new Date().toDateString();let list=registros.map((r,i)=>({...r,_i:i})).reverse().filter(r=>{if(fDia==='hoy'&&new Date(r.fechaISO).toDateString()!==hoy)return false;if(fTipo!=='todos'&&r.tipo!==fTipo)return false;if(q&&!JSON.stringify(r).toLowerCase().includes(q))return false;return true;});
-  let deHoy=registros.filter(r=>new Date(r.fechaISO).toDateString()===hoy);let codE=new Set(registros.filter(r=>r.tipo==='entrada').map(r=>r.codigo));let codS=new Set(registros.filter(r=>r.tipo==='salida').map(r=>r.codigo));
-  document.getElementById('kHoy').textContent=deHoy.length;document.getElementById('kEntradas').textContent=deHoy.filter(r=>r.tipo==='entrada').length;document.getElementById('kDentro').textContent=[...codE].filter(c=>!codS.has(c)).length;document.getElementById('kSalida').textContent=deHoy.filter(r=>r.tipo==='salida').length;document.getElementById('notifCount').textContent=deHoy.length;
-  document.getElementById('tbody').innerHTML=list.map(r=>{let st=r.tipo==='salida'?'<span class="status gray">â— Salida registrada</span>':'<span class="status ok">â— Entrada registrada</span>';let tag=r.tipoAcceso==='vehicular'?'<span class="tag-veh">ğŸš— VEHICULAR</span>':r.tipoAcceso==='peatonal'?'<span class="tag-pea">ğŸš¶ PEATONAL</span>':r.tipoAcceso==='proveedores'?'<span class="tag-prov">ğŸ“¦ PROVEEDOR</span>':r.tipoAcceso==='huespedes'?'<span class="tag-hue">ğŸ¬ EMPLEADO</span>':'<span class="status gray">GENERAL</span>';let yaSalio=codS.has(r.codigo);let btnSalida=r.tipo==='entrada'&&!yaSalio?`<button class="btn-small" style="background:#0B3D91;color:#fff" onclick="registrarSalida(${r._i})">â†© Registrar salida</button>`:r.tipo==='entrada'?`<span style="font-size:11px;color:#888">âœ… Ya saliÃ³</span>`:`<span style="font-size:11px;color:#888">ğŸ”’ En bitÃ¡cora</span>`;return `<tr><td>${new Date(r.fechaISO).toLocaleDateString('es-MX')}<br><small>${new Date(r.fechaISO).toLocaleTimeString('es-MX')}</small></td><td>${tag}<br><b>${r.evento}</b></td><td>${r.nombre}<br><small>${r.empresa} â€¢ ${r.codigo}</small></td><td>${r.nave}</td><td>${r.guardia}</td><td>${r.detalle}</td><td>${st}</td><td style="white-space:nowrap"><button class="btn-small" onclick="verPaseDesdeLista(${r._i})">ğŸ”³ Ver pase</button> ${btnSalida}</td></tr>`}).join('')||'<tr><td colspan=8 style="text-align:center;color:#999;padding:20px">Sin registros</td></tr>';
-  document.getElementById('ultimoQR').innerHTML=registros.length?`<b>Ãšltimo:</b> ${registros[registros.length-1].codigo} â€” ${registros[registros.length-1].nombre}`:'';
-}
-function renderAll(){
-  let qVeh=(document.getElementById('searchVeh')?.value||'').toLowerCase();
-  let listVeh=registros.filter(r=>r.tipoAcceso==='vehicular'&&r.tipo==='entrada').slice().reverse().filter(r=>!qVeh||JSON.stringify(r).toLowerCase().includes(qVeh));
-  if(document.getElementById('tbodyVeh'))document.getElementById('tbodyVeh').innerHTML=listVeh.map(r=>`<tr><td><b>${r.codigo}</b></td><td>${r.nombre}</td><td>${r.tipoVeh||''} ${r.modeloVeh||''}<br><small>${r.placas}</small></td><td>${r.nave}</td><td>+52 ${r.telefono}</td><td>${r.fecha}</td><td><button class="btn-small" onclick="verPaseDesdeLista(${registros.indexOf(r)})">ğŸ”³ Ver pase</button></td></tr>`).join('')||'<tr><td colspan=7 style="text-align:center;color:#999">Sin vehicular</td></tr>';
-  let qPea=(document.getElementById('searchPea')?.value||'').toLowerCase();
-  let listPea=registros.filter(r=>r.tipoAcceso==='peatonal'&&r.tipo==='entrada').slice().reverse().filter(r=>!qPea||JSON.stringify(r).toLowerCase().includes(qPea));
-  if(document.getElementById('tbodyPea'))document.getElementById('tbodyPea').innerHTML=listPea.map(r=>`<tr><td><b>${r.codigo}</b></td><td>${r.nombre}</td><td>${r.empresa}<br><small>${r.motivo}</small></td><td>${r.nave}</td><td>+52 ${r.telefono}</td><td>${r.fecha}</td><td><button class="btn-small" onclick="verPaseDesdeLista(${registros.indexOf(r)})">ğŸ”³ Ver pase</button></td></tr>`).join('')||'<tr><td colspan=7 style="text-align:center;color:#999">Sin peatonal</td></tr>';
-  let qProv=(document.getElementById('searchProv')?.value||'').toLowerCase();let fProv=document.getElementById('filtroProvServicio')?.value||'todos';
-  let listProv=registros.filter(r=>r.tipoAcceso==='proveedores'&&r.tipo==='entrada').slice().reverse().filter(r=>(fProv==='todos'||r.servicio===fProv)&&(!qProv||JSON.stringify(r).toLowerCase().includes(qProv)));
-  if(document.getElementById('tbodyProv'))document.getElementById('tbodyProv').innerHTML=listProv.map(r=>`<tr><td><b>${r.codigo}</b></td><td>${r.empresa}</td><td>${r.nombre}<br><small>${r.placas}</small></td><td>${r.servicio}<br><small>${r.nave}</small></td><td>+52 ${r.telefono}</td><td>${r.fecha}</td><td><button class="btn-small" onclick="verPaseDesdeLista(${registros.indexOf(r)})">ğŸ”³ Ver pase</button></td></tr>`).join('')||'<tr><td colspan=7 style="text-align:center;color:#999">Sin proveedores</td></tr>';
-  let qHue=(document.getElementById('searchHue')?.value||'').toLowerCase();let fHueT=document.getElementById('filtroHueTipo')?.value||'todos';let fHueN=document.getElementById('filtroHueNave')?.value||'todos';
-  let listHue=huespedes.slice().reverse().filter(h=>(fHueT==='todos'||h.tipoHue===fHueT)&&(fHueN==='todos'||h.nave===fHueN)&&(!qHue||JSON.stringify(h).toLowerCase().includes(qHue)));
-  if(document.getElementById('tbodyHue'))document.getElementById('tbodyHue').innerHTML=listHue.map(h=>`<tr><td><b>${h.codigo}</b></td><td>${h.nombre}</td><td>${h.empresa}<br><small>${h.nave} â€¢ ${h.unidad}</small></td><td>${h.tipoHue}<br><small>${h.vigencia||''}</small></td><td>+52 ${h.telefono}<br><small>${h.placas||''}</small></td><td>${h.fecha}</td><td><button class="btn-small" onclick="openNew('huespedes','${h.id}')">âœï¸ Editar</button> <button class="btn-small" onclick="mostrarPaseConDatos(${JSON.stringify(h).replace(/"/g,'&quot;')})">ğŸ”³ Pase</button></td></tr>`).join('')||'<tr><td colspan=7 style="text-align:center;color:#999">Sin empleados</td></tr>';
-  if(document.getElementById('countVeh'))document.getElementById('countVeh').textContent=registros.filter(r=>r.tipoAcceso==='vehicular'&&r.tipo==='entrada').length;
-  if(document.getElementById('countPea'))document.getElementById('countPea').textContent=registros.filter(r=>r.tipoAcceso==='peatonal'&&r.tipo==='entrada').length;
-  if(document.getElementById('countProv'))document.getElementById('countProv').textContent=registros.filter(r=>r.tipoAcceso==='proveedores'&&r.tipo==='entrada').length;
-  if(document.getElementById('countHue'))document.getElementById('countHue').textContent=huespedes.length;
-}
-function exportar(){let csv='Codigo,Nombre,Empresa,Placas,Tipo,Evento,Fecha,Guardia,Telefono,Detalle\n'+registros.map(r=>`"${r.codigo}","${r.nombre}","${r.empresa}","${r.placas}","${r.tipoAcceso}","${r.evento}","${r.fecha}","${r.guardia}","${r.telefono}","${r.detalle}"`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='bitacora-cedis-walmart-huamantla.csv';a.click();}
-function addGeneric(){document.getElementById('modalGeneric').classList.add('open');document.getElementById('genericEditIndex').value='-1';document.getElementById('gNombre').value='';document.getElementById('gDetalle').value='';}
-function guardarGeneric(){let n=document.getElementById('gNombre').value.trim();if(!n){alert('Falta nombre');return;}let arr=genericData[currentGeneric]||[];let idx=parseInt(document.getElementById('genericEditIndex').value);let item={nombre:n,detalle:document.getElementById('gDetalle').value,estado:document.getElementById('gEstado').value,fecha:new Date().toLocaleString('es-MX')};if(idx>=0)arr[idx]=item;else arr.push(item);genericData[currentGeneric]=arr;save();document.getElementById('modalGeneric').classList.remove('open');renderGeneric();}
-function renderGeneric(){let arr=genericData[currentGeneric]||[];let q=(document.getElementById('genericSearch')?.value||'').toLowerCase();let list=arr.filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));document.getElementById('genericBody').innerHTML=list.map((x,i)=>`<tr><td><b>${x.nombre}</b></td><td>${x.detalle||''}</td><td>${x.estado}</td><td>${x.fecha}</td><td><button class="btn-small" onclick="editarGeneric(${i})">âœï¸ Editar</button></td></tr>`).join('')||'<tr><td colspan=5 style="text-align:center;color:#999">Sin datos</td></tr>';}
-function editarGeneric(i){let arr=genericData[currentGeneric]||[];let x=arr[i];if(!x)return;document.getElementById('modalGeneric').classList.add('open');document.getElementById('genericEditIndex').value=i;document.getElementById('gNombre').value=x.nombre;document.getElementById('gDetalle').value=x.detalle||'';document.getElementById('gEstado').value=x.estado;}
-render();renderAll();renderInc();renderUsuarios();
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
-</script>
-<script>
-construirMensajeWhatsApp = function(d){
-let qrData = codificarQR(d);
-let qrLink = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=' + encodeURIComponent(qrData);
-return {qrData:qrData,qrLink:qrLink,mensaje:'Hola '+d.nombre+', tu acceso CEDIS WALMART HUAMANTLA listo. CODIGO: '+d.codigo+' Empresa: '+d.empresa+' Placas: '+d.placas};
-};
-let dibujarVieja = dibujarQR;
-dibujarQR = function(id,txt){
-if(typeof txt==='string' && txt.indexOf('CEDIS-WALMART')===0){
-let p = txt.split('|');
-txt = codificarQR({codigo:p[1],nombre:p[2],empresa:p[3],placas:p[4],motivo:p[5]});
-}
-return dibujarVieja(id,txt);
-};
-buscarPorCodigo = function(textoRaw){
-let datos = decodificarQR(textoRaw);
-if(datos && datos.nombre){
-let s = getSesion();
-let entrada = {codigo:datos.codigo,nombre:datos.nombre,empresa:datos.empresa||'',placas:datos.placas||'',tipoAcceso:datos.tipoAcceso||'general',nave:datos.nave||'Caseta Principal',anden:datos.anden||'Caseta Principal',motivo:datos.motivo||'Acceso con QR',guardia:s?s.nombre:(datos.guardia||'Caseta'),telefono:datos.telefono||'',fechaISO:new Date().toISOString(),fecha:new Date().toLocaleString('es-MX'),evento:'Entrada con QR',tipo:'entrada',resultado:'ok',detalle:'ESCANEO QR - '+datos.empresa+' - Placa '+(datos.placas||'-')+' - BITACORA AUTOMATICA'};
-let dup = registros.find(r=>r.codigo===entrada.codigo && (Date.now()-new Date(r.fechaISO).getTime())<120000);
-if(!dup){registros.unshift(entrada);save();render();}
-alert('ACCESO AUTORIZADO: '+datos.nombre+' ('+datos.codigo+') Ya quedo en BITACORA.');
-mostrarPaseConDatos(datos);
-return;
-}
-alert('Ese QR es VIEJO. Borralo y genera uno NUEVO con este archivo.');
-};
-</script><script>
-// CAMBIO 3 - CONFIRMACION EN CELULAR
-function mostrarConfirmacionAcceso(d){
-let viejo = document.getElementById('confirmAccesoDiv');
-if(viejo) viejo.remove();
-let div = document.createElement('div');
-div.id = 'confirmAccesoDiv';
-div.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px;';
-div.innerHTML = '<div style="background:#fff;border-radius:16px;padding:22px;width:100%;max-width:380px;text-align:center;">'
-+'<div style="font-size:48px;">âœ…</div>'
-+'<h2 style="color:#15803d;margin:8px 0;">SÃ TIENE ACCESO</h2>'
-+'<p style="font-size:18px;font-weight:bold;margin:4px 0;">'+(d.nombre||'')+'</p>'
-+'<p style="margin:4px 0;">CÃ³digo: <b>'+(d.codigo||'')+'</b></p>'
-+'<p style="margin:4px 0;">Empresa: '+(d.empresa||'-')+'</p>'
-+'<p style="margin:4px 0;">Placas: '+(d.placas||'-')+'</p>'
-+'<p style="margin:4px 0;">Motivo: '+(d.motivo||'Acceso con QR')+'</p>'
-+'<button id="btnConfirmarAcceso" style="width:100%;padding:14px;margin-top:14px;background:#1e40af;color:#fff;border:0;border-radius:10px;font-size:18px;font-weight:bold;">CONFIRMAR ACCESO</button>'
-+'<button id="btnNegarAcceso" style="width:100%;padding:12px;margin-top:8px;background:#e5e7eb;border:0;border-radius:10px;font-size:16px;">DENEGAR / CANCELAR</button>'
-+'</div>';
-document.body.appendChild(div);
-document.getElementById('btnNegarAcceso').onclick = function(){ div.remove(); };
-document.getElementById('btnConfirmarAcceso').onclick = function(){
-div.remove();
-let s = null; try{ s = getSesion(); }catch(e){}
-let entrada = {codigo:d.codigo,nombre:d.nombre,empresa:d.empresa||'',placas:d.placas||'',tipoAcceso:d.tipoAcceso||'general',nave:d.nave||'Caseta Principal',anden:d.anden||'Caseta Principal',motivo:d.motivo||'Acceso con QR',guardia:s?s.nombre:(d.guardia||'Caseta'),telefono:d.telefono||'',fechaISO:new Date().toISOString(),fecha:new Date().toLocaleString('es-MX'),evento:'Entrada con QR',tipo:'entrada',resultado:'ok',detalle:'ESCANEO QR CONFIRMADO EN CELULAR - '+(d.empresa||'')+' - Placa '+(d.placas||'-')};
-try{ registros.unshift(entrada); save(); render(); }catch(e){}
-alert('ACCESO CONFIRMADO: '+d.nombre);
-try{ mostrarPaseConDatos(d); }catch(e){}
-};
-}
-let buscarOriginal3 = window.buscarPorCodigo;
-window.buscarPorCodigo = function(textoRaw){
-let datos = null;
-try{ datos = decodificarQR(textoRaw); }catch(e){}
-if(datos && datos.nombre){ mostrarConfirmacionAcceso(datos); return; }
-if(buscarOriginal3) return buscarOriginal3(textoRaw);
-alert('Ese QR es VIEJO. Genera uno NUEVO.');
-};
-// Si el escÃ¡ner usa otra funciÃ³n, tambiÃ©n la atrapamos
-window.onScanQR = function(textoRaw){ return window.buscarPorCodigo(textoRaw); };
-</script></body>
-</html>
+€¤1Å(-åH§’RŠ1HûT
+WP òÕ¬pV^P„ª 
+Mêqg»İ……¬»…(LcÊ0bG²1çI@Ø³§‘ÂB7
+ˆ8kYáìˆÌ˜1ºŸ‹uVó{<C‡ÊÊMc*QS£óae*‰Šæ˜*×ñCQ8t¨C]ˆº&°ÂşB0
+<çüqı\¬³Z0'§¼¼¼œ•-OcÎÂ˜1:•J¢zÎ ªt|9†–—ûP‰’ÌI¬pphsÚ xÁü†~.ÖY-ä÷WUUU±²UiÌXœ}¶Î‡cSIŒ>ó¡7ÇHËªªrQ•…²¬™¬p¨ÌL †ÅÎ_·¦mõª•+.ºpù²¥K/º`á¼æ¦ógÍœ2¹.V;ú¬šQ#««*‡W”—
++-Z\-2xP¤ ?œRƒ\¿/'ÛëÉrgf¸œŠÃn³ZÌ&ÙhD
+oQ‘–„	Ÿ}v1K‡[ÕD¤u@FKBmUãÏ¤I¨-œL=“2Öª&.ø/”12ÖOIµ5ÅEê¸°šØSV“dö´¦°š¸¥>W½Äá¶Õ‡ã¡Pq‘ªó.®W¤E—Éâq-õÅE¤Ób»Ğ\\„N³elx¬¥¸	Oxe'ñŒ& q#;)d[qÑ¸DN¸~\";\Ïz
+Æµ.HLÖ4®Ş
+Å‹‹dìüğ¼Âc('ÁXŞLÂ06aäÍ¨KØÛà&µ³hWÇÍIóZ¢Öá­sšBkœµáŒ&<áú„çŠ#ŞÓÉâ¢„klÓúXŸĞ1Î»DeÉõjâÁiM±!ÆãŞâ¢â¢-ßÒ1>k½ùìâ¢†êœ¦]oJuñâ"•½	{+ıı†Ç±œ–¥jÂ^Ü±´¥UMät$0ıòPWNNl›v9ãÔ™MáP¢Ö·Öû;3Ñ1ıòîì˜š}&¦¸¨SqêÛiw¤ «m °°Ç!NÎ †éı#KXÂ±–„:_M`zS8A
+ªX°°
+ó«|!öÄIqQCbÁ´¦qK¦±-ÊH–ÏÊ'¤%¬vü	ÒîıìÌœÖT¡@ù'Èø¤ŸÕ¤5
+'¢ÑDa!cãØ„½Áh^\tI’†Ã+5IÙğajS‚´ÆG–x‹‹B!6Á7%c˜W\J´OkÒÓ*æùº+‰Æ´…av¥1îYÓÆôo	‡Š‹z¸ ß#ı%+cÜâ‘	’õA/Ôñ
+3Â
+Óf7©ã:ZRcÛ0óŒ”¯êÇ¥ DÆØ&ÁGSõ	›pÓOÌMÖ„X
+œ©$ò´&=‡¨ãJËÙz7‡Bÿa¡¤vŒ•âÑéb©n&FFÏL:#}F÷¬BÃÌ„¡
+3gwt˜ÏÀ5LO581µª	Ìl
+©c˜Õ”
+BARÛUÅ¾q_"6³‰af6ıÀ„zV*y¡/Çãñ8ãÎâ¢ñáñ-ãÃêø–Ö¤Ö>/¬*ámôúLÇÊq-iÆIjÛoò%ÆßO(-‹ÉÈâ¢0Ãtt,è„P0³)óuT½)˜‡ó¢áP¸ia¼¸¨s$¬¡™-c‹‹:)Æt†É†i1²aÆì¦m
+ n˜ÙÔE	Û2&Ş™O6LkÚ¦1KY.Ëd	•%Ğ@¦7uQ™Óû¶Å€vyOÏOğ<9G0?Iõ<Eo(ÂŠb~RÔ1±4µˆùIYÏk×© §¨eÌO*³” ©? cg6ÅÌ•±‘±Q±Ñ´–ú:	ËêªŒÜN€Qİ£I-ñu¶Ó±Óyv’´wŠù¶ñš¦§(Û1Š°¼öş¼$#PQ<®¿è†Y§ß`Öì¦îÑ¨%>Æãñ1ìašvìÌ¦2Äãóó¢MVÚÑ0#!FÒ\å3@«¬`‚„sÃ—…ØÛ%Ã—‡tl8¡ªsšB¡P'&øãj‡ÚN*˜ßØ¤‡EŠüq_(hŸ—¦õùãáI«?ŞÁùªÛÏtHkW¦[[¾œéæóÿek	1’ ç³ÿñîw@Xo_Œ¤í˜Ó1;
+‡¹¬áT?Â¡„İç5´&µ{xO_œæ'Ô–
+˜,©LÉÍ+.
+ŸÓI'GyLxÜqNxÜ‚-`ßÖ‰ác§7…ÔqFfBÃÿß‘Dl!á•w(£Ò)’JéâÛ‘Xtfrqr<û¶$Ä‚¡ºšHˆ.²¡ÄR_by<ÚOÒÊŞ¹CUÂ#™€ä…'°oKB*˜hŸßš 	CÁÄùá„TpN¢}¾Ú4OA¶Pw0Ëi~kqåTK‰‹¢gTVdfS(A
+Øë$Ú§ª-qµ¥EMiM¡OMHÓšBê­‰X¸•é©úûLİÄŞºµcFS(6m¾„qf“zAëÂ0S®	Æïúè³>Š?ô3šğut„;$
+Æ«´ª	)’0D&²HŠ$VFÃ­
+™ew3ìê&‡Ú¡«Í7.Š·.LĞ>–bDMRÌcÁüf76·DR³ÃÕ¡Vw4mG³Â®Ìol‰†Cª¢WùT·úÂ!6Y*>ª¸H'40Â„TÀÿ"‰
+£ÍÆ‚Ó9üoET'–y­ÜˆHLM“ùŸTXMPOUÓÙË“é³ùº`(˜ÈO*˜Ø¢&bÓ›B>VZMĞ™©eC/?‘õ¥'L/F=\ÿó T\ÔY@6L¨	ç$\
+ÓÏ÷%H¼¸sæº:‹PÄ>4¹
+Q¡5
+…]†Ü`RÜñ_yZ‚CÂPaHW47¸M$äv
+Æ’B¸Ûå.sÔ
+*Jx¨
+*V*6
+*v
+ìÃ\! E`­@»Àf!€B ¯æt«
+¬x@àÃ¹‚¿K
+*uƒ„l¬²Aá<øBğ@<<(<˜"x0Wğà6Áƒ œå¬øv­àÁNÁƒc<]w”Ç’‚§ë&u/]^Æ“­zrN3OvŸ×ãIÓô¸~¢N6R'V¡g£ÇƒŠôØUPÖÎb³­lW]–…W„,P¬²@èn8A
+n$7¨`HåÄWw~¤ì‚"P`‚Ú.tÙœeufªÑ/àB~N{uíí¶;Ë¨;‡Æfz;éaô0=Lß§ïc-=ÄÆœB-=„ ~ˆwÒCØKá
+zzˆ¢ éAz€€ƒ¾‡újé{˜KßÃ?À;é{ø‚¾ #}¾ …¾ËŒ<2¸–¾
+Jß¥ïB¡ï€Ğwè;pĞ·AèÛômm}½«²ºl ¢%) X<¾àÊ*KÒ×º¾Ü&D?ã¨BF£\Èë*L
+Ş®š%Á$ı [¬+¥û ûØ•º
+İ •îÃTº-tVÒ}0 …îÇJºít?6ÒıxîG‚îg\öCòCJ_„J_‚ú¦”îGŒîÇTº2}¥K“toWdL°.‹¾LŸ‡ Aº‡ş…Ç/ÑçxüWúg¿@ÿŒ ‚ôEú\W ˆ:
+} ÏC¡ÏA¡Ï£„şıSw¾+¨Õ9éNéN”Ğ¨¥;1…îÄ\º·Ñ0Ğ4¯kAĞUg¡;ğ¢i>áñoñ°ŒØÒ`,2vbYLeAdäYe1uäYe¨Dh,r×½e1•‘[ï(‹©,ˆ\sYLeAäŠkËb*
+"Ë/)‹©,ˆ,XZSY™=·,¦² 2efYL2³,Iï*P°rÊ2¢Ö9è¥(¥—"F/ÅTz)Dz)ûà[‘õí]……Á$½/RlßNÚŸ&íÓIûÃ¤}!i¿†´_KÚkHûOH{”´ûI{€´ÇHûRõ3µ“XÏÉê˜—´¿HÚ7‘ö6Ò!í¤=Ÿ´«¤2–¤¡®‰å<Ç£î:&t4Ô}Öè2Gƒ†PKCXKC°“†°÷‡”ÆS1êVótâì ‹óº
+kõôĞ‘e+êÎ¡Ïb-}·Ñgq>
+%ôY´Ğg±—>
+ú,jÀÍ¥Ïb}_ü@¯ÑgaÀAš ‚Ûxè y(¡y¨¥y˜Kó°–æá
+š ïÎ4Š©.næc.Iu|
+
+A¤ÏÒgù)pˆ†b¹Š_‰*g
+·ù‰#@¦´ ­Ds×ºœ²3Il[¿¶}óµ
+¦:½•ŞÆT7İ˜Šoëú67˜$÷tEvëÜänD‚ ©F„ HªĞÆÓÃá—Y\?}ARÖåo&‰£+RÜNì¬ÔÖà·ş#ÁOüIJ¶úwßP“"é
+şÍŸ¤Ol
+îóß|¡$)“®àÓ‘$!]Áí*'İæ¯
+nz‘“^I’ûº‚×°hkğjÿ„à2?G,Ô?iKŠ$æNÌí¿1XïŸŒµ%e²5XëÿI°F§ÎÊl
+–úw£:XèoñóFÃ¤Hz‚ÃgÍªL’Å±"ã]Æ&ããc™±È2¹FŸ1SvÉŠl—­Ì£/dQ¦2äÌ¤v(e3
+üŞ£Ad¡Èa…²ê7$)‘)ÎA"Ch 
+3Æ†Ä®ùh˜§&NÌ'‰yÚì„C®4Ì“¨Š6$ÚôDe´!aœz~S'!·ÆUÑİ$˜Ù”$ËZçc.–m Ä¹î‹ ¯»%‡7ë’Zo­k´³z|ı¿ZRaôôã=Î“¸«aFS×ğÇÏO”qXÓrÇÄ?c®˜mäKrl\ı6òÅ›¶	£É—ã¦³|at}<Ş$œ*ùÇ¸úmˆ°(Ş´M@etPå€NwŸNW@¾dtù,Š7m3™PÀé
+L&N'F×Ù–?®¾3?ŸÓxT´qš6:æÅ‚qõœ&«/rš³ÚMb4'ñûÇÕwüœ„äÀÏIü$‡“4&)I‘ÜØOr#oI §iü:íPšÆv¨>ş§ÏÂ1Ñ(éŸ?‡¹±ZÂã¶„Çµ$nºd±—YäjçüxÊ¿i™71‹[&âá…õ‰ùázµsÔœÃĞ£Âõ˜3nfSçœØÂú®Q±QãÂ­õñî	S+*ÏhëÆş¶*¦ş‹Ê¦²Ê*X[*ÿº’¡'°¶*Y[•¬­	±	¼-pVŸÚÔ)cL|ì=î¦³klS‹/“¥¬ÍyxTÈ{o»ò(,ÑxÂ“°…ÇpTq]qC±3Îh<ag¾ÊÊ{Í¨o;y4…RÂcÎğD×\Üv1¼ã–Ôëmmmmk.n[s1p=Œ¶ı»'KÄZëÛÖ 
+‰Â
+‰Úi³›:Æq‰X
+{¥ÄÈtÅ2.©íÒ3‡ÎhHŒd™‚ĞOÈòjXÉ”"üñü_œŠÇ2)h§;ºI,@Ö -.$
+3iÂÕ03åÚ øZÑGtM‰’¶t©nG£ĞÓ`ïœş®¹8¥ÆbM*ÖKFmKIÿÃ+Ú?bkxµ|8£sšêìÂ¡u
+¥B	ŠŠ…”!(”	%1W$(ĞÊ I®ZÌõA£¡>˜®5?4{$A ”x¥Ï,»ğ¬±cy­nk§Ø4¿ÃfÑN±“eí;ÿÕNÁÎC ìÚ)vLª‚í$\pj'‘—v’j'Ù™ªö=²©}Ïô´ïÙ)¥ö²áÑ¾G²µïàCöü<Ì…Oûøµoä¡Š\í[„Ô¾ETí[„¡jß !ívˆ¤}ƒò´¯1aíkF¾ö5† ¢}Í€´¯Å íŠ0X;bE¡v%ˆj'PŠbí†¡Xû'Ê0Tû'ÊQ¢ı(Õc8G`˜v•(×£
+ÚW¨æáH×¾Â(Ö`„öÎB¥öF£Jû
+µ¨Ö¾D#µ/Q‡QÚ—ƒíKŒEöÔã,í‡ÑÚ?0µÚ1L@L;†³Q§ÃDŒÑá6`¬vç¢^;†I¯}É<œ‚	Ú˜Š³µ/0
+µÏ1‡3pö9f¢AëÅ,LÒzÑÈÃó0YëE¦hŸ!©Úg˜©Z/ÎÇ4í3ÌÁí34c¦ö~ÂÃ¹˜¥ı-hÔşVœ§ıópö)æ#®}Š˜­}Š…8_û`ö	ñp1šµO°?Ñb)Z´O°Œ‡ËÑª}ÂîˆjGÙ=Xí(»	«ÅJ,Ğ>Æ*,Ô>Æj,Ò>F×`±ö.Æí#\‚¥ÚG¸Kµq–iâr\¨}ˆ+p‘ö!®äáUX¡}ˆ«±Rû×`•vkyØ6í®Åí®ÃÅ»›u‰ö®çá:\ªÆ
+¸L;Œõ¸\;Œ
+¸B;Œq¥ö>:p•ö>nÂÕÚaÜŒ«µ÷q
+®ÑŞÇ­X«½Ûp­ö>6âZínÇuÚ!ÜŸj‡ğ3\¯Ä<ü9Öi qÖk q76h‡p6h q/nÔâ>th ğ
+Ü¤À/q³v ¿âáı¸U;€ p›v b£v a£öÆíÚ{ø5îĞŞÃ#ø™ö~ƒ;µwñ[ü\{ ¿Ã]Ú;xwkïà1>{´wğîÕŞÁïñ
+ílâá“ø¥ö6ãWÚ;Hà~ítâ~ímtáímtãAímôàaí-lÁ¯µ7±•‡OáíM$ñíMlÃoµ7±‡;ğ¨ö&ÆcÚø×ŞÀy¸Oho`~¯½?a“öÁ“Úx›µıØ„¶F§ö7<ÇÃçÑ¥ı
+A·¶/ GÛ‡±EÛ‡¿b«¶/á)mö ©íÃËØ¦íÃ^¾‚íÚ>¼Š§µ}x
+Ğ^ÇëøƒööáÚkøvj¯a?vi¯â
+¾‰g´WñÕ^ÅÛØ­½Šwxø.ş¬½Š÷ğœö*àyíäá!¼ íÅûxQÛ‹Ãø«¶ğğ^ÒöâCìÑöâ#¼¬íÅÇxE{Gyø	^Õ^Æ§xMÛƒ¿ãum>ãa/öi{ğ9ök/á
+¼¡½„c<ü ŞÔ^Â—xK{	_ámí%çá?ñ®öWœÀ{Ú_ñ5hÅ78 ½ˆoqP{ßáö"¾ÇûÚ‹8ÉÃSø@{}8¢½ 
+j/ü¯NÿA§ÿã¸Nÿû¬Ó?ù7:ı“éô£ÿF§ü#şÑ ÓôëôÕgèôşNÿ€ëô~¤Ós~x€N?Ìuúa®ÓĞéïÿH§â:ı×é‡ş êô·ş?ÒéûşW§ÿ¯Nÿ§Óÿ§Ûéÿsuú¿³ÓÿW§ÿ¯Nÿ×:ı/ÿ?Ğéì¢
+$öÏŒÓCÉƒ1Iïe@0Å#Ù²A:B…§é0˜È½d(¼QåDÍ©šÉÊñšI§jP[sªF9YsªfXiÈr„œ!'Ua×É˜„ï¡Š»˜'üñ¾ä§Ø3$ÖE›¶˜Ÿ0$ÉÔX„5”3©™
+D¨¡Ê8r
+æbÖâAHxĞòĞ=Ş¨r¼ùø¥·F©A-
+•^åT/qºª‡•ú¶
+„İÂñÖæì)ÙS:,^>¼Üi01¢rë©ç•UöìYuSdRvëù ¨#Iº”^g±ŞÄ²WÒ•D&QJÂ 9ÒJd‹+oñF'+Gš•P2©wX)V‘fvÀ[’ÃšÉr×Ñ!$¹e
+¶d=ö@@%¯ÕKÙ+Õè/²âƒ xPäïr¢¹¹µ½ÃJ}İıOu{û={øÙö1­–^‡ Ø6Ú®ÌjšÔÄÔÌê»B… „Í.Ée¿ğ`‚%IòØ@ì¾ÂUj”ã½J/jkjkÖKC£ÍW+»‡•’æhÔ×
+sÅÕÖ–‹»I9!mìkÊ–>û.³´E§´
+
+rIëA'Õ¯2åD)3`³yLIíhÃAg1 –m³ÑY&'¬, YV++ËCI4İSîAm/çNÃk:ŞãpXMõØlø<–m±X•
+Ëbµ²åõWyºÎØdÑ°n°lp¼`—LF‹—Ë8×}NöXßÌŒ9î9ÙÓ}ËŒË,ó3–»—e·ø.§—.±\áXo¸Çx—ò‚÷mºß°ßò#§¿KuŠvœÙ6$†Fx´/™µ“‚¿aÖ‰Åœ6S,®(5˜5Õ™µãı„&í¨NøT£icĞiµZ“$ÖÓè´[,: ÛlIënt¶!©íŠYCá
+öãiRÈ)Rè¤[±1ğüMŒ¢Ñhs´7å`ó*¦†‚4¯Bs‚MÄ¦6õÔlÅŸÔuQÕòÇVœ¬V#—víØ
+î*RUÅî}ø:m™I¡¤g¹Í&æ$…’®å¢om´6ÊØ\q(/ËÊr¹jç
+Šd(Yåe#œJ$œg4ÌZöúƒ—t­³ôõ‡ö]~û¶Ç®ºê±Ç®¹êœfú:ÉY¿ŸÛİ§½İ××÷ì¦{"¿ê»û‹cd1Yúù’@p ßK»`&vÆaİæş7Oæôh!
+˜õ±è”X¨QˆÙœËÄµô6z¯,ş^$&$*˜$b¥äE3]3›'vÕ$©êQ:
+IíÓ˜“³«Ÿ³«³kR;ËfÌ˜æ8Î}9V)fsTH¬.;«K"ª“¨”mÙNjÈ:èªb•>#üi^Õud­§š8«ÙÌ 9Jt¤/f¥ÄdˆI’‰XMl¬k]Õ%9{œ®êÒañPØi0‡QYN¿ï©{}æİ‡KÖˆW¾*øä„ç‚ Ò.è .›ºD™œŠÍ›‘a˜ecåtràó˜IQ³lL)ÀÕÃ†
+øíŠaVÀÊŞ0¤;bVjöxÔ â¤T
+:]Õ%ûX‡Jö „1X´–…»Ë˜Óş­.å
+ÆL'M·s(fqeĞYL–Çêî¢fS
+åIjŸÅøhÿ«Ö˜T³öXk¼±Ø„QÒ(Ãi§a‡ñyù¿q¢5ni_f]`¿ÂuEÆ®§]æ|è;–cİiy*ƒÌŠl0¼èÏÉôûsd@¨œãl%Iéâ$Î$ñnaıëX7¡Vóân îæ~q·5šÛ<¯„‰<ÙA¯eÿÚBªbVç–Z:—® k©H·Ó|Ém\H›÷*'¢Lÿré¬9USÛ{ªùˆÓÅøÁå©^oµ_­ìÖW±”ÈÆL>Å¯ä*ÅğGíŒÚ!ÈÚ1˜´cHËkUÍ¤yu<îcSkó6H
+å=Ë©5ÓÆ¥73%½Îjg¹«º¤tX¼ÀŠTş°1¼"Îã‹cyY–;ÓÀş›Ï(OVROÁ¯ïûâÑ{¯¼î—d[Æ7¯¾~âìß=óğœÀ¦Mu5ów]³ûÃ
+–ıì—{ßútSÓãO?²¡uµÄ,i¢äÄ€UÂ’í±ùõúA˜ÈD­6:‹	›m«#`6q üb`ˆ_b
+Û¬Şl—ª0!TÆ%Œ<RÂtüö«º¶VéUz]Õ%½Ï)Ï¹ª•İÑ2öeüQ*Ù²lãl7ØÄqÎóœ—ø„éYË•¥™
+².¶]yƒ­#óFßolf‹Õf$l³ÆìúïÂ~ˆÀF†÷X­nÑ»>‚lº8fr ü’bsÁ®|á°¸Úæª+Tªz™©íÆ3
+ 2(dl‹ğµ#BQ"4’Ô?ÅÊG6{“¤ª+ûu²TÚ®˜¥eØX”$w¤˜+ÚËÙ+¥üG›û×€SG˜õ*œ×tVëg¯.I’Ú!RUgêˆ¬bLBÄ°Õæ0'…’-Ëÿ1)”<µ|ˆ-Ûëõ»9Gù9G••”3¦*‰–—U;«KÊÙêP™ÅVÎUÆÊ~0Í`ŒÃŒ,D8/ÒØüù²µ›¾ºüÜL—¥-yÃÒ%7gö„>}ò²—]°àº}G÷ÿI#?õŞ»>qİUeŞO/»zşu×_¯ny~Q×‚¹¿øÃ­»úşùû'èIÚÇ¢[Ú…\’Op^ĞA‚d.ˆop f#6[¦ğIyL›9@P 0EÅm%àQ˜ò÷p¾óp[Å“2,öìÛ£ü™¥«º¤¹WÙİÌØ¬xY6©7ÆÜõÙõêl×Lu™°À¸@^êZ ®‘/ö¯“oğï—÷e9*›ÇAl™a@˜)CƒBÁº5ÕFm¶Lyéò$ã¸t'	›{l)8ƒ‡
+ğPÁ *hS8)Š¢P%©{Š­YÊÆ"s’Tu ÒËh ½zd›m ¯'@ªc¶ZÏ\Ï
+ÏZèQRÅÊWU{£'‹UåÉb}ö$i~w´ßôĞym ÷õêŒÇ®¤¹·Ÿİ¶1Ö3H
+«!ëªªøi8ã½¸o
+!’Ù6˜sÍæËÌã&H¦Í'q–óõ+±’h™®Åˆ12ˆ[#ã.S_á<8•JÆk$ó4+„ï»½E—5ÖÍšGë^ÔsêÒW®¿ïÈ¯n<ºé½S•Sn¼ú‘‡¯¼âqq†}ié¤ÒÑŸ¿;¿¥ïë×:z¯!
+ä*òØŸ}æä{ÍÇ“÷ß³y3ÌĞ>³¥]ğ ŒRúÜië±ÂÊ”œ'#ƒÎ:Ô
+¤Á—-`²2ÖbÖíVnGIí7™é¥éğ
+É!M%ô3«ï¶2r7¯ÑÍ™Õ}Ú
+>ÓÄfkhouu¿¥ıïˆ!İƒŞ‘#Üâf ÏKµÏò„¤v2–Ç2Y³¬¤››nş¦§ß/İXou5)Iu ıeò2ix’51kbä#ë'¥’©”\«ÉUây•eµõbÛ›ĞAno¯µ\o½Áv‹ç%çs.+^X}¡%ó‰ˆ@Z"¶6Úvšˆ©ÎE!:€::€::@~¢m˜®(u8 u$Éí=eŞ´ĞxÓBãM›ßŞ¶„@„$]ÔŸ&ÊOå§Íùü6wÚHTİ17uoö|Zc3Qá²£OKÎiµíªnæCétUW <íP—_ÍIj‡ºTµ„EÅj$©ê¢ryâ2EšW¯ÂªxÜ×
+«o((ŸÏàÌÊe3„¸@T5³3I$2¼"e¤•4†WŒÈÈ G…Š,]¹ü£»>]váú[úN¼õVß‰Ûçİ°lñº/X´aäÄ3®}tÓuk'ø†Ü³ôÁ·>xÁİCŠvoxZ!»nû™¹øúŸÎ¿şú“Ú¤S~Û~İã2M¾
+ 7ˆî‡˜ÌwÎª(Á`4QC(Ôƒh¦5%¨eÖûCrÊ°ªµµ½
+÷Tó!óm‘D9½=¯Õ7èånax¹{Û={„ø='·g(û%7).m‡vÚÁZ¬ËÑ¾` ì‡Mò¥°˜†{e9Å1e«õ©"ßé¬×Ó(,–?¦ÊOgRk:“œÎ4˜SLeÌJo¬)ÀbHïŒÌ)@J&{ºé£óT#±;:‹&µ/{RÀ7|m¢LÁÄ¹nàr.ñ°D)UÉ‹M-Êa£ò‚ôœa—rL±ÈRœ4Ò©ÊbKBùÊú•í+»I´Š6Ñ.XÌ&I­6»l0­&I”
+V#’Ú71 ßZ©Fk¦Ñh¥‚ÀòÜ,OPEk¦(ZMI’Á¤+c&ÈÖOb”PºX@ˆ%æ²ªXh¦O÷Š Ea£HÄ$!1ËTë.ãA«°ÑJ¬,­8Œ{t­±İH?sìCg‘ìãÍ«7¯òö*½9ÙJo/¼µ59½µGj˜#©—¹C¢W+»×õò˜s’³ºz½²{·}÷îõ’+%
+	ËŒ†D`Úl]*g7õˆA6n×Ú7º®^Õü»ñçë”
+IaXÌº\–AD²•PxkËkkù¦§tX<LÊIX	!!2È`hù«´é½'Nıâ¡·È?îŸç/—¶7<İWOg“»¶]zËM ¸@ûXºDz¹¤„{ÖæÓ¥¹”èË‹ífÆæ2HE™m>û´Üv\Ÿ»÷IO¿±mzlÏÛ^Á‘Ü¯rvW®37W(4vúÕà[cæyîÆìÅÒ²Ü+]7¹îîµßç”<BuşÍLä(™JÈ\R]ƒ«¹¯®V ¢/#`|Ñ¤Dç ¢Br‚šâKOZizÌºµanôDT™ÈV=ik”­¬Ïrv`ş¶±>6ObŠr²r¢yRoÊÜp2»–D£ÍÌã’Õ¾˜™ıÚ«CQ¬¢/)”õ,MÖŒ¤PÖµÜ*èªÏU]R2\‰Ç †óòéğ
+W~y™è1F˜†£îLÓwbÏ3gõ=ûaoß¿ØLÆ>ó.)µ³ü™Ÿ=öÁœ
+?ºá×‡)öÅ÷"½ö!™Õyè¯ÅŞñpß·ïèû¤ãi¦Óî ¤ÙÒv8KtæRƒd¬ìÏ
+PBJÀ™ù˜úşé¬|
+²1‘ ßL™Tf˜ÌÜçæå9L~õµ='˜«¤‡U1§|$Š¾LÅìŠÊ}jÊñq‚ÛH9=¾ëá‚šÔ¾îán&§fîúhŒšãíwk4×œŠF£5©dóé­-w½<6Bğeƒ,É¢,²½9^j°˜­f›Y0¸³2³2²ƒOğ„ˆËî	¯ì‘,³3„(óŒ°]¸–4û:¡ğı,d’›Ê»–sQÑ½QåÎP™'Ë“årgR;
+„ÊR›ÚA‘pè~òí³¯‰¯i›|Åí{Öõu’êÛ3lÜ¤»—OŞÔ÷’´İ{î¼¾½»××÷XkÙ¦ÃÆ}òÛ¾.0ëN€\+m‡@¦r_M3«¨15¼‚Ñb©³¥”ö·ı³†4ÜÓH%«>‚dµõ“~¯O*'MÁ[	…L™[©»ê,î^ê.¯ĞãâR=<DÃzœĞcoî*´)ª´QÚ,	‚J€Ûğ KÃTÄ1H.·a#NnáîM1ÂgiFø<Í'bŠ®²¹şxXÜ0ùcç4uµƒæøªÕ5§úsrqQì×vİùœÕò+wî|†é.öë¨Òti;,t&—‹€WY-›F27Œ0O0Ÿ'Ü ¼!/1¿%¼eŒÁ9«–n;¤ÇÅOeÉ,’áâ~‘šØÎÊä
+U*
+’Únkµ‹åv»Br*YœËã]İ®,– 66»Z6œ%›²³Ï
+½Ş1³£Él’Í’ ŠªdÎ”$³I–U£!Óh4˜Í¨H¨Ñ"C6
+ÔB &éÈ˜£T"J	i—tH¥sd–g)5ÕØnLc’ŞĞmI3%-ŸsZÏYÔÿP*¿KKå—i©´z”-rÑÓrxªyU/³‹”¥¦†ÍÔÔ°¯«º„­tÌÓ´^êŠ? FY©‘kHCÂ;£!á;½®mƒ¨½Y×÷
+,q¬ÛêdC{,æ±:+ŠİY!+v¥ÂÄ ³bS*¾ç{šÆÎiŠ9MyÙÕrQvµÈ¾y¾j)©ØšU-æeUØX\Õr^fµË¬fS²¥ ZŒ¹« ¬˜qV3Yµº9
+¶´úbN“Á 
+f3ˆ,C©Î`úúYîªv–§x„	£ó®gè›Äxê^z†S'IÛO
+¡oœzòä=ô£OûD]K‹§¤í°ÁK†êÜ¸Ğ¹,“6(
+™ç+çgŠkÀa·ÃãeZ²ëı/İAİ®ˆ¼C;‘ÚcØe3›J™Ÿ[ÈŒ›]l"å5‡¨9$ÇkKs‡-Í6sz
+nûo•vÌ¢´¤Öú~.9–æ’ìº;­¼'+«šyÖ$]}3İíª.áœíÌ}vkR(j¹İN ï@œ²U¸Pw&
+…œÎPY¿¦Cî˜´üøç}/ôm W>}ó¹Ã®ï»QÚnw-Üzá¾S§~/›×Îù©ÛÆÖÉ‡ i“´^äÑµ|B.‹¸Føg //Š&î~—yhäa~RÛÅ¥‚;¹`M–4àJj‡»]9®¤v¬;oP…“¥s U(©Ø‘Š]IíÍîÜˆwåèxWÇÇ&ºr*
+ìçøÏQgXæø/ô¯6]f¿Ü±Î¼Áq·í1GÒqÔş±C±[­ªÓ‘ét:œ«Éå£¡œ,³ÁÅüâ’×dÊòäd <Ôv
+XÛwÅÜlº<„ò8_y½‡]œÁ\gnpSæÀ–Æ@ÄşKCúÜÍæS„ÙìÅ
+6D†f5e~{¾Ÿç¥?ÚÍö³—÷?e/CŠ½~l„™šœÖBÑæšIºu ³WöoÊ>`*)ÅeÑè©¥¦º„{Áu'¸Ô&9àAj½‰™å˜£Ú¡ŒtºF2­@Vñš°k b9ÙÕÎ¼ìjW^vµ=æ¯Vò2«•¼`µ’×¯Gâ¾.S¶')”Å,Ë³³A2d’Ç-Â?ëÖwuŠ¥SîJO–'#,¥ƒ"á0çn¾ı
+=D;v¿tÅ‹¯O<ë\íø3³.:¯8Ôğ>yhİ]“ïşu_©´}Ê_.ÿåşÜ‚üÉ÷­"Ã®¿¹Êb<u±P^yù„Åì¼«·³}'ñpÃc0¤mãkcÒ6†ñ¿±1böF‰D‚ÿ(’)IÛºU}õ”A%´„ù4ÙBR§cGcÎrŠ¾L¯A‡Ó|q2Í }|	V£¼õŞF¢r¼¹F9u¤ù#…ŸØëÖá@¡ ²A \³|&Ê˜©r††‡Ü!'ÍèË;ú|’mÓ¦ï¾böÙCÚÇR´™d×æˆ£Il’_Å,fÕde¸+*ÄQòxñùÇo¥££ÔÉ¦Ì3D+s€he¦E«»13BÓæÛ(ëvå¶eò•Ã„€6«YDÍššE[²Vfµg	YÿVom´ET31óÓÇw…™Ë™9-gæ´œ™ûåÌ,²&Ìi93÷Ë™¹Ù=*>PÎôõ~’ÒÜ¼j ï­å
+<Ê4¸Á™Ê·.7˜@-ú:ÉÔ6)wfR}×ã,wê§ØòÌ‚¾ï÷½Ü÷İÊg&lºzÿViûÉÎ÷úNşúVbûD˜r²kç–yÏğ;ì§ùŒ—0}M¿f³ğ4éíidsŠíÚwıÃíĞ/	r
+áŠô$8N{>DCÚÆN»@hzXÅ´ËMHÔjµÖSÕ×W\^İ§àÓ^@«¶–T¾”†cåCqqE¼Õá¬vğNÄçD×oÎs6¹Îó*÷È÷8¨ÓËŒD…‡©ãÖr…ädGİR…µ^ª·6¸gJ3­ç»H
+¬ËÜk¤5Ö+İÉm@\2d •™²¯Õ-Ou3w7øbA”$j0Ê²d¶X­&›İá°ff¸\î,×ëNj5İ¼*‹­.'‹c³İ²I…D©JÉÿ›J–no¦ÛíuYM¦€Û•év»œV‡CUœ™Šât™¬²×-9œŠTr[%Á«8&“,SJ¨×Å~RÎñxr”:™V2
+n2
+1HdÚV•íß³³“ä¦N]İ7çdO:•ã=u*'û”wò¸…õõëx%õaê¹SÒßêêõ“†F×_Í½-?Š¢Ñèz»²{÷z»R³;
+
+HCÂ1£!á<mªv¹ÌŞ¤v‚¹^3…ÍX°ß3‚î·±ŸFt[cRŒİx Qf¯®nÖ÷ÿÅU³Y]²Ä¦ŒP·œòÒÔ–×23DÊ3²<#*Iy†Ë3¢2£œ„	óÖrß•ÏÌÏ©2Ï§¯M	û‹?z¶ï¢}dôdö½ m?Y{÷Ïÿ/8•Ó÷ÙW7õO~7^l¾Y]8áû_ƒ°_)ÒvXÉ]²ä´šb½ôå èjtÙ™ZqØœg“	òÙ&Á,[L4Å—v+ì6b	XeY
+(jOÕÔÚb·è"(!¢É,Êfs$7T1ØL¾5³JÄLBDó`‹¿‚°@fÖ‘ÅÏvNoÆ2X®Y”¥€Ñ@-æ€²y a÷D²%æƒ±TÉT>ÇZk!–;d˜†l[&+Ç'¯Qj˜ó¦fÒñU5Êåd¿Ó ÆYÍg€_NZÅ˜Á®¤æ|u|X)YÕÌ÷&šª&ŞPµ‰m²«i^vµ¾ïˆ"êë"0'…ò-Ë!Ë‰¯*†Ôª-ã7«ÈˆJ¶´cÈ=„~1õì“/‹9'_ˆ
+öO,8gÓ¦“ÆE›˜EzvTô‹£1•B_iŠL6Sa¶-§pˆ­°°Ú6Â]éY8±°ÙÖ\¸Ô¶¤°¥´ÃvÃû²~‘ó˜Í=8íxÄïD1è·ÙŞš½cğîì½ƒ_s¿7X®Ï"¶p2%ïrö»gËÌ=Ao´¨°¢Z¬.š(]Ô(Ç£ÈK¢—X×[_°~kû6ê¬¬°Q)É¯ğ”…2½s‡¬B‡øKìµöÛìØ5»ô€}³ı
+»`ß‘V´O5Úùİ,{Rû”3ÙY'2Ùİ;?Ş±Øá=’òÙ½\Íni´Ûı‚'Iïöqîc–c‘Ù<f–÷ç™~¿ıï‚qƒÌe~Á2¤UiE¢`¶œvœC;™ÚYaàEA(Ÿ-½¬SĞ—Ş|‘­‰ùì Š|å3Ûg~R{—Y(†Yù¼Ãùi{$?IÏÙ ÅØyº)lHÕl¯`·ÓY‘¤¶_ v¤WŠîÆÈ0†ÙáŠÒê]ÕôÁjRíaçğ¬rîÔ™=Ş¼’ô­£’ôâS¢‹bÌÙX’¿Ó°×@ƒ†Z5d¦$Õ™*`HÕ3´Ñ`çF;?»3x¹µÎÏô|÷f°sËß92«êß²ñ‹Dúk4ª4¯Šò»_½ı– ßÑE?ü­şG¢µ½§¢Ñ#ú-šşÂ«œ.®ƒS7Àíl&WQ¬ò=!µZíC’B1Ûğù ™…2
+¯ÇãÏÔOÿı§ÿµüôÈY®ßT*`ç¯ìiD%ÿ¯¤ş¦ìğß“åvgfyÂÁ`´S7?Vª1\¨Y°méæ§'´=|ÙÛ‹Hù¸
+k/ÏMx/zåÆ
+OUL¼§ıy»WÌ)»pÉâ‡#¹?5ş‰u“¯œi·åä˜/*>+¾Ê»ê¦†Xë9C/;öıº³ªÈ{ƒıÊàI%g·œ?å¬K™¥2U;*ôŠ£‘C[u}êÑ¥ísúÀÆ”i@INÙjİÆ6u¯ Â¾ÖAŒ§b%ˆ.¿Åèõ‹bweÆZF>³F~BkTØÌù,ìÙ÷wW+»›ËØ—ßh2YIĞ?6c¬gFÆOKF‹çôÂ}¶G”Gr¬²-Û¼”.–J[WÚÚm¿µn1m5o±Z³¬7X? ‚=o®c…c­Cp$}<)å¾¬ÄF<ˆC8ôßLO÷Ñï ~9ñ´Q–Z\bFG¾]æòŸçcwc ’Aû¼Ÿù–hBbö(#K19‰¥FŒĞ¥Bm$1ÆÕ$Æd‰œÍ¸šä°VÈD¿;-Lî´0¹SÂjtçï5’ ±ÖHvVÑÌ*0r-ÉXßñèå¶6‡ù*v÷o;t99-9Í«S?p·
+„™½ÑèêãìÔuuúäÚY]¢4Qš0©XEšWÅû¯ç±“—İáp‰^~ˆ*Z,..
+cÿ!ê€“~
+¡‚ß“L$èÌ.Ôtæ~ñäÛ}_¯şäÆMï7g¯½áñG®_z+Yçyj/É%æßzíæ‡|Ë–?ûúşg®Åxí¨pPÚ'ri_®2SÑV`«°ÕÛ¤á™ÃıçÑ™æé™3ü‹èi¡i~f‹WpŸô·Œ÷²?Ìø0ó
+Ïß³?Ì=Ô‚YÁ`4§&«&§!gepcĞ8”æÛ†f¤Ãm
+tœm|æDÿyæFÛ"Û‡†³¾#Çí
+q
+v‹â€Ïo1:avû‹·®ÿ
+á=}êé-'ØqÚFAóÿ4v-PRTgúŞª[¯[]ÕUÕïÇÌôÌt÷ÓÃLó™&>PPÀ´¢‚‰0FQqA…õALŒ!d]ÍŒÄG’³3Œ`6“,ñ¬¯evƒfu£“Ñ5d9.;=½{ÿªê.ĞìY=vÿİ]]Uvıõ?¾ïûïøçMıŸéné¢?cc&6Ì‚¹ÚÜf’†»Ul†Ã´X0!£°`iŠìÆ2 6¡)c>aêÌ'L†Y3·0]6Ó<ìİ¢¹Ér½Ìr½Ì²½ì@ÑJK†Ûy¶ŠôüâÏ¤£Òq©"æ}K$^ª‡[µToßÚà‘,¥8xd¬>¥§1cúOèÅÊr²Ôßm€c–sİãN›Æş3»@÷ÇDX%ÔŸØÇ3¡Uöñ*ÖuDÕø*ùkßr=Vôp3YÈÍÎt¼^º~ÎÚ#÷¾~ûºc÷­şÛéCåÔOn¿ã‡ÏlÙüÄƒßøã'wcş+WÍçô.á¬W_şù‹o½z„Õ<
++'I=™‡B¨
+ƒÇEP2Ä-çKBIY®®å×
+·*kU9Ä²1üÔ#•ñÂRfÕ%Aíd½)|œˆ“ÖÜØŒä|kQ|~ò*«7¶4y½uKüúäfqsh‚›ˆ(ŒıZ$re˜5Ğ|8éßiì18Ã ‰$•Ğ!îGì^…R E¸ÔÆøÑ@’¨Œ2;ıË²‡Š‘‚6Rù
+ôÖšÍk€ößÁY4¶S¥¥-? a-ŞÀ8L6Ï²2 7„»Êb¸³šjäš£;´TH·å]qİÌ	S…\QJy\(	.d µ$8H«˜
+Í>»·Ïˆ6[lôçrıŞŸQ.ã¶*­»Üßíhi1 å‰B‚µ
+íDB»cŒ¢1¶˜1ÂÌÇ´>íà
+JNx£	oTr‰Òë®-MÏ™ÓKıg Îd¥F€p#È±DşÚCSÿôü&ÿ ó:Öñ''éà7>\~‹»Ê7§øĞÖgq1òä0nÀ<öáÖÉw&?4RÏú"~ôÁ
+¿øËÖÿuÃmÂ¯P_kãğAûcÓcí±BlCì;¾ïjÏjr\kÕb£1c±!Ş¯“5ŞçORârÁ áEDw q°°/ÖÁb @jd³"+ª#‚xnf°×èĞŒ9yĞŠç’
+ùÇ
+,Å
+šÎ-GA€ÄZkbA	MuÀ°4è€¤¬¸ã=S1DyèÉhì|5¢	LQ4—›ğÆš²	Å©Ü©ÃÌºA2ÜÅ´ãŞU¦¨H¢,r¢¡X	dŠşÎá\Ûöí8×_Bû
+ ¨vŞp/R?àœÛ´³ÃæâšgvÎÌÏfê¹ˆy*Ôj6 wïÄï»ãŠŞÄœ¥=ÊûáşõùK>o}^²ú†‡?¹‰]¥ñ'ƒ{ÉI	WF‡BÆ(@ıš!3ù‹ùC·B‘X>"›>3È
+ù“‚T©ï¬,áóÜÃ>7cZŠ¾ŒRèœ•¯(xTÁaHáĞß­ğd×@aÍ‚	D84
+Jœm§0…İÂp4toÔ2™8 œùb€#ùYùğé0·!¼'<®„I˜
+º¾tïê ëFÁxKÁèœ•?ÍuRˆMƒ _(ı£B|ÎŠq0Ûåh
+ağ
+œ‚ uqhÁ•QoåÒŸshöRîLî¬dâÌz°bv™dïĞE]Êè¢/5ÙŸÀˆÁÛQ
+$¨Q^ğğíÃ}Sæ°„ÒU%gm®ÙlBCæá{Fïø»…Ã·¯¿òkİÂ¡ò »J{¿[¾{bÇ–eÜ]>Œ8ö×&q7ãË‘ÄQ›1§çbw5UÕù1 ¢şÄÓÖlÁc×.rª‹ú¹†è’êóUwZöÔ¬e`«ìlÕpHâ\]Ş5D×ˆ¦yÎT«‚é5[ğØ¤ÚÌÎ.*³Øu^¢ìTö(Ê¨r\9­HHiP6(Û”İÎ['”ŠBŒ°D8^ùÃ•QgmEşŒDA$T”2"»É2@FÉ	"’Ó„C$EÆÈ	B«x˜«‘ª«p5BÙ)EÄ
+EÄÅé	ÓuRævd±|®Ãmì†Q•îS9ì‚v,¯lì?«ád 	D&¸ƒ6p'PÜ™æ—‡‡‡ÉûG~"ÙßB˜ù
+ÿgÆûóx
+¯«êü€#±«Å Ùc“ZuYM®¢kNOE» ‹âJ…÷kÿ)Lˆ¼âc?èòÔ5×à>|ârşNÊYb* ’ÓCVK^aJX«%o	ğF#¼Q¸ßjÉ‹„Dœ­, BF<^Cïäo§oñ¿¥§DÜ,f¥ŒÜ%ÎQz´%Ú
+²B¼FZ¡ÜMî¾¥¼(ş
+yCÿ ı·ø¡²(xpLt È”
+Š,gl©OHÆ–PEä	“QÁÃªŠ(Áş‚" šdö*”‚n	€)¾SÃZMgàF1ÕçÕªêœû)WU	qŒw"Üƒ– Ñ;…ÆHu¶,<YÌ +CĞ<¢˜Oûmã‚›¢¹Üâ*Øß½Èp“nõO0×™Ü©*XÜÓÍ@ah@œÀT
+’!wËİ<<:¦¶PÁ
+Êı<§D53r¥~
+;¨L­ëRäººn¦*¬câ‚cƒ)xÚ×hó€+J¨¿„û‘³ŞšXlìâG*£ƒaöôÎ ’„AÃ~åƒ§}ªC"BOÈe½M°w)r0Ø
+ŒŒ²/ÿq_ÂŞ—VØ K—œ[ ±~ÒOyE$ˆÈQ"Ú!Ø&\ÕB'ÆÍX2¿<Œô‡ÉuøgïL>q¯pè“ğÀäå5\Ã_M²ÙÕûÂ³A§´ıÓQ·J~FŒ='–V7ıŒÈyN„ôìõSñğ`Q€° Š¤ÙsleR~¦ıÜ>Ã~n²•K…L(’÷
+
+Âná¸@–Ç…Óß l¶	`Ä€íäÊöI6Ô93¿áQtš-©YË´®eÚ:O¦µÓ®Äd§s9ÊJÅe- ˆ“³ƒ ‹‚PsÔLğêS1oQûâ9—í¾a6ÙÕ‘˜%óP3+hŠw¡€'˜g©Ej¶é±ë<¿pÒc'<vÜc×ytÊIğØqíó° šÇÖ=¶ßc³ówmÃc[ÛôØOaç-ò,mzl­r.ÓÅ¸c¿ÿZX¤jù'ãÊo#ï¦„×…‰‘SÍJ4‘Rx¾¹>)†’ª*JXlÇ:–Á;3{2\&‰ë™&6	 Q@ O!È\Ä„Hæ&& X‚°@’MW@SCFpi(*JBaß­ÍìLà)Q=R”`£—&;RJ¿ Y	U¡MøØ1.zÁ¥ˆëlvÒì†çf'< ‹Í<†0ù¸Ä‚4AºîSApev*ÎOÜäL!¥§íşº·Ó™¼y¨‘İ
+µĞmWvjxŞ´GÍj¯Ë@şõo´Åf=,ŞL—ËJ·0õÙ ÏL`K
+¹…©Û¯şÅÒ¢@
+§ˆbQ
+ğí úTIáÅú¾}°O´Áè¦ŞpïÃ›E`–
+Yhm¼%íO­»ã±†{^şş†š{çmø›ákÖ\±}.É>ºøº®9ôÜr
+÷½¾ëæ>º·ü7¸yó•ßşFùM·ëyÌCaüô¦Ü3Æˆñ;ş÷ÓüD@$¬>hRµü]~Ü‹ˆV¢$% õ`ØJ
+ÃÕtŸ~Vë£{î|½Úú$‹z:
+NºúúµÚï¨ïÔ&Ø‚]XèwTèwÔ‘Ê‡¶‹©Ğï¨¬‚T­BK¥âŠŠÕÅQ_ã¬÷‰r¢{¢ÑÑ(‰ò\g(ìú^ØõÆ°[w…!BO›¦£KüÌ–‡Óò˜–‡8ñx´`ÛB-%OÁi7Ag 
+:ë6~ı“9öôœªõAaÑT¨L%Ê‹FÖõöSËq;¦-îgÅC¢ h4L±È
+¸”`»”ÇöÂãK;~pûÛ«Ÿ¸Ò Ãmë/½íi’}ì¹‹7,ê¸»|÷à—n™¿ëÕò
+ˆCUN’2i(†+Ì_„`.4À˜A´bh-³bğ%Ñ˜ox©\WÈ_o–å¼1×š½ØXh-_íz•¥FÉ*…—FonQÖ·X·„×DïÄ!E´UüÕÂÕt•¯_+¬¥}>IÉLª*“½x¥.5<6X‚2ŠÁt°×¸›TŠ— uuˆVrÅ(·İa10 ö¸.É·KI†”’x©J¶1¨şx'@€Ì€¶Nè®“é®oé
+0¿¨§‘OgX‹Q
+8”§Í	^¼*¢B:“gQ‘C.MP[HÁç ¿hFœmÎú	^O2ús¥‰\©t¶¹K*0€HèeÂ2åá…°2Õ>Õ´qZ•Dì…$ÏÂ	l,9CŠŞ¡ª‹ö>ôËÃá-ïõøä©ç w<88ôÀA.€[¹cò·å×Şÿk\µW_yõŸùÊËˆC;&o&d²P=~¢Ğ&Ÿqq±Ğ =©×šâk®ëuÔ}®nCjgJ™›¸<ryb…¼Ê×éM¬“×ûn6n‰¬OŒ¦~|;úvüWõãÁñú©J*ÜLrF.4“Ì5.!—+wÕ÷ë&
+ÕÔùp2Ém8©«HåP1CÅª•,ÆÒc´@WÓm”¤À­RGêô^AõSÔ•>¹ıÙŸ†ñ“½ew‰dP›p “ë¬ÁùnHrpıB¬heÅx'Şƒ ğiLp^‚yÌJ=H’#†äˆÁ£1`ù˜E2`¨Ø¦€Ë` â±\U¬aÁì(ö‚³v^4X\:3n”kï:JÚSŒ\¿Ô¿õ'†ÙßóÃ@µ®b‘“#üyÕ,@ó7‡…CA¶ÊF¶Åä=³cïÜ]_üòØºÛoYùõiæSwlşñÓ›nÛ7y³ğÓ¯\uÕÃ•ÇŸœüø«WÌ-Ìï}íÈ+¯¿òò¯F Ä½Hæ!Kà3çO`ƒàf’'’eä&²‰ˆŠ)+²¢LEC¼ŒU¸Üˆ*­;e,7¥8À5»fÉp±¶œÉ_FÃª5úŸ
+¦'5ˆpŸU•Ø€˜èé&[
+| 6n”Îlg"ªS&ˆŠ «@ÆK;ô»°ß|#.%²²AáEu„Ÿå©¼•‚
+}JbÈ|à ónîYuí¼Ï}îükƒõ$ûDÿ¥sŸnYĞ³zcùËş=•“ü>2µ“zè·ªprµŒ1$c6Ü­[¢ÅcgÏæ®Ùiİì±›<v£ÇNUË„­EÒlš«\®\”.6­mÚª<¢ÜŸ~*ğã©¿à5%FÚN}#"$¸ågt`í•{•^Ú«öúzµuò:e]§®ó­Ó†³Ã-ş–lº%=eVz%]¡®É®iİÔ¼)½-ıMú]ß®ÖÇ¦>Ú¾—>ë{²eoëPö—Ùp«[®7¹F³k¤]£ÕZœm˜Ñìi×¨cc V}×J¹%ã£$Ê†ˆ:­.ÎHí¦ØT c=±%±ëbÏÅÆD¬!vkìxŒ4Ä¾ãb?å–³¿Íj3F… ÛÜÀÌxs˜ÁÃy`’ØÀÆÓzëúê¸ºdH"¶ @´÷\ ì½B€ù"INSâ8Ñ| ûz Qû‘E“¬qK±oÆRì[1À`b@ë°Oç+vläVÕV*Jé¶‘Êèşd×Xnc‡f»is5İ`°İ´1øí©í°{Ñ‡Šmq8—Æ–¶üêÑ®§c[ ×Áè±4ŠÚõ?Ü>)û2pËÁ`gÈŒƒì$SN
+Si?„B?üøS0…ÎŠµ L¨ëì,ü€­ùí¡Ó‚Yô7wá¡Ø‡·*õ/:ãÉ™9#—;µq±+UÉåú{åiN1úV“é 
+ë³Ç2<ÙJG¨rá]…BËyõÍBpjÖ4,#`ğb“–J ¥UJ`á<)ëƒ©jÔ›¨©YóÉSh·¶(TÌ‘j0êXİÇVÀê¶ İhËmß¾yâ9Ã8Kµ7°İ~ ŒëÔl¶nš½Æ45‡ê Ã‡$ÏRfç¹ë`´d[¦q3ó³fÛá¼* `Ck02’™AÿC[¶n™ùæ‹ßZ2NÛ7–İıÓ•æ€ï¶›·®
+‡§'îÿÙcÅ›_¼ûè›ø‚äúk/º 9šé¸lûâwµ6ä.İò…èÒŞ¥³›“ušîœ¿µwåîÏÿa”®|Àµ	ßBü%À RgõüªÇ–=¶ä±EMÙÔY–¡Ÿ£…ts6¿-†öió(l(9?ÃI^õM¨	kŸ‘ í9äBSÑÊøpE’/V.^-m¶I;%‚¤”´GF¥1I”XşgÙB²ó?€`K²{qÇ &Õî:ìÒ“•üu*P»Ä–qëPÏÚwÓ9ğ¬ g+ãgº‰/w³tmvv/yFûø0ò*Fl|@éÃTÓL*¼©È\ ³£cºSêe"6)Ïè5s¶É(5PWsFüŠîú¦ŞÿĞşı\kı»ykÀİø0–ú&¿öpù›‹¦ÆáoÈ $$Yd	|¡òÍjâ¿÷ĞcšƒØ:.N'T™®
+Øñgv(z¸h¸#ä¢X…`»*Ş.úk[X-äÚì—wO¯zÎUˆÙpåÜ"©‚“Š œÔkÊo¿¯º…åYEM®m!Õ¶ ¹7qíá¢ÙäÙâ¤‡G8éîÃL¹L“Ï7_w6}ÇCUm[÷õ<;»ç–l±¢èT®Ç`‘"óÌ2S>ûƒÑaİ¦fF
+Ó™eà55yŒ|¢$bÑOÕ|"Ì.™˜#”˜Ô§l_7Ù¯o¼fckz¸HñŒväQa·‘)”»Ü\e>bò&¬/Cİ…gˆk˜ì>QóF²Î&7
+ Òy"ú”€˜Pb–@UEÕeË@>(%å„Z§§QFj“szÍ”æÊçëñ
+Ä‚´H^¨^è_`^n­ò/µÖKkä/Xw‰%m’ŸùXÿ%~¬´ªf+jÕZôV‹5=8 Í¶î””çó=ŸáQŸòíG ÄCú?’7Ä7•“ä¤ÿ÷Öñ#%©Â “
+Ñ–¥Ú)ze‡HPİO,dÊ’œ‘ü5 ºÄkØ—ÑF*of³â^ã2¸
+ª|
+ "UÍ,Í™W“¥´×ì3·š_1©I	0»ö…9W?=wfzî{mŒ³íôdZ]‰B Õ¾$(”ÊªÏG
+ÓôT	ÈJT.+ÜDızêLINI¦eå)(’N}¾Œ¦ 5M—M¿?Gå ¥2“ògl)?â°dÙoút
+NÏÒ|>Y–$Ã¢ågÓˆ48ahxµÆ¤¼6‚Ÿ.ĞÔŠo¥÷RpË
+ÊßjŞk²ñ—åÕğj Ùya?½O&n‚Ä[t¦TŠ–KıåR<V.•¢Ÿ-ãwØ0áñÿ¡â—t£›ı·Ãr/hXV]8AKùRÜ
+•WN ½26ŒÚı)Ë]–RX8_VSòË•±}R;†÷—-èôÊüåÊ‰}RÊşĞ:{‰6"6vÀŸb ”G*cƒR;;Ì šÃ²_=bõëï×ÍÊ‰!š")K$ÚtÛé±Všju±%g÷ºl
+ºËÀØZÉ… ªwë_ú‡ÀA ³|
+N>ôlé|öùİ3/8ğÜäğág§üšdËß7_æ¾T~ü•×¸›>~‹Ûºÿ“£,s´"Ä#Y¤ã?A‡‚£nH–+'vA/Z#ÜK2gá+ÂxÎ*(V$çÕëù‹Âåõù)\«2İèÂ]ô2|	w‰|™²ÄèÅWsWË+•+>|#w£¼NÙ‚7É[”¯â ä‡”ñ.“³xŠœSºäÊ¿Æ’Á´TF(ÏMµ˜VÿX¡ÙêÂÜ\…r2¥Ì1æ0[*„»^ÈI¢H¯×½| Ü´9r#Ø?,Ë’ æV!„$Ö"úÔ¤íÑ1Ò
+új}›~Z@Âfé›½ ãç^‚nEÄ£(àD1¿±©qëÛ¶	I£ÌŒñèmŒ2+F»w{ºËï‚"Ñ‘;î>bèGœ‰f§8¼°÷šıSpVf]…ıëÉì·Ä#•_d¿"û)aCÜ¿—ÀWäÊ;ƒ~X°ŸNLt)r8q‹Áƒ‘.P¦Ğpwqñpuø™ùNbˆbäáÛ÷÷!
+3
+l»ì`í¬=Ô 6ÛC
+³:C­ÜŞÛ®™\Â¯)ÿüÖ»Öá÷wñ²¸ëÎòµ[”ï ô?}²V
+endstream
+endobj
+94 0 obj
+<</Type /FontDescriptor
+/FontName /DAAAAA+ArialMT
+/Flags 4
+/Ascent 905.27344
+/Descent -211.91406
+/StemV 45.898438
+/CapHeight -716.30859
+/ItalicAngle 0
+/FontBBox [-664.55078 -324.70703 2000 1039.55078]
+/FontFile2 93 0 R>>
+endobj
+95 0 obj
+<</Type /Font
+/FontDescriptor 94 0 R
+/BaseFont /DAAAAA+ArialMT
+/Subtype /CIDFontType2
+/CIDToGIDMap /Identity
+/CIDSystemInfo <</Registry (Adobe)
+/Ordering (Identity)
+/Supplement 0>>
+/W [0 [750] 3 15 277.83203 16 [333.00781 277.83203 277.83203] 19 27 556.15234 29 [277.83203] 36 [666.99219 0 722.16797 722.16797] 44 [277.83203] 46 51 666.99219 53 [722.16797 0 610.83984 722.16797 0 943.84766 0 0 610.83984] 68 [556.15234] 71 72 556.15234 73 [277.83203 0 556.15234 222.16797] 79 [222.16797 833.00781] 81 83 556.15234 85 [333.00781] 87 [277.83203 0 0 722.16797]]
+/DW 500>>
+endobj
+96 0 obj
+<</Filter /FlateDecode
+/Length 353>> stream
+xœ]’ÍŠƒ0…÷yŠ,ÛEñ/Ñ)ˆ`í.æ‡qú V¯0F‰éÂ·Ì±-ÌBá#'œsî“çBõ†;Ÿz¬K2¼íU£ioº&~¥®WÌóyÓ×f#û¯‡jbNVœËe64ªYsî|Q×ÏF/|—6ã•öÌùĞ
+é^u|wÉÊ=sÊÛ4ıÒ@Êp—%	o¨eNöVMïÕ@Ü±×ECÊôf9\²ò©ø^&â¾eiê±¡yªjÒ•êˆÅ®ëº	ó<ÏFªùwî	\»¶õO¥­<Hxìº¾›¬ä-!èzA©%_X(A¯ “¥ ù à á àÂABA)¡ŒR[rkİ»=g‘[™¢c†tEÀ:ºWµ	„÷V6”Chb6%ª†(.å½œÍêoY‘nİÍú†‹¯oZ“2ö¡Ùe¯kî=Şâ4Në­õû²Ğ¹&
+endstream
+endobj
+8 0 obj
+<</Type /Font
+/Subtype /Type0
+/BaseFont /DAAAAA+ArialMT
+/Encoding /Identity-H
+/DescendantFonts [95 0 R]
+/ToUnicode 96 0 R>>
+endobj
+xref
+0 97
+0000000000 65535 f 
+0000000015 00000 n 
+0000005008 00000 n 
+0000000290 00000 n 
+0000014037 00000 n 
+0000000327 00000 n 
+0000031376 00000 n 
+0000043219 00000 n 
+0000067818 00000 n 
+0000000403 00000 n 
+0000005266 00000 n 
+0000012131 00000 n 
+0000011432 00000 n 
+0000011248 00000 n 
+0000005400 00000 n 
+0000005322 00000 n 
+0000005550 00000 n 
+0000005472 00000 n 
+0000005700 00000 n 
+0000005622 00000 n 
+0000009193 00000 n 
+0000006274 00000 n 
+0000005857 00000 n 
+0000005779 00000 n 
+0000006114 00000 n 
+0000006036 00000 n 
+0000006843 00000 n 
+0000006426 00000 n 
+0000006348 00000 n 
+0000006683 00000 n 
+0000006605 00000 n 
+0000007412 00000 n 
+0000006995 00000 n 
+0000006917 00000 n 
+0000007252 00000 n 
+0000007174 00000 n 
+0000007981 00000 n 
+0000007564 00000 n 
+0000007486 00000 n 
+0000007821 00000 n 
+0000007743 00000 n 
+0000008550 00000 n 
+0000008133 00000 n 
+0000008055 00000 n 
+0000008390 00000 n 
+0000008312 00000 n 
+0000009119 00000 n 
+0000008702 00000 n 
+0000008624 00000 n 
+0000008959 00000 n 
+0000008881 00000 n 
+0000009376 00000 n 
+0000009298 00000 n 
+0000009533 00000 n 
+0000009455 00000 n 
+0000009675 00000 n 
+0000009597 00000 n 
+0000009832 00000 n 
+0000009754 00000 n 
+0000009989 00000 n 
+0000009911 00000 n 
+0000010147 00000 n 
+0000010069 00000 n 
+0000010289 00000 n 
+0000010211 00000 n 
+0000010447 00000 n 
+0000010369 00000 n 
+0000010589 00000 n 
+0000010511 00000 n 
+0000010904 00000 n 
+0000010676 00000 n 
+0000010832 00000 n 
+0000010754 00000 n 
+0000011154 00000 n 
+0000010998 00000 n 
+0000011076 00000 n 
+0000011514 00000 n 
+0000011840 00000 n 
+0000011895 00000 n 
+0000012096 00000 n 
+0000012238 00000 n 
+0000012434 00000 n 
+0000013266 00000 n 
+0000013498 00000 n 
+0000013734 00000 n 
+0000014185 00000 n 
+0000029835 00000 n 
+0000030078 00000 n 
+0000030949 00000 n 
+0000031515 00000 n 
+0000041940 00000 n 
+0000042188 00000 n 
+0000042827 00000 n 
+0000043363 00000 n 
+0000066572 00000 n 
+0000066809 00000 n 
+0000067394 00000 n 
+trailer
+<</Size 97
+/Root 80 0 R
+/Info 1 0 R>>
+startxref
+67957
+%%EOF
