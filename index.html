@@ -200,8 +200,6 @@ function renderUsuarios(){let q=(document.getElementById('searchUsuarios')?.valu
 function toggleUsuario(i){usuarios[i].estado=usuarios[i].estado==='Activo'?'Inactivo':'Activo';localStorage.setItem('walmart_huamantla_usuarios',JSON.stringify(usuarios));renderUsuarios();}
 function eliminarUsuario(i){if(confirm('¿Eliminar a '+usuarios[i].nombre+'?')){usuarios.splice(i,1);localStorage.setItem('walmart_huamantla_usuarios',JSON.stringify(usuarios));renderUsuarios();renderListaUsuarios();}}
 checkSesion();
-setTimeout(checkSesion, 500);
-window.addEventListener('load', checkSesion);
 let registros = JSON.parse(localStorage.getItem('walmart_huamantla_bitacora')||'[]');
 let huespedes = JSON.parse(localStorage.getItem('walmart_huamantla_huespedes')||'[]');
 let incidencias = JSON.parse(localStorage.getItem('walmart_huamantla_incidencias')||'[]');
@@ -325,97 +323,33 @@ render();renderAll();renderInc();renderUsuarios();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
-<script>
-// === PARCHE: QR CON DATOS + BITACORA AUTOMATICA ===
-function codificarQR(d){
-  let datos = {
-    codigo: d.codigo,
-    nombre: d.nombre,
-    empresa: d.empresa || '',
-    placas: d.placas || '',
-    nave: d.nave || '',
-    anden: d.anden || '',
-    motivo: d.motivo || '',
-    guardia: d.guardia || '',
-    telefono: d.telefono || '',
-    tipoAcceso: d.tipoAcceso || d.tipo || 'general',
-    servicio: d.servicio || '',
-    tipoVeh: d.tipoVeh || '',
-    unidad: d.unidad || '',
-    fecha: d.fecha || new Date().toLocaleString('es-MX')
-  };
-  // WMH|BASE64(JSON) -> el QR lleva TODO adentro
-  return 'WMH-QR|' + btoa(unescape(encodeURIComponent(JSON.stringify(datos))));
-}
-function decodificarQR(texto){
-  try{
-    texto = String(texto).trim();
-    if(texto.startsWith('WMH-QR|')){
-      let json = decodeURIComponent(escape(atob(texto.replace('WMH-QR|',''))));
-      return JSON.parse(json);
-    }
-    // Compatibilidad con QR viejos: CEDIS|CODIGO|NOMBRE|EMPRESA|PLACAS|MOTIVO
-    if(texto.includes('|') && !texto.startsWith('WMH-QR|')){
-      let p = texto.split('|');
-      if(p.length >= 4) return {codigo:p[1], nombre:p[2], empresa:p[3], placas:p[4]||'', motivo:p[5]||'', tipoAcceso:'general'};
-    }
-    return null;
-  }catch(e){ return null; }
-}
-// Reemplaza la forma de construir el QR
-const _origConstruir = construirMensajeWhatsApp;
-construirMensajeWhatsApp = function(d){
-  let qrData = codificarQR(d);
-  let qrLink = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=' + encodeURIComponent(qrData);
-  return { qrData: qrData, qrLink: qrLink, mensaje: `Hola ${d.nombre}, tu acceso CEDIS WALMART HUAMANTLA está listo ✅\n\n*CÓDIGO: ${d.codigo}*\nEmpresa: ${d.empresa}\nPlacas: ${d.placas}\nNave: ${d.nave} • Andén: ${d.anden}\nMotivo: ${d.motivo}\nGuardia: ${d.guardia}\nFecha: ${d.fecha}\n\n🔳 *VER TU QR AQUÍ:*\n${qrLink}\n\nMuestra este QR en caseta: ${d.codigo}` };
-};
-// Reemplaza la búsqueda: primero intenta leer datos del QR, si no, busca en memoria
-buscarPorCodigo = function(textoRaw){
-  let datosQR = decodificarQR(textoRaw);
-  if(datosQR && datosQR.nombre){
-    // 1. Llena el formulario
-    if(typeof llenarFormularioCon === 'function') llenarFormularioCon(datosQR);
-    // 2. Registra en BITACORA automáticamente
-    let s = getSesion();
-    let entrada = {
-      codigo: datosQR.codigo,
-      nombre: datosQR.nombre,
-      empresa: datosQR.empresa || '',
-      placas: datosQR.placas || '',
-      tipoAcceso: datosQR.tipoAcceso || 'general',
-      nave: datosQR.nave || 'Caseta Principal',
-      anden: datosQR.anden || 'Caseta Principal',
-      motivo: datosQR.motivo || 'Acceso con QR',
-      guardia: s ? s.nombre : (datosQR.guardia || 'Caseta'),
-      telefono: datosQR.telefono || '',
-      fechaISO: new Date().toISOString(),
-      fecha: new Date().toLocaleString('es-MX'),
-      evento: 'Entrada con QR',
-      tipo: 'entrada',
-      resultado: 'ok',
-      detalle: 'ESCANEO QR • ' + (datosQR.empresa||'') + ' • Placa ' + (datosQR.placas||'-') + ' • BITACORA AUTOMATICA'
-    };
-    // Evita duplicar si ya entró hace menos de 2 min con mismo código
-    let duplicado = registros.find(r => r.codigo === entrada.codigo && (Date.now() - new Date(r.fechaISO).getTime()) < 120000);
-    if(!duplicado){
-      registros.unshift(entrada);
-      save();
-      if(typeof render === 'function') render();
-    }
-    alert('✅ ACCESO AUTORIZADO: ' + datosQR.nombre + ' (' + datosQR.codigo + ')\n\nYa quedó registrado en BITÁCORA.');
-    // Muestra el pase
-    if(typeof mostrarPaseConDatos === 'function') mostrarPaseConDatos({...datosQR, fecha: entrada.fecha, guardia: entrada.guardia, detalle: entrada.detalle});
-    return;
-  }
-  // Si es QR viejo solo con código, busca como antes
-  let codigo = extraerCodigo(textoRaw);
-  if(!codigo){ alert('Escanea un QR válido.'); return; }
-  let todos = [...registros, ...huespedes];
-  let encontrado = todos.slice().reverse().find(r=>r.codigo && r.codigo.toUpperCase()===codigo);
-  if(!encontrado){ alert('No encontré '+codigo+'.\nEste QR es viejo, vuelve a generarlo en la plataforma para que ya traiga los datos adentro.'); return; }
-  llenarFormularioCon(encontrado);
-  alert('✅ Encontrado: '+encontrado.nombre+' — Datos llenados.');
-};
 </script>
-</body>
+<script>
+construirMensajeWhatsApp = function(d){
+let qrData = codificarQR(d);
+let qrLink = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=' + encodeURIComponent(qrData);
+return {qrData:qrData,qrLink:qrLink,mensaje:'Hola '+d.nombre+', tu acceso CEDIS WALMART HUAMANTLA listo. CODIGO: '+d.codigo+' Empresa: '+d.empresa+' Placas: '+d.placas};
+};
+let dibujarVieja = dibujarQR;
+dibujarQR = function(id,txt){
+if(typeof txt==='string' && txt.indexOf('CEDIS-WALMART')===0){
+let p = txt.split('|');
+txt = codificarQR({codigo:p[1],nombre:p[2],empresa:p[3],placas:p[4],motivo:p[5]});
+}
+return dibujarVieja(id,txt);
+};
+buscarPorCodigo = function(textoRaw){
+let datos = decodificarQR(textoRaw);
+if(datos && datos.nombre){
+let s = getSesion();
+let entrada = {codigo:datos.codigo,nombre:datos.nombre,empresa:datos.empresa||'',placas:datos.placas||'',tipoAcceso:datos.tipoAcceso||'general',nave:datos.nave||'Caseta Principal',anden:datos.anden||'Caseta Principal',motivo:datos.motivo||'Acceso con QR',guardia:s?s.nombre:(datos.guardia||'Caseta'),telefono:datos.telefono||'',fechaISO:new Date().toISOString(),fecha:new Date().toLocaleString('es-MX'),evento:'Entrada con QR',tipo:'entrada',resultado:'ok',detalle:'ESCANEO QR - '+datos.empresa+' - Placa '+(datos.placas||'-')+' - BITACORA AUTOMATICA'};
+let dup = registros.find(r=>r.codigo===entrada.codigo && (Date.now()-new Date(r.fechaISO).getTime())<120000);
+if(!dup){registros.unshift(entrada);save();render();}
+alert('ACCESO AUTORIZADO: '+datos.nombre+' ('+datos.codigo+') Ya quedo en BITACORA.');
+mostrarPaseConDatos(datos);
+return;
+}
+alert('Ese QR es VIEJO. Borralo y genera uno NUEVO con este archivo.');
+};
+</script></body>
 </html>
